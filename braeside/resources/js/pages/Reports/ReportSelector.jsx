@@ -81,25 +81,85 @@ export default function ReportSelector() {
                 </div>
             </div>
 
-            {isFetched && data && (
-                <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
-                    {data.summary && (
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-                            {Object.entries(data.summary).filter(([k, v]) => typeof v !== 'object').map(([k, v]) => (
-                                <div key={k} className="bg-slate-50 rounded-lg p-3">
-                                    <p className="text-xs text-slate-500 uppercase">{k.replace(/_/g, ' ')}</p>
-                                    <p className="text-lg font-bold text-slate-900">{typeof v === 'number' ? v.toLocaleString() : v}</p>
+            {isFetched && data && (() => {
+                const rows = data.data?.data || data.data || [];
+                const hasAmounts = reportType !== 'members' && rows.length > 0;
+                const maxAmount = hasAmounts ? Math.max(...rows.map(r => Number(r.amount || r.total || r.attendance || 0))) : 1;
+
+                return (
+                    <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+                        {data.summary && (
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                                {Object.entries(data.summary).filter(([k, v]) => typeof v !== 'object').map(([k, v]) => (
+                                    <div key={k} className="bg-slate-50 rounded-lg p-3">
+                                        <p className="text-xs text-slate-500 uppercase">{k.replace(/_/g, ' ')}</p>
+                                        <p className="text-lg font-bold text-slate-900">{typeof v === 'number' ? v.toLocaleString() : v}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+
+                        {/* Inline bar chart for financial/attendance reports */}
+                        {hasAmounts && rows.length > 1 && (
+                            <div className="mb-6 bg-slate-50 rounded-xl p-4">
+                                <h4 className="text-xs font-semibold text-slate-500 uppercase mb-3">Distribution</h4>
+                                <div className="flex items-end gap-1 h-24">
+                                    {rows.slice(0, 24).map((r, i) => {
+                                        const val = Number(r.amount || r.total || r.attendance || 0);
+                                        const pct = Math.max((val / maxAmount) * 100, 4);
+                                        const colors = ['bg-indigo-500', 'bg-purple-500', 'bg-amber-500', 'bg-green-500', 'bg-blue-500'];
+                                        return (
+                                            <div key={i} className="flex-1 flex flex-col items-center group relative" title={`${val.toLocaleString()}`}>
+                                                <div className={`w-full ${colors[i % colors.length]}/80 rounded-t transition-all hover:opacity-100 opacity-70`}
+                                                    style={{ height: `${pct}%` }} />
+                                                <span className="text-[8px] text-slate-400 mt-1 truncate w-full text-center">
+                                                    {(r.date_paid || r.date || r.month || '').toString().slice(5)}
+                                                </span>
+                                            </div>
+                                        );
+                                    })}
                                 </div>
-                            ))}
-                        </div>
-                    )}
-                    <div className="overflow-auto">
-                        <pre className="text-xs text-slate-600 bg-slate-50 rounded-lg p-4 whitespace-pre-wrap">
-                            {JSON.stringify(data.data?.data?.slice(0, 20) || data.data, null, 2)}
-                        </pre>
+                            </div>
+                        )}
+
+                        {/* Data table */}
+                        {Array.isArray(rows) && rows.length > 0 && (
+                            <div className="overflow-auto rounded-lg border border-slate-200">
+                                <table className="w-full text-sm">
+                                    <thead className="bg-slate-50 border-b border-slate-200">
+                                        <tr>
+                                            {Object.keys(rows[0]).filter(k => !k.endsWith('_id') && k !== 'id').slice(0, 8).map(k => (
+                                                <th key={k} className="px-3 py-2.5 text-left text-xs font-medium text-slate-500 uppercase whitespace-nowrap">
+                                                    {k.replace(/_/g, ' ')}
+                                                </th>
+                                            ))}
+                                        </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-slate-100">
+                                        {rows.slice(0, 50).map((row, i) => (
+                                            <tr key={i} className="hover:bg-slate-50">
+                                                {Object.entries(row).filter(([k]) => !k.endsWith('_id') && k !== 'id').slice(0, 8).map(([k, v], j) => (
+                                                    <td key={j} className="px-3 py-2 text-slate-700 whitespace-nowrap">
+                                                        {typeof v === 'number' ? v.toLocaleString() : String(v ?? '—').substring(0, 40)}
+                                                    </td>
+                                                ))}
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                                {rows.length > 50 && (
+                                    <div className="px-4 py-2 bg-slate-50 text-xs text-slate-500 text-center">
+                                        Showing first 50 of {rows.length} rows. Export for full data.
+                                    </div>
+                                )}
+                            </div>
+                        )}
+                        {(!Array.isArray(rows) || rows.length === 0) && (
+                            <p className="text-center text-slate-400 py-8">No data found for the selected filters</p>
+                        )}
                     </div>
-                </div>
-            )}
+                );
+            })()}
         </div>
     );
 }
