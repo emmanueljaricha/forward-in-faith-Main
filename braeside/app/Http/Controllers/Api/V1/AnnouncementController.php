@@ -39,6 +39,14 @@ class AnnouncementController extends Controller
         ]);
 
         $this->audit->log('announcement_sent', 'announcements', $id);
+
+        // F4.1 AC-5 — Dispatch per-recipient SMS queue job
+        \App\Jobs\AnnouncementSendJob::dispatch(
+            $id, $data['message'],
+            $data['target_church_titles'] ?? [],
+            $data['target_assembly_ids'] ?? []
+        );
+
         return response()->json(['success' => true, 'announcement_id' => $id, 'estimated_recipients' => $recipients], 202);
     }
 
@@ -75,5 +83,23 @@ class AnnouncementController extends Controller
         if (!empty($data['target_church_titles'])) $query->whereIn('church_title', $data['target_church_titles']);
         if (!empty($data['target_assembly_ids'])) $query->whereIn('assembly_id', $data['target_assembly_ids']);
         return $query->count();
+    }
+
+    // F4.1 AC-7 — GET /api/v1/announcements/{id}/progress
+    public function sendProgress(int $id): JsonResponse
+    {
+        $ann = DB::table('announcements')->where('announcement_id', $id)->first();
+        if (!$ann) abort(404);
+        $complete = ($ann->total_sent + $ann->total_failed) >= $ann->total_recipients && $ann->total_recipients > 0;
+        return response()->json([
+            'success' => true,
+            'total_recipients' => $ann->total_recipients,
+            'total_sent' => $ann->total_sent,
+            'total_failed' => $ann->total_failed,
+            'complete' => $complete,
+            'progress_text' => $complete
+                ? "Sent {$ann->total_sent}/{$ann->total_recipients} ({$ann->total_failed} failed)"
+                : "Sending... {$ann->total_sent}/{$ann->total_recipients}",
+        ]);
     }
 }

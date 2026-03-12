@@ -703,4 +703,76 @@ class MemberController extends Controller
             ],
         ]);
     }
+
+    // ─── F1.5 AC-7 — GET /api/v1/members/{id}/pdf ───
+    public function downloadPdf(int $id)
+    {
+        Gate::authorize('manage-members');
+        $member = Member::forUser(auth('api')->user())->findOrFail($id);
+
+        $tithes = DB::table('tithing')->where('member_id', $id)->orderByDesc('date_paid')->limit(10)->get();
+        $totalTithes = DB::table('tithing')->where('member_id', $id)->sum('amount');
+        $cellGroup = DB::table('tb_cellgroupmembers as cgm')
+            ->join('cell_groups as cg', 'cgm.group_id', '=', 'cg.group_id')
+            ->where('cgm.member_id', $id)
+            ->select('cg.group_name', 'cg.leader_name')
+            ->first();
+
+        $html = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Member Profile</title>
+            <style>body{font-family:Arial,sans-serif;font-size:12px;margin:20px}
+            h1{color:#4f46e5;font-size:18px;border-bottom:2px solid #4f46e5;padding-bottom:5px}
+            h2{font-size:14px;color:#334155;margin-top:15px}
+            table{width:100%;border-collapse:collapse;margin-top:8px}
+            th,td{border:1px solid #cbd5e1;padding:6px 10px;text-align:left;font-size:11px}
+            th{background:#f1f5f9;font-weight:600}
+            .meta{color:#64748b;font-size:10px;margin-top:20px}
+            .kv{display:flex;margin:3px 0}.kv .k{font-weight:600;width:140px;color:#475569}.kv .v{color:#1e293b}
+            </style></head><body>';
+
+        $html .= "<h1>Member Profile Card</h1>";
+        $html .= "<div class='kv'><span class='k'>Name:</span><span class='v'>{$member->name} {$member->surname}</span></div>";
+        $html .= "<div class='kv'><span class='k'>Email:</span><span class='v'>" . ($member->email ?? '—') . "</span></div>";
+        $html .= "<div class='kv'><span class='k'>Cell:</span><span class='v'>" . ($member->cell ?? '—') . "</span></div>";
+        $html .= "<div class='kv'><span class='k'>Gender:</span><span class='v'>" . ($member->gender ?? '—') . "</span></div>";
+        $html .= "<div class='kv'><span class='k'>DOB:</span><span class='v'>" . ($member->dob ?? '—') . "</span></div>";
+        $html .= "<div class='kv'><span class='k'>Membership:</span><span class='v'>" . ($member->membership_type ?? 'Full Member') . "</span></div>";
+        $html .= "<div class='kv'><span class='k'>Church Title:</span><span class='v'>" . ($member->church_title ?? '—') . "</span></div>";
+        $html .= "<div class='kv'><span class='k'>Status:</span><span class='v'>" . ($member->status_level ?? 'Active') . "</span></div>";
+        $html .= "<div class='kv'><span class='k'>Join Date:</span><span class='v'>" . ($member->join_date ?? '—') . "</span></div>";
+
+        if ($cellGroup) {
+            $html .= "<h2>Cell Group</h2>";
+            $html .= "<div class='kv'><span class='k'>Group:</span><span class='v'>{$cellGroup->group_name}</span></div>";
+            $html .= "<div class='kv'><span class='k'>Leader:</span><span class='v'>" . ($cellGroup->leader_name ?? '—') . "</span></div>";
+        }
+
+        $html .= "<h2>Financial Summary</h2>";
+        $html .= "<div class='kv'><span class='k'>Total Tithes:</span><span class='v'>ZAR " . number_format($totalTithes, 2) . "</span></div>";
+
+        if ($tithes->count() > 0) {
+            $html .= "<h2>Recent Tithes</h2><table><thead><tr><th>Date</th><th>Amount</th><th>Receipt</th><th>Mode</th></tr></thead><tbody>";
+            foreach ($tithes as $t) {
+                $html .= "<tr><td>{$t->date_paid}</td><td>ZAR " . number_format($t->amount, 2) . "</td><td>{$t->receipt}</td><td>" . ($t->payment_mode ?? '—') . "</td></tr>";
+            }
+            $html .= "</tbody></table>";
+        }
+
+        $html .= "<p class='meta'>Generated " . now()->format('Y-m-d H:i') . " | Member ID #{$id}</p>";
+        $html .= '</body></html>';
+
+        return response($html, 200, [
+            'Content-Type' => 'text/html',
+            'Content-Disposition' => "inline; filename=\"member_{$id}_profile.html\"",
+        ]);
+    }
+
+    // ─── F1.6 AC-5 — GET /api/v1/members/import/progress/{key} ───
+    public function importProgress(string $key): JsonResponse
+    {
+        $progress = cache()->get("import_progress_{$key}");
+        if (!$progress) {
+            return response()->json(['success' => false, 'message' => 'No import in progress'], 404);
+        }
+        return response()->json(['success' => true, 'data' => $progress]);
+    }
 }

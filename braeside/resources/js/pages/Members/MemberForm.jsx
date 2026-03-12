@@ -9,6 +9,7 @@ export default function MemberForm() {
     const navigate = useNavigate();
     const isEdit = !!id;
     const [serverError, setServerError] = useState('');
+    const [conflict, setConflict] = useState(null); // F1.3 AC-4 optimistic lock
 
     const { register, handleSubmit, setValue, watch, reset, formState: { errors } } = useForm();
 
@@ -50,21 +51,44 @@ export default function MemberForm() {
     const { data: assemblies } = useQuery({ queryKey: ['lookups', 'assemblies', regionId], queryFn: () => api.get('/lookups/assemblies', { params: { region_id: regionId } }).then(r => r.data.data), enabled: !!regionId });
 
     const mutation = useMutation({
-        mutationFn: (data) => isEdit ? api.put(`/members/${id}`, data) : api.post('/members', data),
+        mutationFn: (data) => {
+            if (isEdit) {
+                const headers = {};
+                if (memberData?.member?.updated_at) {
+                    headers['If-Unmodified-Since'] = memberData.member.updated_at;
+                }
+                return api.put(`/members/${id}`, data, { headers });
+            }
+            return api.post('/members', data);
+        },
         onSuccess: (res) => {
             const memberId = res.data?.member?.member_id || id;
             navigate(`/members/${memberId}`);
         },
         onError: (err) => {
-            setServerError(err.response?.data?.message || 'An error occurred');
+            if (err.response?.status === 409) {
+                setConflict(err.response?.data?.message || 'This record was modified by another user.');
+            } else {
+                setServerError(err.response?.data?.message || 'An error occurred');
+            }
         },
     });
 
     const onSubmit = (data) => {
         setServerError('');
-        // Clean empty strings
+        setConflict(null);
         Object.keys(data).forEach(k => { if (data[k] === '') data[k] = null; });
         mutation.mutate(data);
+    };
+
+    const forceSubmit = (data) => {
+        setConflict(null);
+        // Send without If-Unmodified-Since to bypass optimistic lock
+        const submitData = {};
+        Object.keys(data || {}).forEach(k => { submitData[k] = data[k] === '' ? null : data[k]; });
+        (isEdit ? api.put(`/members/${id}`, submitData) : api.post('/members', submitData))
+            .then(res => { navigate(`/members/${res.data?.member?.member_id || id}`); })
+            .catch(err => { setServerError(err.response?.data?.message || 'Error'); });
     };
 
     const inputCls = "w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500";
@@ -76,6 +100,20 @@ export default function MemberForm() {
 
             {serverError && (
                 <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">{serverError}</div>
+            )}
+
+            {/* F1.3 AC-4 — Conflict warning */}
+            {conflict && (
+                <div className="mb-4 p-4 bg-amber-50 border border-amber-300 rounded-lg">
+                    <p className="text-sm font-semibold text-amber-800">⚠️ Edit Conflict Detected</p>
+                    <p className="text-sm text-amber-700 mt-1">{conflict}</p>
+                    <div className="flex gap-2 mt-3">
+                        <button type="button" onClick={() => window.location.reload()}
+                            className="px-3 py-1.5 text-xs bg-white border border-amber-300 text-amber-700 rounded-lg hover:bg-amber-50">Reload Latest</button>
+                        <button type="button" onClick={() => handleSubmit(forceSubmit)()}
+                            className="px-3 py-1.5 text-xs bg-amber-600 text-white rounded-lg hover:bg-amber-700">Force Save</button>
+                    </div>
+                </div>
             )}
 
             <form onSubmit={handleSubmit(onSubmit)} className="bg-white rounded-xl border border-slate-200 shadow-sm p-6">

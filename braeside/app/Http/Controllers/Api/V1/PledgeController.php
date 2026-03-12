@@ -45,6 +45,10 @@ class PledgeController extends Controller
         ], 'pledge_id');
 
         $this->audit->log('pledge_created', 'pledges', $pledgeId);
+
+        // F2.3 AC-4 — SMS notification on pledge creation
+        $this->sendPledgeSms($member, "Dear {$member->name}, your pledge of ZAR " . number_format($data['amount_pledged'], 2) . " towards {$data['pledge_towards']} has been recorded." . ($data['date_to_honour_pledge'] ? " Due: {$data['date_to_honour_pledge']}." : '') . " God bless you.");
+
         return response()->json(['success' => true, 'pledge_id' => $pledgeId], 201);
     }
 
@@ -114,6 +118,10 @@ class PledgeController extends Controller
         ]);
 
         $this->audit->log('pledge_payment', 'honour_pledge', $id);
+
+        // F2.4 AC-5 — SMS receipt on pledge payment
+        $this->sendPledgeSms($member, "Dear {$member->name}, your payment of ZAR " . number_format($data['amount_paid'], 2) . " towards pledge #{$id} has been received. Receipt: {$receipt}. Balance: ZAR " . number_format($newBalance, 2) . "." . ($status === 'Honoured' ? ' Your pledge is now fully honoured!' : ''));
+
         return response()->json(['success' => true, 'receipt' => $receipt, 'balance_due' => $newBalance, 'pledge_status' => $status], 201);
     }
 
@@ -122,5 +130,24 @@ class PledgeController extends Controller
     {
         $payments = DB::table('honour_pledge')->where('pledge_id', $id)->orderByDesc('date')->get();
         return response()->json(['success' => true, 'data' => $payments]);
+    }
+
+    /**
+     * Send pledge SMS if member has cell + consent.
+     */
+    private function sendPledgeSms(Member $member, string $message): void
+    {
+        if (empty($member->cell)) return;
+        try {
+            $hasConsent = DB::table('consents')
+                ->where('member_id', $member->member_id)
+                ->where('type', 'sms')
+                ->whereNull('revoked_at')
+                ->exists();
+            if (!$hasConsent) return;
+            app(SmsService::class)->send($member->cell, $message);
+        } catch (\Throwable $e) {
+            \Log::warning("PledgeSMS failed for member #{$member->member_id}: {$e->getMessage()}");
+        }
     }
 }

@@ -69,15 +69,37 @@ export default function Dashboard() {
                 {/* Member Growth */}
                 <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
                     <h3 className="text-sm font-semibold text-slate-700 mb-4">Member Growth (12 months)</h3>
-                    <div className="flex items-end gap-1 h-32">
-                        {growth?.map((g, i) => (
-                            <div key={i} className="flex-1 flex flex-col items-center">
-                                <div className="w-full bg-indigo-500/80 rounded-t transition-all"
-                                    style={{ height: `${Math.max((g.new_members / Math.max(...growth.map(x => x.new_members || 1))) * 100, 4)}%` }} />
-                                <span className="text-[9px] text-slate-400 mt-1">{g.month.slice(5)}</span>
+                    {growth && growth.length > 0 && (() => {
+                        const maxVal = Math.max(...growth.map(g => g.new_members || 0), 1);
+                        const w = 100, h = 60, pad = 2;
+                        const points = growth.map((g, i) => {
+                            const x = pad + (i / Math.max(growth.length - 1, 1)) * (w - pad * 2);
+                            const y = h - pad - ((g.new_members || 0) / maxVal) * (h - pad * 2);
+                            return { x, y, val: g.new_members || 0, label: g.month?.slice(5) || '' };
+                        });
+                        const polyline = points.map(p => `${p.x},${p.y}`).join(' ');
+                        const areaPath = `M${points[0].x},${h - pad} ${points.map(p => `L${p.x},${p.y}`).join(' ')} L${points[points.length - 1].x},${h - pad} Z`;
+                        return (
+                            <div>
+                                <svg viewBox={`0 0 ${w} ${h + 8}`} className="w-full h-32">
+                                    <defs>
+                                        <linearGradient id="growthGrad" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stopColor="#6366f1" stopOpacity="0.3" />
+                                            <stop offset="100%" stopColor="#6366f1" stopOpacity="0.02" />
+                                        </linearGradient>
+                                    </defs>
+                                    <path d={areaPath} fill="url(#growthGrad)" />
+                                    <polyline points={polyline} fill="none" stroke="#6366f1" strokeWidth="1.2" strokeLinejoin="round" />
+                                    {points.map((p, i) => (
+                                        <g key={i}>
+                                            <circle cx={p.x} cy={p.y} r="1.5" fill="#6366f1" stroke="white" strokeWidth="0.6" />
+                                            <text x={p.x} y={h + 6} textAnchor="middle" fontSize="3" fill="#94a3b8">{p.label}</text>
+                                        </g>
+                                    ))}
+                                </svg>
                             </div>
-                        ))}
-                    </div>
+                        );
+                    })()}
                 </div>
 
                 {/* Tithe Trend */}

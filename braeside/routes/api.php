@@ -57,6 +57,8 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
     Route::delete('members/{id}', [MemberController::class, 'destroy']);
     Route::post('members/{id}/restore', [MemberController::class, 'restore']);
     Route::get('members/{id}/financial-summary', [MemberController::class, 'financialSummary']); // API #17 — NEW
+    Route::get('members/{id}/pdf', [MemberController::class, 'downloadPdf']); // F1.5 AC-7 — PDF profile card
+    Route::get('members/import/progress/{key}', [MemberController::class, 'importProgress']); // F1.6 AC-5 — import progress
 
     // POPIA Compliance (F5.4, F5.5)
     Route::get('members/{id}/data-export', [PopiaController::class, 'dataExport']);     // API #75 — NEW
@@ -101,6 +103,7 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
     Route::post('announcements', [AnnouncementController::class, 'store']);
     Route::post('announcements/preview', [AnnouncementController::class, 'preview']);
     Route::get('announcements/{id}', [AnnouncementController::class, 'show']);
+    Route::get('announcements/{id}/progress', [AnnouncementController::class, 'sendProgress']); // F4.1 AC-7
 
     // Dashboard
     Route::get('dashboard/stats', [DashboardController::class, 'stats']);
