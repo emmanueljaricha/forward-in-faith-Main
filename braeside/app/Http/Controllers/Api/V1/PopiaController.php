@@ -18,7 +18,7 @@ class PopiaController extends Controller
     public function __construct(private AuditService $audit) {}
 
     // ─── F5.4 — GET /api/v1/members/{id}/data-export ───
-    public function dataExport(Request $request, int $id): JsonResponse
+    public function dataExport(Request $request, int $id)
     {
         Gate::authorize('admin-only');
 
@@ -43,27 +43,39 @@ class PopiaController extends Controller
 
         // Collect all member data
         $data = [
+            'exported_at' => now()->toIso8601String(),
+            'exported_by' => $user->username,
             'member' => $member->toArray(),
-            'tithes' => DB::table('tithing')->where('member_id', $id)->get(),
-            'pledges' => DB::table('tb_pledges')->where('member_id', $id)->get(),
+            'tithes' => DB::table('tithing')->where('member_id', $id)->get()->toArray(),
+            'pledges' => DB::table('tb_pledges')->where('member_id', $id)->get()->toArray(),
             'pledge_payments' => DB::table('pledge_payments')
                 ->whereIn('pledge_id', DB::table('tb_pledges')->where('member_id', $id)->pluck('pledge_id'))
-                ->get(),
-            'cell_group_memberships' => DB::table('tb_cellgroupmembers')->where('member_id', $id)->get(),
-            'consents' => DB::table('consents')->where('member_id', $id)->get(),
+                ->get()->toArray(),
+            'cell_group_memberships' => DB::table('tb_cellgroupmembers')->where('member_id', $id)->get()->toArray(),
+            'consents' => DB::table('consents')->where('member_id', $id)->get()->toArray(),
             'audit_entries' => DB::table('audit_logs')
                 ->where('table_name', 'people_info')
                 ->where('record_id', $id)
-                ->get(),
+                ->get()->toArray(),
         ];
 
         $this->audit->log('dsar_export', 'people_info', $id);
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Data export generated',
-            'data' => $data,
-        ]);
+        // Package as ZIP (F5.4 AC-4)
+        $filename = "dsar_{$id}_" . now()->format('Y-m-d') . '.zip';
+        $tempPath = storage_path('app/temp/' . $filename);
+        if (!is_dir(dirname($tempPath))) {
+            mkdir(dirname($tempPath), 0755, true);
+        }
+
+        $zip = new \ZipArchive();
+        $zip->open($tempPath, \ZipArchive::CREATE | \ZipArchive::OVERWRITE);
+        $zip->addFromString('data.json', json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+        $zip->close();
+
+        return response()->download($tempPath, $filename, [
+            'Content-Type' => 'application/zip',
+        ])->deleteFileAfterSend(true);
     }
 
     // ─── F5.5 — DELETE /api/v1/members/{id}/right-to-erasure ───

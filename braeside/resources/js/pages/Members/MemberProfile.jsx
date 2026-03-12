@@ -46,12 +46,12 @@ export default function MemberProfile() {
     });
 
     const exportMutation = useMutation({
-        mutationFn: () => api.get(`/members/${id}/data-export`),
+        mutationFn: () => api.get(`/members/${id}/data-export`, { responseType: 'blob' }),
         onSuccess: (res) => {
-            const blob = new Blob([JSON.stringify(res.data.data, null, 2)], { type: 'application/json' });
+            const blob = new Blob([res.data], { type: 'application/zip' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            a.href = url; a.download = `member-${id}-data-export.json`; a.click();
+            a.href = url; a.download = `dsar_${id}_${new Date().toISOString().split('T')[0]}.zip`; a.click();
             URL.revokeObjectURL(url);
         },
     });
@@ -75,12 +75,16 @@ export default function MemberProfile() {
     const tithes = data.recent_tithes || [];
     const pledges = data.open_pledges || [];
     const summary = data.financial_summary || {};
+    const cellGroup = data.cell_group || null;
+    const activityLog = data.activity_log || [];
     const consents = consentsData?.data || [];
 
     const tabs = [
         { key: 'details', label: 'Personal' },
         { key: 'tithes', label: `Financial (${tithes.length})` },
         { key: 'pledges', label: `Pledges (${pledges.length})` },
+        { key: 'cellgroup', label: 'Cell Group' },
+        { key: 'activity', label: 'Activity Log' },
         { key: 'popia', label: 'POPIA Consent' },
     ];
 
@@ -116,6 +120,8 @@ export default function MemberProfile() {
                         className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg transition-colors">Edit</button>
                     <button onClick={() => setShowDeleteModal(true)}
                         className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-lg transition-colors">Deactivate Member</button>
+                    <button onClick={() => window.print()}
+                        className="px-4 py-2 border border-slate-300 text-slate-600 text-sm font-medium rounded-lg hover:bg-slate-50 transition-colors">🖨️ Print</button>
                 </div>
             </div>
 
@@ -218,6 +224,62 @@ export default function MemberProfile() {
                                 </tr>
                             ))}
                             {pledges.length === 0 && <tr><td colSpan={5} className="px-4 py-8 text-center text-slate-400">No open pledges</td></tr>}
+                        </tbody>
+                    </table>
+                </div>
+            )}
+
+            {/* Cell Group Tab (F1.5 AC-4) */}
+            {activeTab === 'cellgroup' && (
+                <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+                    <h3 className="text-sm font-semibold text-slate-700 mb-4">Cell Group Assignment</h3>
+                    {cellGroup ? (
+                        <div className="space-y-4">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8">
+                                <Field label="Group Name" value={cellGroup.group_name} />
+                                <Field label="Leader" value={`${cellGroup.leader_name || ''} ${cellGroup.leader_surname || ''}`} />
+                                <Field label="Area" value={cellGroup.cell_group_area} />
+                                <Field label="Assigned Since" value={cellGroup.assigned_at?.split('T')[0]} />
+                            </div>
+                            <button onClick={() => navigate(`/cell-groups/${cellGroup.group_id}`)}
+                                className="mt-3 px-4 py-2 text-sm font-medium text-indigo-600 border border-indigo-200 rounded-lg hover:bg-indigo-50 transition-colors">
+                                View Group Details →
+                            </button>
+                        </div>
+                    ) : (
+                        <p className="text-sm text-slate-400">Not assigned to any cell group</p>
+                    )}
+                </div>
+            )}
+
+            {/* Activity Log Tab (F1.5 AC-5) */}
+            {activeTab === 'activity' && (
+                <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                    <table className="w-full text-sm">
+                        <thead className="bg-slate-50 border-b border-slate-200">
+                            <tr>
+                                <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase">Date</th>
+                                <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase">Action</th>
+                                <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase">User</th>
+                                <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase">IP</th>
+                                <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase">Details</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100">
+                            {activityLog.map((entry, i) => (
+                                <tr key={i} className="hover:bg-slate-50">
+                                    <td className="px-4 py-3 text-slate-500 whitespace-nowrap">{new Date(entry.created_at).toLocaleString()}</td>
+                                    <td className="px-4 py-3">
+                                        <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700">{entry.action}</span>
+                                    </td>
+                                    <td className="px-4 py-3 text-slate-600">{entry.user_name}</td>
+                                    <td className="px-4 py-3 text-slate-400 font-mono text-xs">{entry.ip_address}</td>
+                                    <td className="px-4 py-3 text-xs text-slate-500 max-w-xs truncate">
+                                        {entry.new_values ? JSON.stringify(JSON.parse(entry.new_values)).substring(0, 80) + '...' : '—'}
+                                    </td>
+                                </tr>
+                            ))}
+                            {activityLog.length === 0 && <tr><td colSpan={5} className="px-4 py-8 text-center text-slate-400">No activity recorded</td></tr>}
                         </tbody>
                     </table>
                 </div>

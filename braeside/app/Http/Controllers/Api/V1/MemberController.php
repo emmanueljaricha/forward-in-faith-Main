@@ -266,6 +266,11 @@ class MemberController extends Controller
 
         $member->delete();
 
+    // Track who deleted (F1.4 AC-2)
+    DB::table('people_info')->where('member_id', $id)->update([
+        'deleted_by' => auth('api')->id(),
+    ]);
+
         // F1.7 — Cancel any pending onboarding jobs for this member
         try {
             DB::table('jobs')
@@ -347,6 +352,21 @@ class MemberController extends Controller
         $totalPledged = DB::table('pledges')->where('member_id', $id)->sum('amount_pledged');
         $totalPledgePaid = DB::table('pledges')->where('member_id', $id)->sum('payments_to_date');
 
+        // Cell group membership (F1.5 AC-4)
+        $cellGroup = DB::table('tb_cellgroupmembers as cgm')
+            ->join('cell_groups as cg', 'cgm.group_id', '=', 'cg.group_id')
+            ->where('cgm.member_id', $id)
+            ->select('cg.group_id', 'cg.group_name', 'cg.leader_name', 'cg.leader_surname', 'cg.cell_group_area', 'cgm.created_at as assigned_at')
+            ->first();
+
+        // Activity log — recent audit entries for this member (F1.5 AC-5)
+        $activityLog = DB::table('audit_logs')
+            ->where('table_name', 'people_info')
+            ->where('record_id', $id)
+            ->orderByDesc('created_at')
+            ->limit(20)
+            ->get(['created_at', 'action', 'user_name', 'ip_address', 'old_values', 'new_values']);
+
         return response()->json([
             'success' => true,
             'member' => $member,
@@ -358,6 +378,8 @@ class MemberController extends Controller
                 'total_pledge_paid' => $totalPledgePaid,
                 'pledge_balance' => $totalPledged - $totalPledgePaid,
             ],
+            'cell_group' => $cellGroup,
+            'activity_log' => $activityLog,
         ]);
     }
 
