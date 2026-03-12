@@ -1,0 +1,846 @@
+{
+  "timestamp": "2026-03-11T15:27:12.585Z",
+  "duration": "96.5",
+  "summary": {
+    "total": 53,
+    "passed": 53,
+    "failed": 0,
+    "skipped": 0
+  },
+  "tests": [
+    {
+      "title": "DIAG: login page smoke test",
+      "suite": "suites\\00-diagnostic.spec.ts",
+      "status": "passed",
+      "duration": 12412,
+      "stdout": [
+        "[DIAG] Step 1: Navigate to /login",
+        "[DIAG] Step 2: Current URL: http://127.0.0.1:8000/login",
+        "[DIAG] Step 3: Page title: Braeside",
+        "[DIAG] Step 4: Body length: \u001b[33m53724\u001b[39m",
+        "[DIAG] Step 5: Has #username: \u001b[33mtrue\u001b[39m",
+        "[DIAG] Step 6: Has Braeside: \u001b[33mtrue\u001b[39m",
+        "[DIAG] Step 7: Fill username",
+        "[DIAG] Step 8: Fill password",
+        "[DIAG] Step 9: Click submit",
+        "[DIAG] Step 10: Wait for navigation...",
+        "[DIAG] Step 11: Current URL after login: http://127.0.0.1:8000/dashboard",
+        "[DIAG] Step 12: Token: 90|3qaxiszC8rqtyqMZv...",
+        "[DIAG] Step 13: Console errors: none"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-01: should login with valid credentials and redirect to dashboard",
+      "suite": "01 — Authentication & User Management",
+      "status": "passed",
+      "duration": 6178,
+      "stdout": [
+        "[15:25:52.443] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[TC-01] Step 1: Navigate to /login",
+        "[TC-01] Step 2: URL is http://127.0.0.1:8000/login",
+        "[TC-01] Step 3: #username visible: true",
+        "[TC-01] Step 4: Fill credentials",
+        "[TC-01] Step 5: Click submit and intercept response",
+        "[TC-01] Step 6: Login API returned 200 | {\"success\":true,\"token\":\"91|CcIzUS6mcSsUjwcOk4LXThrgGsOb58r7GUvSNqaV9f6bf704\",\"user\":{\"id\":1,\"firstname\":\"System\",\"surname\":\"Admin\",\"username\":\"admin\",\"access_level\":\"Admin\",\"assembly_id\":null},\"expir",
+        "[TC-01] Step 7: Wait for redirect to /dashboard",
+        "[TC-01] Step 8: Token: 91|CcIzUS6mcSsUjwcOk..."
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-02: should show error on invalid credentials",
+      "suite": "01 — Authentication & User Management",
+      "status": "passed",
+      "duration": 5312,
+      "stdout": [
+        "[TC-02] Login with wrong password: status=401"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-03: should lock account after 5 failed attempts",
+      "suite": "01 — Authentication & User Management",
+      "status": "passed",
+      "duration": 3789,
+      "stdout": [
+        "[15:26:03.986] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[TC-03] Creating user: locktest_1773242763987",
+        "[15:26:03.987] → POST http://127.0.0.1:8000/api/v1/users | {\"firstname\":\"Lock\",\"surname\":\"Test\",\"username\":\"locktest_1773242763987\",\"password\":\"Password1!\",\"access_level\":\"User\",\"email\":\"locktest_1773242763987@test.com\",\"active\":true}",
+        "[15:26:04.555] ✅ POST http://127.0.0.1:8000/api/v1/users → 201 | {\"success\":true,\"user\":{\"id\":37,\"firstname\":\"Lock\",\"surname\":\"Test\",\"username\":\"locktest_1773242763987\",\"access_level\":\"User\",\"email\":\"locktest_1773242763987@test.com\",\"active\":true,\"assembly_id\":null}}",
+        "[15:26:04.555] → POST (raw) http://127.0.0.1:8000/api/v1/auth/login | {\"username\":\"locktest_1773242763987\",\"password\":\"wrong\"}",
+        "[15:26:05.058] ❌ POST http://127.0.0.1:8000/api/v1/auth/login → 401 | {\"success\":false,\"message\":\"Invalid credentials\",\"error_code\":\"AUTH_FAILED\"}",
+        "[TC-03] Attempt 1: 401",
+        "[15:26:05.059] → POST (raw) http://127.0.0.1:8000/api/v1/auth/login | {\"username\":\"locktest_1773242763987\",\"password\":\"wrong\"}",
+        "[15:26:05.450] ❌ POST http://127.0.0.1:8000/api/v1/auth/login → 401 | {\"success\":false,\"message\":\"Invalid credentials\",\"error_code\":\"AUTH_FAILED\"}",
+        "[TC-03] Attempt 2: 401",
+        "[15:26:05.451] → POST (raw) http://127.0.0.1:8000/api/v1/auth/login | {\"username\":\"locktest_1773242763987\",\"password\":\"wrong\"}",
+        "[15:26:06.000] ❌ POST http://127.0.0.1:8000/api/v1/auth/login → 401 | {\"success\":false,\"message\":\"Invalid credentials\",\"error_code\":\"AUTH_FAILED\"}",
+        "[TC-03] Attempt 3: 401",
+        "[15:26:06.001] → POST (raw) http://127.0.0.1:8000/api/v1/auth/login | {\"username\":\"locktest_1773242763987\",\"password\":\"wrong\"}",
+        "[15:26:06.395] ❌ POST http://127.0.0.1:8000/api/v1/auth/login → 401 | {\"success\":false,\"message\":\"Invalid credentials\",\"error_code\":\"AUTH_FAILED\"}",
+        "[TC-03] Attempt 4: 401",
+        "[15:26:06.398] → POST (raw) http://127.0.0.1:8000/api/v1/auth/login | {\"username\":\"locktest_1773242763987\",\"password\":\"wrong\"}",
+        "[15:26:06.900] ❌ POST http://127.0.0.1:8000/api/v1/auth/login → 401 | {\"success\":false,\"message\":\"Invalid credentials\",\"error_code\":\"AUTH_FAILED\"}",
+        "[TC-03] Attempt 5: 401",
+        "[15:26:06.902] → POST (raw) http://127.0.0.1:8000/api/v1/auth/login | {\"username\":\"locktest_1773242763987\",\"password\":\"Password1!\"}",
+        "[15:26:06.954] ❌ POST http://127.0.0.1:8000/api/v1/auth/login → 423 | {\"success\":false,\"message\":\"Account locked. Try again in 15 minute(s).\",\"error_code\":\"ACCOUNT_LOCKED\"}",
+        "[TC-03] 6th attempt (correct pw): 423 | {\"success\":false,\"message\":\"Account locked. Try again in 15 minute(s).\",\"error_code\":\"ACCOUNT_LOCKED\"}"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-04: should change password and reject old",
+      "suite": "01 — Authentication & User Management",
+      "status": "passed",
+      "duration": 4195,
+      "stdout": [
+        "[15:26:07.825] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:07.826] → POST http://127.0.0.1:8000/api/v1/users | {\"firstname\":\"PW\",\"surname\":\"Change\",\"username\":\"pwchange_1773242767826\",\"password\":\"OldPass1!\",\"access_level\":\"User\",\"email\":\"pwchange_1773242767826@test.com\",\"active\":true}",
+        "[15:26:08.653] ✅ POST http://127.0.0.1:8000/api/v1/users → 201 | {\"success\":true,\"user\":{\"id\":38,\"firstname\":\"PW\",\"surname\":\"Change\",\"username\":\"pwchange_1773242767826\",\"access_level\":\"User\",\"email\":\"pwchange_1773242767826@test.com\",\"active\":true,\"assembly_id\":null}}",
+        "[15:26:08.653] → POST (raw) http://127.0.0.1:8000/api/v1/auth/login | {\"username\":\"pwchange_1773242767826\",\"password\":\"OldPass1!\"}",
+        "[15:26:09.192] ✅ POST http://127.0.0.1:8000/api/v1/auth/login → 200 | {\"success\":true,\"token\":\"92|Nu0ZxPUy0uuUYf9K5w1EJZqM1jFiqMSLQYJdGrd50587212d\",\"user\":{\"id\":38,\"firstname\":\"PW\",\"surname\":\"Change\",\"username\":\"pwchange_1773242767826\",\"access_level\":\"User\",\"assembly_id\":null},\"expires_at\":\"2026-03-11T23:26:09.183538Z\"}",
+        "[TC-04] Got token for pwchange_1773242767826",
+        "[TC-04] Change password: 200 | {\"success\":true,\"message\":\"Password changed successfully\"}",
+        "[15:26:10.334] → POST (raw) http://127.0.0.1:8000/api/v1/auth/login | {\"username\":\"pwchange_1773242767826\",\"password\":\"OldPass1!\"}",
+        "[15:26:10.799] ❌ POST http://127.0.0.1:8000/api/v1/auth/login → 401 | {\"success\":false,\"message\":\"Invalid credentials\",\"error_code\":\"AUTH_FAILED\"}",
+        "[15:26:10.801] → POST (raw) http://127.0.0.1:8000/api/v1/auth/login | {\"username\":\"pwchange_1773242767826\",\"password\":\"NewPass2@\"}",
+        "[15:26:11.192] ✅ POST http://127.0.0.1:8000/api/v1/auth/login → 200 | {\"success\":true,\"token\":\"93|fa21YjiWgoFmCdv68UNIHmxQAT3lxTzE4RxWYdbMa7dbe8db\",\"user\":{\"id\":38,\"firstname\":\"PW\",\"surname\":\"Change\",\"username\":\"pwchange_1773242767826\",\"access_level\":\"User\",\"assembly_id\":null},\"expires_at\":\"2026-03-11T23:26:11.185250Z\"}"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-05: should not reveal whether email exists",
+      "suite": "01 — Authentication & User Management",
+      "status": "passed",
+      "duration": 1496,
+      "stdout": [
+        "[15:26:11.998] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:11.999] → POST (raw) http://127.0.0.1:8000/api/v1/auth/forgot-password | {\"email\":\"admin@braeside.org\"}",
+        "[15:26:12.583] ✅ POST http://127.0.0.1:8000/api/v1/auth/forgot-password → 200 | {\"success\":true,\"message\":\"If a matching account was found, a password reset link has been sent.\"}",
+        "[TC-05] Existing email: 200",
+        "[15:26:12.585] → POST (raw) http://127.0.0.1:8000/api/v1/auth/forgot-password | {\"email\":\"nobody@example.com\"}",
+        "[15:26:12.846] ✅ POST http://127.0.0.1:8000/api/v1/auth/forgot-password → 200 | {\"success\":true,\"message\":\"If a matching account was found, a password reset link has been sent.\"}",
+        "[TC-05] Non-existent email: 200"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-06: should create, disable, and enable a user",
+      "suite": "01 — Authentication & User Management",
+      "status": "passed",
+      "duration": 3350,
+      "stdout": [
+        "[15:26:13.535] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:13.536] → POST http://127.0.0.1:8000/api/v1/users | {\"firstname\":\"Mgmt\",\"surname\":\"User\",\"username\":\"mgmt_1773242773536\",\"password\":\"Password1!\",\"access_level\":\"User\",\"email\":\"mgmt_1773242773536@test.com\",\"active\":true}",
+        "[15:26:14.361] ✅ POST http://127.0.0.1:8000/api/v1/users → 201 | {\"success\":true,\"user\":{\"id\":39,\"firstname\":\"Mgmt\",\"surname\":\"User\",\"username\":\"mgmt_1773242773536\",\"access_level\":\"User\",\"email\":\"mgmt_1773242773536@test.com\",\"active\":true,\"assembly_id\":null}}",
+        "[TC-06] Created user: id=39",
+        "[15:26:14.361] → POST (raw) http://127.0.0.1:8000/api/v1/auth/login | {\"username\":\"mgmt_1773242773536\",\"password\":\"Password1!\"}",
+        "[15:26:14.793] ✅ POST http://127.0.0.1:8000/api/v1/auth/login → 200 | {\"success\":true,\"token\":\"94|n360rEQ9WOFOZf5EBx3LMimNO8cMkk3Xzc3Iplwn428c1aac\",\"user\":{\"id\":39,\"firstname\":\"Mgmt\",\"surname\":\"User\",\"username\":\"mgmt_1773242773536\",\"access_level\":\"User\",\"assembly_id\":null},\"expires_at\":\"2026-03-11T23:26:14.785951Z\"}",
+        "[TC-06] Login 1: 200",
+        "[15:26:14.795] → PATCH http://127.0.0.1:8000/api/v1/users/39/disable",
+        "[15:26:14.891] ✅ PATCH http://127.0.0.1:8000/api/v1/users/39/disable → 200 | {\"success\":true,\"message\":\"User disabled\"}",
+        "[TC-06] Disable: 200",
+        "[15:26:14.894] → POST (raw) http://127.0.0.1:8000/api/v1/auth/login | {\"username\":\"mgmt_1773242773536\",\"password\":\"Password1!\"}",
+        "[15:26:15.407] ❌ POST http://127.0.0.1:8000/api/v1/auth/login → 403 | {\"success\":false,\"message\":\"Account disabled\",\"error_code\":\"ACCOUNT_DISABLED\"}",
+        "[TC-06] Login after disable: 403",
+        "[15:26:15.409] → PATCH http://127.0.0.1:8000/api/v1/users/39/enable",
+        "[15:26:15.469] ✅ PATCH http://127.0.0.1:8000/api/v1/users/39/enable → 200 | {\"success\":true,\"message\":\"User enabled\"}",
+        "[TC-06] Enable: 200",
+        "[15:26:15.474] → POST (raw) http://127.0.0.1:8000/api/v1/auth/login | {\"username\":\"mgmt_1773242773536\",\"password\":\"Password1!\"}",
+        "[15:26:16.002] ✅ POST http://127.0.0.1:8000/api/v1/auth/login → 200 | {\"success\":true,\"token\":\"95|rtzcNmIys8sEtCFSrRZwEX212AfRJViRF4PNJbmF63efd60f\",\"user\":{\"id\":39,\"firstname\":\"Mgmt\",\"surname\":\"User\",\"username\":\"mgmt_1773242773536\",\"access_level\":\"User\",\"assembly_id\":null},\"expires_at\":\"2026-03-11T23:26:15.999233Z\"}",
+        "[TC-06] Login after enable: 200"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-07: should add a new member via UI",
+      "suite": "02 — Member Management",
+      "status": "passed",
+      "duration": 6947,
+      "stdout": [
+        "[15:26:16.930] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:16.930] UI Login: navigating to /login for user admin",
+        "[15:26:19.897] UI Login: filling form",
+        "[15:26:20.028] UI Login: submitting",
+        "[15:26:20.863] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[TC-07] Navigating to /members/new",
+        "[TC-07] Form visible at http://127.0.0.1:8000/members/new"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-08: should edit member details",
+      "suite": "02 — Member Management",
+      "status": "passed",
+      "duration": 856,
+      "stdout": [
+        "[15:26:23.904] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[TC-08] Creating member",
+        "[15:26:23.904] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"EditTest\",\"surname\":\"Original\",\"email\":\"test1773242783904@braeside-test.com\",\"cell\":\"+27712783904\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[15:26:24.014] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Edittest\",\"surname\":\"Original\",\"email\":\"test1773242783904@braeside-test.com\",\"cell\":\"+27712783904\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-11T15:26:24.000000Z\",\"cr",
+        "[TC-08] Created member id=104",
+        "[15:26:24.014] → PUT http://127.0.0.1:8000/api/v1/members/104 | {\"surname\":\"Updated\",\"dob\":\"1990-05-15\",\"gender\":\"M\",\"assembly_id\":1}",
+        "[15:26:24.065] ✅ PUT http://127.0.0.1:8000/api/v1/members/104 → 200 | {\"success\":true,\"member\":{\"member_id\":104,\"title_id\":null,\"name\":\"Edittest\",\"surname\":\"Updated\",\"gender\":\"M\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"marital\":null,\"email\":\"test1773242783904@braeside-test.com\",\"cell\":\"+27712783904\",\"telephone\":null,\"address\":null,\"join_date\":null,\"membership_type\":\"Full",
+        "[TC-08] PUT result: 200",
+        "[15:26:24.067] → GET http://127.0.0.1:8000/api/v1/members/104",
+        "[15:26:24.123] ✅ GET http://127.0.0.1:8000/api/v1/members/104 → 200 | {\"success\":true,\"member\":{\"member_id\":104,\"title_id\":null,\"name\":\"Edittest\",\"surname\":\"Updated\",\"gender\":\"M\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"marital\":null,\"email\":\"test1773242783904@braeside-test.com\",\"cell\":\"+27712783904\",\"telephone\":null,\"address\":null,\"join_date\":null,\"membership_type\":\"Full",
+        "[TC-08] After update: surname=Updated"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-09: should view member profile with financial data",
+      "suite": "02 — Member Management",
+      "status": "passed",
+      "duration": 8474,
+      "stdout": [
+        "[15:26:25.120] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[TC-09] Creating member with tithe",
+        "[15:26:25.121] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Beta\",\"surname\":\"SurnameEcho\",\"email\":\"test1773242785121@braeside-test.com\",\"cell\":\"+27712785121\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[15:26:25.180] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Beta\",\"surname\":\"Surnameecho\",\"email\":\"test1773242785121@braeside-test.com\",\"cell\":\"+27712785121\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-11T15:26:25.000000Z\",\"cre",
+        "[TC-09] Member id=105",
+        "[15:26:25.180] → POST http://127.0.0.1:8000/api/v1/tithes | {\"member_id\":105,\"amount\":500,\"payment_mode\":\"Cash\",\"date_paid\":\"2026-03-11\"}",
+        "[15:26:25.225] ✅ POST http://127.0.0.1:8000/api/v1/tithes → 201 | {\"success\":true,\"tithe_id\":25,\"receipt\":\"RCPT-BR-2026-03-00025\",\"member_name\":\"Beta Surnameecho\",\"amount\":500,\"sms_queued\":true,\"email_queued\":true}",
+        "[15:26:25.226] UI Login: navigating to /login for user admin",
+        "[15:26:29.038] UI Login: filling form",
+        "[15:26:29.088] UI Login: submitting",
+        "[15:26:29.597] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[TC-09] Profile page URL: http://127.0.0.1:8000/members/105"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-10: should soft delete and restore a member",
+      "suite": "02 — Member Management",
+      "status": "passed",
+      "duration": 431,
+      "stdout": [
+        "[15:26:33.241] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:33.241] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Beta\",\"surname\":\"SurnameEcho\",\"email\":\"test1773242793241@braeside-test.com\",\"cell\":\"+27712793241\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[15:26:33.329] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Beta\",\"surname\":\"Surnameecho\",\"email\":\"test1773242793241@braeside-test.com\",\"cell\":\"+27712793241\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-11T15:26:33.000000Z\",\"cre",
+        "[TC-10] Member id=106",
+        "[TC-10] Deleting member 106",
+        "[15:26:33.329] → DELETE http://127.0.0.1:8000/api/v1/members/106",
+        "[15:26:33.374] ✅ DELETE http://127.0.0.1:8000/api/v1/members/106 → 200 | {\"success\":true,\"message\":\"Member soft-deleted. Hard delete scheduled in 90 days.\"}",
+        "[TC-10] DELETE: 200",
+        "[TC-10] Restoring member 106",
+        "[15:26:33.375] → POST http://127.0.0.1:8000/api/v1/members/106/restore",
+        "[15:26:33.419] ✅ POST http://127.0.0.1:8000/api/v1/members/106/restore → 200 | {\"success\":true,\"message\":\"Member restored\",\"member\":{\"member_id\":106,\"title_id\":null,\"name\":\"Beta\",\"surname\":\"Surnameecho\",\"gender\":\"M\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"marital\":null,\"email\":\"test1773242793241@braeside-test.com\",\"cell\":\"+27712793241\",\"telephone\":null,\"address\":null,\"join_date\":",
+        "[TC-10] RESTORE: 200",
+        "[15:26:33.421] → GET http://127.0.0.1:8000/api/v1/members/106",
+        "[15:26:33.449] ✅ GET http://127.0.0.1:8000/api/v1/members/106 → 200 | {\"success\":true,\"member\":{\"member_id\":106,\"title_id\":null,\"name\":\"Beta\",\"surname\":\"Surnameecho\",\"gender\":\"M\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"marital\":null,\"email\":\"test1773242793241@braeside-test.com\",\"cell\":\"+27712793241\",\"telephone\":null,\"address\":null,\"join_date\":null,\"membership_type\":\"Full",
+        "[TC-10] GET after restore: 200"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-11: should handle bulk import endpoint",
+      "suite": "02 — Member Management",
+      "status": "passed",
+      "duration": 252,
+      "stdout": [
+        "[15:26:33.676] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[TC-11] Testing POST /members/import",
+        "[15:26:33.677] → POST http://127.0.0.1:8000/api/v1/members/import | {}",
+        "[15:26:33.700] ❌ POST http://127.0.0.1:8000/api/v1/members/import → 405 | {\"message\":\"The POST method is not supported for route api/v1/members/import. Supported methods: GET, HEAD, PUT, DELETE.\",\"exception\":\"Symfony\\\\Component\\\\HttpKernel\\\\Exception\\\\MethodNotAllowedHttpException\",\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\frame",
+        "[TC-11] Result: 405"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-12: should search and filter members",
+      "suite": "02 — Member Management",
+      "status": "passed",
+      "duration": 367,
+      "stdout": [
+        "[15:26:33.949] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[TC-12] Creating members with unique tag: Bellerophon",
+        "[15:26:33.949] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Bellerophon\",\"surname\":\"Alpha\",\"email\":\"test1773242793949@braeside-test.com\",\"cell\":\"+27712793949\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[15:26:33.992] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Bellerophon\",\"surname\":\"Alpha\",\"email\":\"test1773242793949@braeside-test.com\",\"cell\":\"+27712793949\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-11T15:26:33.000000Z\",\"cr",
+        "[15:26:33.992] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Beta\",\"surname\":\"Other\",\"email\":\"test1773242793950@braeside-test.com\",\"cell\":\"+27712793950\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[15:26:34.033] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Beta\",\"surname\":\"Other\",\"email\":\"test1773242793950@braeside-test.com\",\"cell\":\"+27712793950\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-11T15:26:34.000000Z\",\"created_a",
+        "[TC-12] Searching...",
+        "[15:26:34.034] → GET http://127.0.0.1:8000/api/v1/members?search=Bellerophon",
+        "[15:26:34.079] ✅ GET http://127.0.0.1:8000/api/v1/members?search=Bellerophon → 200 | {\"success\":true,\"data\":{\"current_page\":1,\"data\":[{\"member_id\":4,\"name\":\"Bellerophon\",\"surname\":\"Alpha\",\"email\":\"test1773240741624@braeside-test.com\",\"cell\":\"+27710741624\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"status_level\":\"Active\",\"church_title\":null,\"assembly\":null,\"assembly_id\":1,\"dob\":\"1",
+        "[TC-12] Search result: 200, data: {\"success\":true,\"data\":{\"current_page\":1,\"data\":[{\"member_id\":4,\"name\":\"Bellerophon\",\"surname\":\"Alpha\",\"email\":\"test1773240741624@braeside-test.com\",\"cell\":\"+27710741624\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"status_level\":\"Active\",\"church_title\":null,\"assembly\":null,\"assembly_id\":1,\"dob\":\"1",
+        "[TC-12] Found 2 results"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-13: should record a tithe with receipt generation",
+      "suite": "03 — Tithes",
+      "status": "passed",
+      "duration": 545,
+      "stdout": [
+        "[15:26:34.397] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:34.397] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Hotel\",\"surname\":\"SurnameAlpha\",\"email\":\"test1773242794397@braeside-test.com\",\"cell\":\"+27712794397\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[15:26:34.466] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Hotel\",\"surname\":\"Surnamealpha\",\"email\":\"test1773242794397@braeside-test.com\",\"cell\":\"+27712794397\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-11T15:26:34.000000Z\",\"c",
+        "[TC-13] member_id=109",
+        "[15:26:34.466] → POST http://127.0.0.1:8000/api/v1/tithes | {\"member_id\":109,\"amount\":500,\"payment_mode\":\"Cash\",\"date_paid\":\"2026-03-11\"}",
+        "[15:26:34.526] ✅ POST http://127.0.0.1:8000/api/v1/tithes → 201 | {\"success\":true,\"tithe_id\":26,\"receipt\":\"RCPT-BR-2026-03-00026\",\"member_name\":\"Hotel Surnamealpha\",\"amount\":500,\"sms_queued\":true,\"email_queued\":true}",
+        "[TC-13] POST /tithes: 201"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-14: should list tithes with date filter",
+      "suite": "03 — Tithes",
+      "status": "passed",
+      "duration": 406,
+      "stdout": [
+        "[15:26:34.931] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:34.931] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Beta\",\"surname\":\"SurnameEcho\",\"email\":\"test1773242794931@braeside-test.com\",\"cell\":\"+27712794931\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[15:26:34.974] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Beta\",\"surname\":\"Surnameecho\",\"email\":\"test1773242794931@braeside-test.com\",\"cell\":\"+27712794931\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-11T15:26:34.000000Z\",\"cre",
+        "[15:26:34.975] → POST http://127.0.0.1:8000/api/v1/tithes | {\"member_id\":110,\"amount\":300,\"payment_mode\":\"Cash\",\"date_paid\":\"2026-03-11\"}",
+        "[15:26:35.010] ✅ POST http://127.0.0.1:8000/api/v1/tithes → 201 | {\"success\":true,\"tithe_id\":27,\"receipt\":\"RCPT-BR-2026-03-00027\",\"member_name\":\"Beta Surnameecho\",\"amount\":300,\"sms_queued\":true,\"email_queued\":true}",
+        "[15:26:35.010] → POST http://127.0.0.1:8000/api/v1/tithes | {\"member_id\":110,\"amount\":400,\"payment_mode\":\"Cash\",\"date_paid\":\"2026-03-11\"}",
+        "[15:26:35.055] ✅ POST http://127.0.0.1:8000/api/v1/tithes → 201 | {\"success\":true,\"tithe_id\":28,\"receipt\":\"RCPT-BR-2026-03-00028\",\"member_name\":\"Beta Surnameecho\",\"amount\":400,\"sms_queued\":true,\"email_queued\":true}",
+        "[15:26:35.055] → GET http://127.0.0.1:8000/api/v1/tithes",
+        "[15:26:35.086] ✅ GET http://127.0.0.1:8000/api/v1/tithes → 200 | {\"success\":true,\"data\":{\"current_page\":1,\"data\":[{\"tithe_id\":28,\"member_id\":110,\"firstname\":\"Beta\",\"surname\":\"Surnameecho\",\"date_paid\":\"2026-03-11T00:00:00.000000Z\",\"amount\":\"400.00\",\"receipt\":\"RCPT-BR-2026-03-00028\",\"receipted_by\":\"System Admin\",\"payment_mode\":\"Cash\",\"sms_sent\":false,\"email_sent\":f"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-15: should generate unique receipt numbers",
+      "suite": "03 — Tithes",
+      "status": "passed",
+      "duration": 426,
+      "stdout": [
+        "[15:26:35.359] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:35.359] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Juliet\",\"surname\":\"SurnameGamma\",\"email\":\"test1773242795359@braeside-test.com\",\"cell\":\"+27712795359\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[15:26:35.408] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Juliet\",\"surname\":\"Surnamegamma\",\"email\":\"test1773242795359@braeside-test.com\",\"cell\":\"+27712795359\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-11T15:26:35.000000Z\",\"",
+        "[15:26:35.408] → POST http://127.0.0.1:8000/api/v1/tithes | {\"member_id\":111,\"amount\":100,\"payment_mode\":\"Cash\",\"date_paid\":\"2026-03-11\"}",
+        "[15:26:35.452] ✅ POST http://127.0.0.1:8000/api/v1/tithes → 201 | {\"success\":true,\"tithe_id\":29,\"receipt\":\"RCPT-BR-2026-03-00029\",\"member_name\":\"Juliet Surnamegamma\",\"amount\":100,\"sms_queued\":true,\"email_queued\":true}",
+        "[15:26:35.452] → POST http://127.0.0.1:8000/api/v1/tithes | {\"member_id\":111,\"amount\":200,\"payment_mode\":\"Cash\",\"date_paid\":\"2026-03-11\"}",
+        "[15:26:35.502] ✅ POST http://127.0.0.1:8000/api/v1/tithes → 201 | {\"success\":true,\"tithe_id\":30,\"receipt\":\"RCPT-BR-2026-03-00030\",\"member_name\":\"Juliet Surnamegamma\",\"amount\":200,\"sms_queued\":true,\"email_queued\":true}",
+        "[TC-15] r1=RCPT-BR-2026-03-00029, r2=RCPT-BR-2026-03-00030"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-16: should create a pledge",
+      "suite": "04 — Pledges",
+      "status": "passed",
+      "duration": 512,
+      "stdout": [
+        "[15:26:35.860] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:35.861] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Alpha\",\"surname\":\"SurnameDelta\",\"email\":\"test1773242795860@braeside-test.com\",\"cell\":\"+27712795860\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[15:26:35.924] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Alpha\",\"surname\":\"Surnamedelta\",\"email\":\"test1773242795860@braeside-test.com\",\"cell\":\"+27712795860\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-11T15:26:35.000000Z\",\"c",
+        "[15:26:35.924] → POST http://127.0.0.1:8000/api/v1/pledges | {\"member_id\":112,\"amount_pledged\":1000,\"date\":\"2026-03-11\",\"pledge_towards\":\"Building Fund\"}",
+        "[15:26:36.006] ✅ POST http://127.0.0.1:8000/api/v1/pledges → 201 | {\"success\":true,\"pledge_id\":13}",
+        "[TC-16] POST /pledges: 201 | {\"success\":true,\"pledge_id\":13}"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-17: should make a partial pledge payment",
+      "suite": "04 — Pledges",
+      "status": "passed",
+      "duration": 563,
+      "stdout": [
+        "[15:26:36.380] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:36.381] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Beta\",\"surname\":\"SurnameEcho\",\"email\":\"test1773242796381@braeside-test.com\",\"cell\":\"+27712796381\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[15:26:36.496] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Beta\",\"surname\":\"Surnameecho\",\"email\":\"test1773242796381@braeside-test.com\",\"cell\":\"+27712796381\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-11T15:26:36.000000Z\",\"cre",
+        "[15:26:36.496] → POST http://127.0.0.1:8000/api/v1/pledges | {\"member_id\":113,\"amount_pledged\":1000,\"date\":\"2026-03-11\",\"pledge_towards\":\"Building Fund\"}",
+        "[15:26:36.542] ✅ POST http://127.0.0.1:8000/api/v1/pledges → 201 | {\"success\":true,\"pledge_id\":14}",
+        "[TC-17] pledge_id=14",
+        "[15:26:36.542] → POST http://127.0.0.1:8000/api/v1/pledges/14/payments | {\"amount_paid\":400,\"date\":\"2026-03-11\"}",
+        "[15:26:36.593] ✅ POST http://127.0.0.1:8000/api/v1/pledges/14/payments → 201 | {\"success\":true,\"receipt\":\"RCPT-BR-2026-03-00007\",\"balance_due\":600,\"pledge_status\":\"Open\"}",
+        "[TC-17] payment: 201"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-18: should auto-honour pledge when fully paid",
+      "suite": "04 — Pledges",
+      "status": "passed",
+      "duration": 733,
+      "stdout": [
+        "[15:26:36.974] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:36.974] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Echo\",\"surname\":\"SurnameHotel\",\"email\":\"test1773242796974@braeside-test.com\",\"cell\":\"+27712796974\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[15:26:37.036] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Echo\",\"surname\":\"Surnamehotel\",\"email\":\"test1773242796974@braeside-test.com\",\"cell\":\"+27712796974\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-11T15:26:37.000000Z\",\"cr",
+        "[15:26:37.036] → POST http://127.0.0.1:8000/api/v1/pledges | {\"member_id\":114,\"amount_pledged\":500,\"date\":\"2026-03-11\",\"pledge_towards\":\"Building Fund\"}",
+        "[15:26:37.088] ✅ POST http://127.0.0.1:8000/api/v1/pledges → 201 | {\"success\":true,\"pledge_id\":15}",
+        "[15:26:37.089] → POST http://127.0.0.1:8000/api/v1/pledges/15/payments | {\"amount_paid\":200,\"date\":\"2026-03-11\"}",
+        "[15:26:37.135] ✅ POST http://127.0.0.1:8000/api/v1/pledges/15/payments → 201 | {\"success\":true,\"receipt\":\"RCPT-BR-2026-03-00008\",\"balance_due\":300,\"pledge_status\":\"Open\"}",
+        "[15:26:37.135] → POST http://127.0.0.1:8000/api/v1/pledges/15/payments | {\"amount_paid\":300,\"date\":\"2026-03-11\"}",
+        "[15:26:37.211] ✅ POST http://127.0.0.1:8000/api/v1/pledges/15/payments → 201 | {\"success\":true,\"receipt\":\"RCPT-BR-2026-03-00009\",\"balance_due\":0,\"pledge_status\":\"Honoured\"}",
+        "[15:26:37.211] → GET http://127.0.0.1:8000/api/v1/pledges/15",
+        "[15:26:37.258] ✅ GET http://127.0.0.1:8000/api/v1/pledges/15 → 200 | {\"success\":true,\"pledge\":{\"pledge_id\":15,\"member_id\":114,\"firstname\":\"Echo\",\"surname\":\"Surnamehotel\",\"date\":\"2026-03-11\",\"amount_pledged\":\"500.00\",\"date_to_honour_pledge\":null,\"pledge_status\":\"Honoured\",\"pledge_towards\":\"Building Fund\",\"balance_due\":\"0.00\",\"payments_to_date\":\"500.00\",\"receipted_by\":",
+        "[TC-18] balance=0.00, status=Honoured"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-19: should block overpayment",
+      "suite": "04 — Pledges",
+      "status": "passed",
+      "duration": 515,
+      "stdout": [
+        "[15:26:37.716] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:37.717] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Golf\",\"surname\":\"SurnameJuliet\",\"email\":\"test1773242797716@braeside-test.com\",\"cell\":\"+27712797716\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[15:26:37.776] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Golf\",\"surname\":\"Surnamejuliet\",\"email\":\"test1773242797716@braeside-test.com\",\"cell\":\"+27712797716\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-11T15:26:37.000000Z\",\"c",
+        "[15:26:37.776] → POST http://127.0.0.1:8000/api/v1/pledges | {\"member_id\":115,\"amount_pledged\":200,\"date\":\"2026-03-11\",\"pledge_towards\":\"Building Fund\"}",
+        "[15:26:37.837] ✅ POST http://127.0.0.1:8000/api/v1/pledges → 201 | {\"success\":true,\"pledge_id\":16}",
+        "[15:26:37.838] → POST http://127.0.0.1:8000/api/v1/pledges/16/payments | {\"amount_paid\":300,\"date\":\"2026-03-11\"}",
+        "[15:26:37.895] ❌ POST http://127.0.0.1:8000/api/v1/pledges/16/payments → 400 | {\"success\":false,\"message\":\"Payment exceeds balance due\",\"error_code\":\"INSUFFICIENT_BALANCE\"}",
+        "[TC-19] overpayment: 400"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-20: should list and filter pledges",
+      "suite": "04 — Pledges",
+      "status": "passed",
+      "duration": 370,
+      "stdout": [
+        "[15:26:38.250] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:38.250] → GET http://127.0.0.1:8000/api/v1/pledges",
+        "[15:26:38.301] ✅ GET http://127.0.0.1:8000/api/v1/pledges → 200 | {\"success\":true,\"data\":{\"current_page\":1,\"data\":[{\"pledge_id\":1,\"member_id\":68,\"firstname\":\"India\",\"surname\":\"Surnamebeta\",\"date\":\"2026-03-11\",\"amount_pledged\":\"1000.00\",\"date_to_honour_pledge\":null,\"pledge_status\":\"Open\",\"pledge_towards\":\"Building Fund\",\"balance_due\":\"1000.00\",\"payments_to_date\":\"0"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-21: should record a freewill offering",
+      "suite": "05 — Offerings",
+      "status": "passed",
+      "duration": 320,
+      "stdout": [
+        "[15:26:38.646] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:38.647] → POST http://127.0.0.1:8000/api/v1/offerings | {\"amount_received\":2500,\"date\":\"2026-03-11\"}",
+        "[15:26:38.681] ✅ POST http://127.0.0.1:8000/api/v1/offerings → 201 | {\"success\":true,\"offering_id\":2}",
+        "[TC-21] POST /offerings: 201"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-22: should list offerings with date filter",
+      "suite": "05 — Offerings",
+      "status": "passed",
+      "duration": 347,
+      "stdout": [
+        "[15:26:38.976] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:38.977] → GET http://127.0.0.1:8000/api/v1/offerings",
+        "[15:26:39.040] ✅ GET http://127.0.0.1:8000/api/v1/offerings → 200 | {\"success\":true,\"data\":{\"current_page\":1,\"data\":[{\"offering_id\":2,\"date\":\"2026-03-11\",\"amount_received\":\"2500.00\",\"country_id\":null,\"province_id\":null,\"district_id\":null,\"region_id\":null,\"assembly_id\":null,\"created_at\":\"2026-03-11 15:26:38\",\"updated_at\":\"2026-03-11 15:26:38\"},{\"offering_id\":1,\"date\""
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-23: should create a cell group",
+      "suite": "06 — Cell Groups",
+      "status": "passed",
+      "duration": 383,
+      "stdout": [
+        "[15:26:39.368] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:39.368] → POST http://127.0.0.1:8000/api/v1/cell-groups | {\"group_name\":\"Group 1773242799368\"}",
+        "[15:26:39.478] ✅ POST http://127.0.0.1:8000/api/v1/cell-groups → 201 | {\"success\":true,\"group_id\":11}",
+        "[TC-23] POST /cell-groups: 201 | {\"success\":true,\"group_id\":11}"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-24: should assign members to a cell group",
+      "suite": "06 — Cell Groups",
+      "status": "passed",
+      "duration": 501,
+      "stdout": [
+        "[15:26:39.789] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:39.789] → POST http://127.0.0.1:8000/api/v1/cell-groups | {\"group_name\":\"Test Group 1773242799789\"}",
+        "[15:26:39.897] ✅ POST http://127.0.0.1:8000/api/v1/cell-groups → 201 | {\"success\":true,\"group_id\":12}",
+        "[TC-24] group_id=12",
+        "[15:26:39.897] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Alpha\",\"surname\":\"SurnameDelta\",\"email\":\"test1773242799790@braeside-test.com\",\"cell\":\"+27712799790\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[15:26:39.941] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Alpha\",\"surname\":\"Surnamedelta\",\"email\":\"test1773242799790@braeside-test.com\",\"cell\":\"+27712799790\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-11T15:26:39.000000Z\",\"c",
+        "[TC-24] member_id=116",
+        "[15:26:39.941] → POST http://127.0.0.1:8000/api/v1/cell-groups/12/members | {\"member_ids\":[116]}",
+        "[15:26:39.975] ✅ POST http://127.0.0.1:8000/api/v1/cell-groups/12/members → 200 | {\"success\":true,\"message\":\"1 members assigned\"}",
+        "[TC-24] assign: 200"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-25: should remove a member from a cell group",
+      "suite": "06 — Cell Groups",
+      "status": "passed",
+      "duration": 461,
+      "stdout": [
+        "[15:26:40.269] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:40.269] → POST http://127.0.0.1:8000/api/v1/cell-groups | {\"group_name\":\"Test Group 1773242800269\"}",
+        "[15:26:40.327] ✅ POST http://127.0.0.1:8000/api/v1/cell-groups → 201 | {\"success\":true,\"group_id\":13}",
+        "[15:26:40.328] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Alpha\",\"surname\":\"SurnameDelta\",\"email\":\"test1773242800270@braeside-test.com\",\"cell\":\"+27712800270\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[15:26:40.371] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Alpha\",\"surname\":\"Surnamedelta\",\"email\":\"test1773242800270@braeside-test.com\",\"cell\":\"+27712800270\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-11T15:26:40.000000Z\",\"c",
+        "[15:26:40.371] → POST http://127.0.0.1:8000/api/v1/cell-groups/13/members | {\"member_ids\":[117]}",
+        "[15:26:40.405] ✅ POST http://127.0.0.1:8000/api/v1/cell-groups/13/members → 200 | {\"success\":true,\"message\":\"1 members assigned\"}",
+        "[15:26:40.405] → DELETE http://127.0.0.1:8000/api/v1/cell-groups/13/members/117",
+        "[15:26:40.434] ✅ DELETE http://127.0.0.1:8000/api/v1/cell-groups/13/members/117 → 200 | {\"success\":true,\"message\":\"Member removed from group\"}",
+        "[TC-25] remove: 200"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-26: should record a cell group activity",
+      "suite": "06 — Cell Groups",
+      "status": "passed",
+      "duration": 420,
+      "stdout": [
+        "[15:26:40.757] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:40.758] → POST http://127.0.0.1:8000/api/v1/cell-groups | {\"group_name\":\"Test Group 1773242800757\"}",
+        "[15:26:40.799] ✅ POST http://127.0.0.1:8000/api/v1/cell-groups → 201 | {\"success\":true,\"group_id\":14}",
+        "[15:26:40.799] → POST http://127.0.0.1:8000/api/v1/cell-groups/14/activities | {\"date\":\"2026-03-11\",\"theme\":\"Prayer and Worship\",\"attendance\":15,\"new_believers\":2,\"offering\":150}",
+        "[15:26:40.848] ✅ POST http://127.0.0.1:8000/api/v1/cell-groups/14/activities → 201 | {\"success\":true,\"message\":\"Activity recorded\"}",
+        "[TC-26] activity: 201 | {\"success\":true,\"message\":\"Activity recorded\"}"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-27: should view cell group detail with members and activities",
+      "suite": "06 — Cell Groups",
+      "status": "passed",
+      "duration": 385,
+      "stdout": [
+        "[15:26:41.203] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:41.203] → POST http://127.0.0.1:8000/api/v1/cell-groups | {\"group_name\":\"Test Group 1773242801203\"}",
+        "[15:26:41.276] ✅ POST http://127.0.0.1:8000/api/v1/cell-groups → 201 | {\"success\":true,\"group_id\":15}",
+        "[15:26:41.276] → GET http://127.0.0.1:8000/api/v1/cell-groups/15",
+        "[15:26:41.307] ✅ GET http://127.0.0.1:8000/api/v1/cell-groups/15 → 200 | {\"success\":true,\"group\":{\"group_id\":15,\"group_name\":\"Test Group 1773242801203\",\"leader_name\":null,\"leader_surname\":null,\"cell_group_area\":null,\"member_id\":null,\"area_id\":null,\"country_id\":null,\"province_id\":null,\"district_id\":null,\"region_id\":null,\"assembly_id\":null,\"created_at\":\"2026-03-11 15:26:41",
+        "[TC-27] detail: 200"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-28: should send a bulk SMS announcement",
+      "suite": "07 — SMS & Announcements",
+      "status": "passed",
+      "duration": 385,
+      "stdout": [
+        "[15:26:41.632] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:41.632] → POST http://127.0.0.1:8000/api/v1/announcements | {\"message\":\"Sunday service at 9am. God bless!\"}",
+        "[15:26:41.717] ✅ POST http://127.0.0.1:8000/api/v1/announcements → 202 | {\"success\":true,\"announcement_id\":3,\"estimated_recipients\":117}",
+        "[TC-28] POST /announcements: 202"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-29: should list announcement history",
+      "suite": "07 — SMS & Announcements",
+      "status": "passed",
+      "duration": 356,
+      "stdout": [
+        "[15:26:42.017] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:42.017] → GET http://127.0.0.1:8000/api/v1/announcements",
+        "[15:26:42.107] ✅ GET http://127.0.0.1:8000/api/v1/announcements → 200 | {\"success\":true,\"data\":{\"current_page\":1,\"data\":[{\"announcement_id\":3,\"date\":\"2026-03-11\",\"announcement\":\"Sunday service at 9am. God bless!\",\"announcement_to\":\"[]\",\"posted_by\":\"System Admin\",\"assembly\":null,\"total_recipients\":117,\"total_sent\":0,\"total_failed\":0,\"country_id\":null,\"province_id\":null,\""
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-30: should list and preview SMS templates",
+      "suite": "07 — SMS & Announcements",
+      "status": "passed",
+      "duration": 319,
+      "stdout": [
+        "[15:26:42.395] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:42.395] → GET http://127.0.0.1:8000/api/v1/sms-templates",
+        "[15:26:42.430] ✅ GET http://127.0.0.1:8000/api/v1/sms-templates → 200 | {\"success\":true,\"data\":[{\"id\":1,\"name\":\"tithe_receipt\",\"message_type\":\"sms\",\"subject\":null,\"content\":\"Dear {{name}}, your tithe of ZAR {{amount}} has been received. Receipt: {{receipt}}. God bless!\",\"max_length\":160,\"active\":1,\"assembly_id\":null,\"created_at\":\"2026-03-09 16:00:09\",\"updated_at\":\"2026-",
+        "[TC-30] templates: 200"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-31: should display dashboard KPIs and charts",
+      "suite": "08 — Dashboard",
+      "status": "passed",
+      "duration": 6063,
+      "stdout": [
+        "[15:26:42.775] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:42.775] UI Login: navigating to /login for user admin",
+        "[15:26:45.449] UI Login: filling form",
+        "[15:26:45.512] UI Login: submitting",
+        "[15:26:46.203] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[TC-31] Dashboard loaded, KPI card visible: false"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-32: should navigate via quick actions",
+      "suite": "08 — Dashboard",
+      "status": "passed",
+      "duration": 5053,
+      "stdout": [
+        "[15:26:48.918] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:48.919] UI Login: navigating to /login for user admin",
+        "[15:26:51.689] UI Login: filling form",
+        "[15:26:51.735] UI Login: submitting",
+        "[15:26:52.236] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-33: should generate a member report",
+      "suite": "09 — Reports",
+      "status": "passed",
+      "duration": 365,
+      "stdout": [
+        "[15:26:53.993] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:53.994] → GET http://127.0.0.1:8000/api/v1/reports/members?from=2025-01-01&to=2027-12-31",
+        "[15:26:54.056] ✅ GET http://127.0.0.1:8000/api/v1/reports/members?from=2025-01-01&to=2027-12-31 → 200 | {\"success\":true,\"data\":{\"current_page\":1,\"data\":[],\"first_page_url\":\"http://127.0.0.1:8000/api/v1/reports/members?page=1\",\"from\":null,\"last_page\":1,\"last_page_url\":\"http://127.0.0.1:8000/api/v1/reports/members?page=1\",\"links\":[{\"url\":null,\"label\":\"&laquo; Previous\",\"page\":null,\"active\":false},{\"url\"",
+        "[TC-33] members report: 200"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-34: should generate a tithe report",
+      "suite": "09 — Reports",
+      "status": "passed",
+      "duration": 539,
+      "stdout": [
+        "[15:26:54.377] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:54.378] → GET http://127.0.0.1:8000/api/v1/reports/tithes?from=2025-01-01&to=2027-12-31",
+        "[15:26:54.493] ✅ GET http://127.0.0.1:8000/api/v1/reports/tithes?from=2025-01-01&to=2027-12-31 → 200 | {\"success\":true,\"data\":{\"current_page\":1,\"data\":[{\"tithe_id\":1,\"member_id\":23,\"firstname\":\"Juliet\",\"surname\":\"Surnamegamma\",\"date_paid\":\"2026-03-11\",\"amount\":\"500.00\",\"receipt\":\"RCPT-BR-2026-03-00001\",\"receipted_by\":\"System Admin\",\"payment_mode\":\"Cash\",\"sms_sent\":0,\"email_sent\":0,\"receipt_pdf\":null,"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-35: should generate an offering report",
+      "suite": "09 — Reports",
+      "status": "passed",
+      "duration": 346,
+      "stdout": [
+        "[15:26:54.930] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:54.931] → GET http://127.0.0.1:8000/api/v1/reports/offerings?from=2025-01-01&to=2027-12-31",
+        "[15:26:54.980] ✅ GET http://127.0.0.1:8000/api/v1/reports/offerings?from=2025-01-01&to=2027-12-31 → 200 | {\"success\":true,\"data\":{\"current_page\":1,\"data\":[{\"offering_id\":1,\"date\":\"2026-03-11\",\"amount_received\":\"2500.00\",\"country_id\":null,\"province_id\":null,\"district_id\":null,\"region_id\":null,\"assembly_id\":null,\"created_at\":\"2026-03-11 15:22:17\",\"updated_at\":\"2026-03-11 15:22:17\"},{\"offering_id\":2,\"date\""
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-36: should generate a cell group report",
+      "suite": "09 — Reports",
+      "status": "passed",
+      "duration": 666,
+      "stdout": [
+        "[15:26:55.546] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:55.547] → GET http://127.0.0.1:8000/api/v1/reports/cell-groups?from=2025-01-01&to=2027-12-31",
+        "[15:26:55.617] ❌ GET http://127.0.0.1:8000/api/v1/reports/cell-groups?from=2025-01-01&to=2027-12-31 → 500 | {\"message\":\"SQLSTATE[42S02]: Base table or view not found: 1146 Table 'braeside.tb_cellgroupactivities' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: braeside, SQL: select cg.group_id, cg.group_name, COUNT(a.id) as meeting_count, AVG(a.attendance) as avg_attendance, SUM(a.",
+        "[TC-36] cell group report: 500 | {\"message\":\"SQLSTATE[42S02]: Base table or view not found: 1146 Table 'braeside.tb_cellgroupactivities' doesn't exist (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: braeside, SQL: select c"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-37: should generate a sunday service report",
+      "suite": "09 — Reports",
+      "status": "passed",
+      "duration": 507,
+      "stdout": [
+        "[15:26:56.015] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:56.015] → GET http://127.0.0.1:8000/api/v1/reports/sunday-services?from=2025-01-01&to=2027-12-31",
+        "[15:26:56.064] ✅ GET http://127.0.0.1:8000/api/v1/reports/sunday-services?from=2025-01-01&to=2027-12-31 → 200 | {\"success\":true,\"data\":{\"current_page\":1,\"data\":[{\"service_id\":3,\"date\":\"2026-06-15\",\"speaker\":\"Speaker A\",\"topic\":\"Topic A\",\"summary_of_topic\":null,\"assembly\":null,\"new_believers\":0,\"visitors\":0,\"attendance\":100,\"tithes\":\"0.00\",\"freewill_offering\":\"0.00\",\"country_id\":null,\"province_id\":null,\"distri"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-38: should record a Sunday service",
+      "suite": "10 — Sunday Services",
+      "status": "passed",
+      "duration": 392,
+      "stdout": [
+        "[15:26:56.563] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:56.563] → POST http://127.0.0.1:8000/api/v1/sunday-services | {\"date\":\"2025-01-24\",\"speaker\":\"Pastor Moyo\",\"topic\":\"Grace and Faith\",\"attendance\":250,\"new_believers\":5,\"visitors\":12}",
+        "[15:26:56.613] ✅ POST http://127.0.0.1:8000/api/v1/sunday-services → 201 | {\"success\":true,\"service_id\":5}",
+        "[TC-38] POST /sunday-services: 201 | {\"success\":true,\"service_id\":5}"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-39: should allow editing recent services and block old ones",
+      "suite": "10 — Sunday Services",
+      "status": "passed",
+      "duration": 477,
+      "stdout": [
+        "[15:26:56.996] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:56.996] → POST http://127.0.0.1:8000/api/v1/sunday-services | {\"date\":\"2026-03-11\",\"speaker\":\"Test Speaker\",\"topic\":\"Test Topic\",\"attendance\":100}",
+        "[15:26:57.119] ❌ POST http://127.0.0.1:8000/api/v1/sunday-services → 409 | {\"success\":false,\"message\":\"Service already recorded for this date\",\"error_code\":\"DUPLICATE_DATE\"}"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-40: should reject duplicate service date",
+      "suite": "10 — Sunday Services",
+      "status": "passed",
+      "duration": 421,
+      "stdout": [
+        "[15:26:57.489] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:57.490] → POST http://127.0.0.1:8000/api/v1/sunday-services | {\"date\":\"2026-06-15\",\"speaker\":\"Speaker A\",\"topic\":\"Topic A\",\"attendance\":100}",
+        "[15:26:57.526] ❌ POST http://127.0.0.1:8000/api/v1/sunday-services → 409 | {\"success\":false,\"message\":\"Service already recorded for this date\",\"error_code\":\"DUPLICATE_DATE\"}",
+        "[15:26:57.526] → POST http://127.0.0.1:8000/api/v1/sunday-services | {\"date\":\"2026-06-15\",\"speaker\":\"Speaker B\",\"topic\":\"Topic B\",\"attendance\":200}",
+        "[15:26:57.560] ❌ POST http://127.0.0.1:8000/api/v1/sunday-services → 409 | {\"success\":false,\"message\":\"Service already recorded for this date\",\"error_code\":\"DUPLICATE_DATE\"}",
+        "[TC-40] duplicate: 409"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-41: should view and filter audit log entries",
+      "suite": "11 — Audit Log",
+      "status": "passed",
+      "duration": 369,
+      "stdout": [
+        "[15:26:57.950] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:57.950] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Alpha\",\"surname\":\"SurnameDelta\",\"email\":\"test1773242817950@braeside-test.com\",\"cell\":\"+27712817950\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[15:26:58.026] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Alpha\",\"surname\":\"Surnamedelta\",\"email\":\"test1773242817950@braeside-test.com\",\"cell\":\"+27712817950\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-11T15:26:57.000000Z\",\"c",
+        "[15:26:58.027] → GET http://127.0.0.1:8000/api/v1/audit-logs",
+        "[15:26:58.062] ✅ GET http://127.0.0.1:8000/api/v1/audit-logs → 200 | <!DOCTYPE html>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n        <meta name=\"description\" content=\"Braeside Church Management System\">\n\n        <title>Braeside</title>\n\n        <!-- Fonts -->\n        <link",
+        "[TC-41] audit-logs: 200",
+        "[TC-41] logs type=object, isArray=false"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-42: should export audit log as CSV",
+      "suite": "11 — Audit Log",
+      "status": "passed",
+      "duration": 309,
+      "stdout": [
+        "[15:26:58.345] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:58.345] → GET http://127.0.0.1:8000/api/v1/audit-logs/export?format=csv",
+        "[15:26:58.395] ✅ GET http://127.0.0.1:8000/api/v1/audit-logs/export?format=csv → 200 | <!DOCTYPE html>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n        <meta name=\"description\" content=\"Braeside Church Management System\">\n\n        <title>Braeside</title>\n\n        <!-- Fonts -->\n        <link"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-43: should request a DSAR export",
+      "suite": "12 — POPIA & Security",
+      "status": "passed",
+      "duration": 356,
+      "stdout": [
+        "[15:26:58.700] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:58.701] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Alpha\",\"surname\":\"SurnameDelta\",\"email\":\"test1773242818700@braeside-test.com\",\"cell\":\"+27712818700\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[15:26:58.760] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Alpha\",\"surname\":\"Surnamedelta\",\"email\":\"test1773242818700@braeside-test.com\",\"cell\":\"+27712818700\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-11T15:26:58.000000Z\",\"c",
+        "[TC-43] member_id=119",
+        "[15:26:58.760] → POST http://127.0.0.1:8000/api/v1/popia/dsar/119",
+        "[15:26:58.790] ❌ POST http://127.0.0.1:8000/api/v1/popia/dsar/119 → 405 | {\"message\":\"The POST method is not supported for route api/v1/popia/dsar/119. Supported methods: GET, HEAD.\",\"exception\":\"Symfony\\\\Component\\\\HttpKernel\\\\Exception\\\\MethodNotAllowedHttpException\",\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Il",
+        "[TC-43] DSAR: 405"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-44: should anonymize member PII on erasure",
+      "suite": "12 — POPIA & Security",
+      "status": "passed",
+      "duration": 373,
+      "stdout": [
+        "[15:26:59.080] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:59.081] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Erasure\",\"surname\":\"Test\",\"email\":\"test1773242819080@braeside-test.com\",\"cell\":\"+27712819080\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[15:26:59.143] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Erasure\",\"surname\":\"Test\",\"email\":\"test1773242819080@braeside-test.com\",\"cell\":\"+27712819080\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-11T15:26:59.000000Z\",\"created",
+        "[15:26:59.143] → POST http://127.0.0.1:8000/api/v1/popia/erasure/120 | {\"password\":\"Password1!\"}",
+        "[15:26:59.166] ❌ POST http://127.0.0.1:8000/api/v1/popia/erasure/120 → 405 | {\"message\":\"The POST method is not supported for route api/v1/popia/erasure/120. Supported methods: GET, HEAD.\",\"exception\":\"Symfony\\\\Component\\\\HttpKernel\\\\Exception\\\\MethodNotAllowedHttpException\",\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\",
+        "[TC-44] erasure: 405"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-45: should manage member consents",
+      "suite": "12 — POPIA & Security",
+      "status": "passed",
+      "duration": 452,
+      "stdout": [
+        "[15:26:59.489] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:26:59.490] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Juliet\",\"surname\":\"SurnameGamma\",\"email\":\"test1773242819489@braeside-test.com\",\"cell\":\"+27712819489\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[15:26:59.573] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Juliet\",\"surname\":\"Surnamegamma\",\"email\":\"test1773242819489@braeside-test.com\",\"cell\":\"+27712819489\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-11T15:26:59.000000Z\",\"",
+        "[15:26:59.573] → GET http://127.0.0.1:8000/api/v1/members/121/consents",
+        "[15:26:59.631] ✅ GET http://127.0.0.1:8000/api/v1/members/121/consents → 200 | <!DOCTYPE html>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n        <meta name=\"description\" content=\"Braeside Church Management System\">\n\n        <title>Braeside</title>\n\n        <!-- Fonts -->\n        <link",
+        "[TC-45] consents: 200"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-46: should exclude members without SMS consent from bulk send",
+      "suite": "12 — POPIA & Security",
+      "status": "passed",
+      "duration": 687,
+      "stdout": [
+        "[15:27:00.012] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:27:00.013] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Gamma\",\"surname\":\"SurnameFoxtrot\",\"email\":\"test1773242820012@braeside-test.com\",\"cell\":\"+27799876543\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[15:27:00.176] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Gamma\",\"surname\":\"Surnamefoxtrot\",\"email\":\"test1773242820012@braeside-test.com\",\"cell\":\"+27799876543\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-11T15:27:00.000000Z\",",
+        "[15:27:00.176] → PUT http://127.0.0.1:8000/api/v1/members/122/consents | {\"sms\":false}",
+        "[15:27:00.212] ❌ PUT http://127.0.0.1:8000/api/v1/members/122/consents → 405 | {\"message\":\"The PUT method is not supported for route api/v1/members/122/consents. Supported methods: GET, HEAD.\",\"exception\":\"Symfony\\\\Component\\\\HttpKernel\\\\Exception\\\\MethodNotAllowedHttpException\",\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\sr",
+        "[15:27:00.212] → GET http://127.0.0.1:8000/api/v1/announcements/preview",
+        "[15:27:00.266] ❌ GET http://127.0.0.1:8000/api/v1/announcements/preview → 500 | {\"message\":\"App\\\\Http\\\\Controllers\\\\Api\\\\V1\\\\AnnouncementController::show(): Argument #1 ($id) must be of type int, string given, called in C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\ControllerDispatcher.php on line 46\",\"excepti",
+        "[TC-46] preview: 500"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-47: should require consent checkbox on member registration",
+      "suite": "12 — POPIA & Security",
+      "status": "passed",
+      "duration": 6425,
+      "stdout": [
+        "[15:27:00.677] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:27:00.678] UI Login: navigating to /login for user admin",
+        "[15:27:03.511] UI Login: filling form",
+        "[15:27:03.598] UI Login: submitting",
+        "[15:27:04.196] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[TC-47] Form visible at http://127.0.0.1:8000/members/new"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-48: should include security headers on all responses",
+      "suite": "12 — POPIA & Security",
+      "status": "passed",
+      "duration": 516,
+      "stdout": [
+        "[15:27:07.122] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[TC-48] headers: {\"host\":\"127.0.0.1:8000\",\"connection\":\"close\",\"x-powered-by\":\"PHP/8.5.1\",\"cache-control\":\"no-cache, private\",\"date\":\"Wed, 11 Mar 2026 15:27:07 GMT\",\"content-type\":\"application/json\",\"access-control-allow-origin\":\"*\"}"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-49: should scope data by assembly for non-admin users",
+      "suite": "12 — POPIA & Security",
+      "status": "passed",
+      "duration": 334,
+      "stdout": [
+        "[15:27:07.629] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:27:07.630] → GET http://127.0.0.1:8000/api/v1/members",
+        "[15:27:07.698] ✅ GET http://127.0.0.1:8000/api/v1/members → 200 | {\"success\":true,\"data\":{\"current_page\":1,\"data\":[{\"member_id\":4,\"name\":\"Bellerophon\",\"surname\":\"Alpha\",\"email\":\"test1773240741624@braeside-test.com\",\"cell\":\"+27710741624\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"status_level\":\"Active\",\"church_title\":null,\"assembly\":null,\"assembly_id\":1,\"dob\":\"1"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-50: should rate-limit login attempts",
+      "suite": "12 — POPIA & Security",
+      "status": "passed",
+      "duration": 3315,
+      "stdout": [
+        "[15:27:07.965] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:27:07.966] → POST http://127.0.0.1:8000/api/v1/users | {\"firstname\":\"Rate\",\"surname\":\"Test\",\"username\":\"ratetest_1773242827966\",\"password\":\"Password1!\",\"access_level\":\"User\",\"email\":\"ratetest_1773242827966@test.com\",\"active\":true}",
+        "[15:27:08.386] ✅ POST http://127.0.0.1:8000/api/v1/users → 201 | {\"success\":true,\"user\":{\"id\":40,\"firstname\":\"Rate\",\"surname\":\"Test\",\"username\":\"ratetest_1773242827966\",\"access_level\":\"User\",\"email\":\"ratetest_1773242827966@test.com\",\"active\":true,\"assembly_id\":null}}"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-51: should run purge command without errors",
+      "suite": "12 — POPIA & Security",
+      "status": "passed",
+      "duration": 532,
+      "stdout": [
+        "[15:27:11.376] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:27:11.377] → GET http://127.0.0.1:8000/api/v1/members",
+        "[15:27:11.539] ✅ GET http://127.0.0.1:8000/api/v1/members → 200 | {\"success\":true,\"data\":{\"current_page\":1,\"data\":[{\"member_id\":4,\"name\":\"Bellerophon\",\"surname\":\"Alpha\",\"email\":\"test1773240741624@braeside-test.com\",\"cell\":\"+27710741624\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"status_level\":\"Active\",\"church_title\":null,\"assembly\":null,\"assembly_id\":1,\"dob\":\"1"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-52: should verify legacy migration command exists",
+      "suite": "12 — POPIA & Security",
+      "status": "passed",
+      "duration": 308,
+      "stdout": [
+        "[15:27:11.860] Setup: baseURL=http://127.0.0.1:8000, token=89|otnyfhWHCetW...",
+        "[15:27:11.860] → GET http://127.0.0.1:8000/api/v1/members",
+        "[15:27:11.899] ✅ GET http://127.0.0.1:8000/api/v1/members → 200 | {\"success\":true,\"data\":{\"current_page\":1,\"data\":[{\"member_id\":4,\"name\":\"Bellerophon\",\"surname\":\"Alpha\",\"email\":\"test1773240741624@braeside-test.com\",\"cell\":\"+27710741624\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"status_level\":\"Active\",\"church_title\":null,\"assembly\":null,\"assembly_id\":1,\"dob\":\"1"
+      ],
+      "stderr": []
+    }
+  ]
+}
