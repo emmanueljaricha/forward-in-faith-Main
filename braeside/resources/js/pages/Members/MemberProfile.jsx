@@ -27,7 +27,12 @@ export default function MemberProfile() {
 
     const deleteMutation = useMutation({
         mutationFn: () => api.delete(`/members/${id}`),
-        onSuccess: () => { queryClient.invalidateQueries({ queryKey: ['members'] }); navigate('/members'); },
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['members'] });
+            // Brief success indication before redirect
+            alert('Member deactivated successfully');
+            navigate('/members');
+        },
     });
 
     const consentMutation = useMutation({
@@ -110,7 +115,7 @@ export default function MemberProfile() {
                     <button onClick={() => navigate(`/members/${id}/edit`)}
                         className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg transition-colors">Edit</button>
                     <button onClick={() => setShowDeleteModal(true)}
-                        className="px-4 py-2 bg-red-50 hover:bg-red-100 text-red-600 text-sm font-medium rounded-lg transition-colors">Delete</button>
+                        className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-lg transition-colors">Deactivate Member</button>
                 </div>
             </div>
 
@@ -257,21 +262,25 @@ export default function MemberProfile() {
                 </div>
             )}
 
-            {/* Delete Confirmation Modal */}
+            {/* Deactivate Confirmation Modal (F1.4) */}
             {showDeleteModal && (
                 <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-                    <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6">
-                        <h3 className="text-lg font-bold text-slate-900 mb-2">Delete Member?</h3>
-                        <p className="text-sm text-slate-500 mb-6">This will soft-delete the member. They can be restored within 90 days.</p>
+                    <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6">
+                        <h3 className="text-lg font-bold text-slate-900 mb-2">Deactivate Member</h3>
+                        <p className="text-sm text-slate-500 mb-6">
+                            Are you sure you want to deactivate <strong className="text-slate-700">{member.name} {member.surname}</strong>?
+                            They will be hidden from active lists. This can be reversed within 90 days, after which
+                            the record will be permanently deleted.
+                        </p>
                         <div className="flex gap-3">
                             <button onClick={() => setShowDeleteModal(false)}
                                 className="flex-1 py-2.5 border border-slate-300 text-slate-700 text-sm font-medium rounded-lg hover:bg-slate-50">Cancel</button>
                             <button onClick={() => deleteMutation.mutate()} disabled={deleteMutation.isPending}
                                 className="flex-1 py-2.5 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-lg disabled:opacity-50">
-                                {deleteMutation.isPending ? 'Deleting...' : 'Delete'}
+                                {deleteMutation.isPending ? 'Deactivating...' : 'Deactivate'}
                             </button>
                         </div>
-                        {deleteMutation.error && <p className="mt-3 text-sm text-red-600">{deleteMutation.error.response?.data?.message}</p>}
+                        {deleteMutation.error && <p className="mt-3 text-sm text-red-600">{deleteMutation.error.response?.data?.message || 'Failed to deactivate member'}</p>}
                     </div>
                 </div>
             )}
