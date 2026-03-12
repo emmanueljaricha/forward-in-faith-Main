@@ -10,6 +10,9 @@ export default function MemberProfile() {
     const [activeTab, setActiveTab] = useState('details');
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [consentMsg, setConsentMsg] = useState('');
+    const [showEraseStep, setShowEraseStep] = useState(0);
+    const [erasePassword, setErasePassword] = useState('');
+    const [eraseError, setEraseError] = useState('');
 
     const { data, isLoading } = useQuery({
         queryKey: ['member', id],
@@ -45,6 +48,18 @@ export default function MemberProfile() {
             const a = document.createElement('a');
             a.href = url; a.download = `member-${id}-data-export.json`; a.click();
             URL.revokeObjectURL(url);
+        },
+    });
+
+    const eraseMutation = useMutation({
+        mutationFn: () => api.delete(`/members/${id}/right-to-erasure`, { data: { admin_password: erasePassword } }),
+        onSuccess: () => {
+            setShowEraseStep(0);
+            queryClient.invalidateQueries({ queryKey: ['members'] });
+            navigate('/members');
+        },
+        onError: (err) => {
+            setEraseError(err.response?.data?.message || 'Erasure failed');
         },
     });
 
@@ -229,6 +244,16 @@ export default function MemberProfile() {
                             );
                         })}
                     </div>
+
+                    {/* Right to Erasure (F5.5) */}
+                    <div className="mt-8 pt-6 border-t border-slate-200">
+                        <h4 className="text-sm font-semibold text-red-700 mb-2">⚠️ Right to Erasure (POPIA)</h4>
+                        <p className="text-xs text-slate-500 mb-3">Permanently erase all personal data. Financial amounts are anonymized but preserved for regulatory compliance.</p>
+                        <button onClick={() => setShowEraseStep(1)}
+                            className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-lg transition-colors">
+                            Erase All Data
+                        </button>
+                    </div>
                 </div>
             )}
 
@@ -247,6 +272,58 @@ export default function MemberProfile() {
                             </button>
                         </div>
                         {deleteMutation.error && <p className="mt-3 text-sm text-red-600">{deleteMutation.error.response?.data?.message}</p>}
+                    </div>
+                </div>
+            )}
+
+            {/* Right to Erasure Modal (F5.5 — Two-Step) */}
+            {showEraseStep > 0 && (
+                <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+                    <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6">
+                        {showEraseStep === 1 && (
+                            <>
+                                <h3 className="text-lg font-bold text-red-700 mb-3">⚠️ Permanent Data Erasure</h3>
+                                <p className="text-sm text-slate-600 mb-2">
+                                    This will <strong>irreversibly erase</strong> all personal data for <strong>{member.name} {member.surname}</strong>.
+                                </p>
+                                <ul className="text-xs text-slate-500 mb-4 space-y-1 list-disc list-inside">
+                                    <li>Name, email, phone, address, DOB → set to "ERASED" or null</li>
+                                    <li>Financial amounts preserved for regulatory compliance</li>
+                                    <li>Cell group memberships removed</li>
+                                    <li>All consents revoked</li>
+                                    <li>A DSAR archive is stored before erasure</li>
+                                </ul>
+                                <p className="text-sm font-semibold text-red-600 mb-4">This CANNOT be undone.</p>
+                                <div className="flex gap-3">
+                                    <button onClick={() => setShowEraseStep(0)}
+                                        className="flex-1 py-2.5 border border-slate-300 text-slate-700 text-sm font-medium rounded-lg hover:bg-slate-50">Cancel</button>
+                                    <button onClick={() => { setShowEraseStep(2); setEraseError(''); }}
+                                        className="flex-1 py-2.5 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-lg">I Understand, Continue</button>
+                                </div>
+                            </>
+                        )}
+                        {showEraseStep === 2 && (
+                            <>
+                                <h3 className="text-lg font-bold text-red-700 mb-3">Confirm with Password</h3>
+                                <p className="text-sm text-slate-600 mb-4">Enter your admin password to confirm erasure of <strong>{member.name} {member.surname}</strong>.</p>
+                                <input
+                                    type="password"
+                                    value={erasePassword}
+                                    onChange={(e) => setErasePassword(e.target.value)}
+                                    placeholder="Enter your admin password"
+                                    className="w-full px-4 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-500 mb-4"
+                                />
+                                {eraseError && <p className="text-sm text-red-600 mb-3">{eraseError}</p>}
+                                <div className="flex gap-3">
+                                    <button onClick={() => { setShowEraseStep(0); setErasePassword(''); setEraseError(''); }}
+                                        className="flex-1 py-2.5 border border-slate-300 text-slate-700 text-sm font-medium rounded-lg hover:bg-slate-50">Cancel</button>
+                                    <button onClick={() => eraseMutation.mutate()} disabled={!erasePassword || eraseMutation.isPending}
+                                        className="flex-1 py-2.5 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-lg disabled:opacity-50">
+                                        {eraseMutation.isPending ? 'Erasing...' : 'Confirm Erasure'}
+                                    </button>
+                                </div>
+                            </>
+                        )}
                     </div>
                 </div>
             )}

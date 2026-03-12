@@ -33,11 +33,40 @@ export default function AuditLog() {
         { accessorKey: 'record_id', header: 'Record ID' },
     ];
 
+    const handleExport = async (format) => {
+        try {
+            const response = await api.get('/audit-log/export', {
+                params: { format, from: from || undefined, to: to || undefined, user: userFilter || undefined, table: tableFilter || undefined },
+                responseType: 'blob',
+            });
+            const url = URL.createObjectURL(response.data);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `audit_log.${format}`;
+            a.click();
+            URL.revokeObjectURL(url);
+        } catch (err) {
+            console.error('Export failed:', err);
+        }
+    };
+
     const inputCls = "px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500";
 
     return (
         <div>
-            <h1 className="text-2xl font-bold text-slate-900 mb-6">Audit Log</h1>
+            <div className="flex items-center justify-between mb-6">
+                <h1 className="text-2xl font-bold text-slate-900">Audit Log</h1>
+                <div className="flex gap-2">
+                    <button onClick={() => handleExport('csv')}
+                        className="px-3 py-2 border border-slate-300 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors">
+                        📋 Export CSV
+                    </button>
+                    <button onClick={() => handleExport('pdf')}
+                        className="px-3 py-2 border border-slate-300 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors">
+                        📄 Export PDF
+                    </button>
+                </div>
+            </div>
             <div className="flex flex-wrap gap-3 mb-4">
                 <input type="date" value={from} onChange={(e) => { setFrom(e.target.value); setPage(1); }} className={inputCls} placeholder="From" />
                 <input type="date" value={to} onChange={(e) => { setTo(e.target.value); setPage(1); }} className={inputCls} placeholder="To" />

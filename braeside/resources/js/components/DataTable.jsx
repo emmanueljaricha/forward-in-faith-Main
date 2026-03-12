@@ -17,6 +17,7 @@ export default function DataTable({
     onPageChange,
     totalPages,
     currentPage,
+    rowClassName,
 }) {
     const [sorting, setSorting] = React.useState([]);
 
@@ -94,7 +95,7 @@ export default function DataTable({
                         {table.getRowModel().rows.map((row) => (
                             <tr
                                 key={row.id}
-                                className={`hover:bg-slate-50 transition-colors ${onRowClick ? 'cursor-pointer' : ''}`}
+                                className={`hover:bg-slate-50 transition-colors ${onRowClick ? 'cursor-pointer' : ''} ${rowClassName ? rowClassName(row.original) : ''}`}
                                 onClick={() => onRowClick?.(row.original)}
                             >
                                 {row.getVisibleCells().map((cell) => (

@@ -6,6 +6,7 @@ export default function ReportSelector() {
     const [reportType, setReportType] = useState('members');
     const [from, setFrom] = useState('');
     const [to, setTo] = useState('');
+    const [exporting, setExporting] = useState(false);
 
     const { data, isLoading, refetch, isFetched } = useQuery({
         queryKey: ['report', reportType, from, to],
@@ -18,6 +19,27 @@ export default function ReportSelector() {
         { key: 'offerings', label: 'Offerings' }, { key: 'cell-groups', label: 'Cell Groups' },
         { key: 'sunday-services', label: 'Sunday Services' },
     ];
+
+    const handleExport = async (format) => {
+        if (!from || !to) return;
+        setExporting(true);
+        try {
+            const response = await api.get(`/reports/${reportType}`, {
+                params: { from, to, format },
+                responseType: 'blob',
+            });
+            const url = URL.createObjectURL(response.data);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${reportType}_report.${format}`;
+            a.click();
+            URL.revokeObjectURL(url);
+        } catch (err) {
+            console.error('Export failed:', err);
+        } finally {
+            setExporting(false);
+        }
+    };
 
     const inputCls = "px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500";
 
@@ -43,6 +65,18 @@ export default function ReportSelector() {
                     <button onClick={() => refetch()} disabled={!from || !to || isLoading}
                         className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg disabled:opacity-50">
                         {isLoading ? 'Loading...' : 'Generate'}
+                    </button>
+                    <button onClick={() => handleExport('xlsx')} disabled={!from || !to || exporting}
+                        className="px-4 py-2.5 border border-slate-300 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-50 transition-colors">
+                        {exporting ? '...' : '📊 Excel'}
+                    </button>
+                    <button onClick={() => handleExport('pdf')} disabled={!from || !to || exporting}
+                        className="px-4 py-2.5 border border-slate-300 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-50 transition-colors">
+                        {exporting ? '...' : '📄 PDF'}
+                    </button>
+                    <button onClick={() => window.print()} disabled={!isFetched}
+                        className="px-4 py-2.5 border border-slate-300 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-50 transition-colors">
+                        🖨️ Print
                     </button>
                 </div>
             </div>

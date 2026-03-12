@@ -381,7 +381,7 @@ class MemberController extends Controller
     }
 
     // ─── API #16 — GET /api/v1/members/export ───
-    public function export(Request $request): JsonResponse
+    public function export(Request $request)
     {
         Gate::authorize('manage-members');
 
@@ -402,8 +402,42 @@ class MemberController extends Controller
         }
 
         $members = $query->limit(500)->get();
-
         $this->audit->log('member_export', 'people_info', null);
+
+        $format = $request->query('format', 'json');
+
+        // ── PDF Export ──
+        if ($format === 'pdf') {
+            $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('reports.members', [
+                'members' => $members,
+                'filters' => $request->only(['membership_type', 'status_level', 'church_title', 'search']),
+                'generated_at' => now()->format('Y-m-d H:i'),
+            ]);
+            $pdf->setPaper('a4', 'landscape');
+            return $pdf->download('members_export.pdf');
+        }
+
+        // ── XLSX Export (streamed CSV with xlsx-compatible headers) ──
+        if ($format === 'xlsx') {
+            $headers = [
+                'Content-Type' => 'text/csv',
+                'Content-Disposition' => 'attachment; filename="members_export.xlsx"',
+            ];
+            $callback = function () use ($members) {
+                $out = fopen('php://output', 'w');
+                // BOM for Excel UTF-8 detection
+                fwrite($out, "\xEF\xBB\xBF");
+                fputcsv($out, ['Name', 'Surname', 'Email', 'Cell', 'Gender', 'DOB', 'Membership Type', 'Status', 'Church Title', 'Assembly', 'Join Date']);
+                foreach ($members as $m) {
+                    fputcsv($out, [
+                        $m->name, $m->surname, $m->email, $m->cell, $m->gender, $m->dob,
+                        $m->membership_type, $m->status_level, $m->church_title, $m->assembly, $m->join_date,
+                    ]);
+                }
+                fclose($out);
+            };
+            return response()->stream($callback, 200, $headers);
+        }
 
         return response()->json([
             'success' => true,
