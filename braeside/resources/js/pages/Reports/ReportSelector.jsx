@@ -1,6 +1,54 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import api from '../../lib/api';
+
+/* ─── Reusable Multi-select dropdown ─── */
+function MultiSelect({ label, options, selected, onChange, placeholder = 'All' }) {
+    const [open, setOpen] = useState(false);
+    const ref = useRef(null);
+    useEffect(() => {
+        const close = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+        document.addEventListener('mousedown', close);
+        return () => document.removeEventListener('mousedown', close);
+    }, []);
+
+    const toggle = (val) => {
+        const next = selected.includes(val) ? selected.filter(v => v !== val) : [...selected, val];
+        onChange(next);
+    };
+
+    return (
+        <div ref={ref} className="relative">
+            <label className="block text-xs font-medium text-slate-500 mb-1">{label}</label>
+            <button type="button" onClick={() => setOpen(!open)}
+                className="w-full min-w-[130px] px-3 py-2.5 border border-slate-300 rounded-lg text-sm text-left bg-white hover:border-slate-400 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 flex justify-between items-center">
+                <span className="truncate text-slate-700">
+                    {selected.length === 0 ? placeholder : selected.length === 1 ? selected[0] : `${selected.length} selected`}
+                </span>
+                <svg className={`w-4 h-4 text-slate-400 transition-transform ${open ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+            </button>
+            {open && (
+                <div className="absolute z-30 mt-1 w-full bg-white border border-slate-200 rounded-lg shadow-lg max-h-52 overflow-auto">
+                    {selected.length > 0 && (
+                        <button onClick={() => onChange([])} className="w-full px-3 py-1.5 text-xs text-indigo-600 hover:bg-indigo-50 text-left border-b border-slate-100">
+                            ✕ Clear all
+                        </button>
+                    )}
+                    {options.map(opt => (
+                        <label key={opt} className="flex items-center gap-2 px-3 py-2 hover:bg-slate-50 cursor-pointer text-sm">
+                            <input type="checkbox" checked={selected.includes(opt)} onChange={() => toggle(opt)}
+                                className="w-3.5 h-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+                            <span className="text-slate-700">{opt}</span>
+                        </label>
+                    ))}
+                    {options.length === 0 && <p className="px-3 py-2 text-xs text-slate-400">No options</p>}
+                </div>
+            )}
+        </div>
+    );
+}
 
 export default function ReportSelector() {
     const [reportType, setReportType] = useState('members');
@@ -8,9 +56,46 @@ export default function ReportSelector() {
     const [to, setTo] = useState('');
     const [exporting, setExporting] = useState(false);
 
+    // Multi-select filter state
+    const [membershipTypes, setMembershipTypes] = useState([]);
+    const [statuses, setStatuses] = useState([]);
+    const [genders, setGenders] = useState([]);
+    const [churchTitles, setChurchTitles] = useState([]);
+    const [assemblies, setAssemblies] = useState([]);
+
+    // Load lookup data
+    const { data: lookupTypes } = useQuery({
+        queryKey: ['lookups', 'membership-types'],
+        queryFn: () => api.get('/lookups/membership-types').then(r => r.data.data || []),
+        staleTime: Infinity,
+    });
+    const { data: lookupTitles } = useQuery({
+        queryKey: ['lookups', 'church-titles'],
+        queryFn: () => api.get('/lookups/church-titles').then(r => r.data.data || []),
+        staleTime: Infinity,
+    });
+    const { data: lookupAssemblies } = useQuery({
+        queryKey: ['lookups', 'assemblies'],
+        queryFn: () => api.get('/lookups/assemblies').then(r => r.data.data || []),
+        staleTime: Infinity,
+    });
+
+    // Build filter params
+    const buildParams = (extra = {}) => {
+        const params = { from, to, ...extra };
+        if (membershipTypes.length) params.membership_type = membershipTypes.join(',');
+        if (statuses.length) params.status_level = statuses.join(',');
+        if (genders.length) params.gender = genders.join(',');
+        if (churchTitles.length) params.church_title = churchTitles.join(',');
+        if (assemblies.length) params.assembly_id = assemblies.join(',');
+        return params;
+    };
+
+    const filterKey = [membershipTypes, statuses, genders, churchTitles, assemblies].map(a => a.join(',')).join('|');
+
     const { data, isLoading, refetch, isFetched } = useQuery({
-        queryKey: ['report', reportType, from, to],
-        queryFn: () => api.get(`/reports/${reportType}`, { params: { from, to } }).then(r => r.data),
+        queryKey: ['report', reportType, from, to, filterKey],
+        queryFn: () => api.get(`/reports/${reportType}`, { params: buildParams() }).then(r => r.data),
         enabled: false,
     });
 
@@ -25,7 +110,7 @@ export default function ReportSelector() {
         setExporting(true);
         try {
             const response = await api.get(`/reports/${reportType}`, {
-                params: { from, to, format },
+                params: buildParams({ format }),
                 responseType: 'blob',
             });
             const url = URL.createObjectURL(response.data);
@@ -41,13 +126,21 @@ export default function ReportSelector() {
         }
     };
 
+    const typeOptions = (lookupTypes || []).map(t => t.member_status || t.name || t);
+    const titleOptions = (lookupTitles || []).map(t => t.title_name || t.name || t);
+    const assemblyOptions = (lookupAssemblies || []).map(a => a.assembly_name || a.name || a);
+    const statusOptions = ['Active', 'Inactive', 'Suspended'];
+    const genderOptions = ['M', 'F', 'Other'];
+
     const inputCls = "px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500";
 
     return (
         <div>
             <h1 className="text-2xl font-bold text-slate-900 mb-6">Reports</h1>
+
+            {/* Controls */}
             <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6 mb-6">
-                <div className="flex flex-wrap gap-3 items-end">
+                <div className="flex flex-wrap gap-3 items-end mb-4">
                     <div>
                         <label className="block text-xs font-medium text-slate-500 mb-1">Report Type</label>
                         <select value={reportType} onChange={(e) => setReportType(e.target.value)} className={inputCls}>
@@ -79,8 +172,32 @@ export default function ReportSelector() {
                         🖨️ Print
                     </button>
                 </div>
+
+                {/* Multi-select filters (shown per report type) */}
+                {(reportType === 'members' || reportType === 'tithes' || reportType === 'cell-groups') && (
+                    <div className="flex flex-wrap gap-3 items-end pt-3 border-t border-slate-100">
+                        {(reportType === 'members') && (
+                            <>
+                                <MultiSelect label="Membership Type" options={typeOptions} selected={membershipTypes} onChange={setMembershipTypes} />
+                                <MultiSelect label="Status" options={statusOptions} selected={statuses} onChange={setStatuses} />
+                                <MultiSelect label="Gender" options={genderOptions} selected={genders} onChange={setGenders} />
+                                <MultiSelect label="Church Title" options={titleOptions} selected={churchTitles} onChange={setChurchTitles} />
+                            </>
+                        )}
+                        {(reportType === 'tithes') && (
+                            <MultiSelect label="Assembly" options={assemblyOptions} selected={assemblies} onChange={setAssemblies} />
+                        )}
+                        {(reportType === 'cell-groups') && (
+                            <MultiSelect label="Assembly" options={assemblyOptions} selected={assemblies} onChange={setAssemblies} />
+                        )}
+                        {(reportType === 'members' || reportType === 'tithes') && (
+                            <MultiSelect label="Assembly" options={assemblyOptions} selected={assemblies} onChange={setAssemblies} />
+                        )}
+                    </div>
+                )}
             </div>
 
+            {/* Results */}
             {isFetched && data && (() => {
                 const rows = data.data?.data || data.data || [];
                 const hasAmounts = reportType !== 'members' && rows.length > 0;

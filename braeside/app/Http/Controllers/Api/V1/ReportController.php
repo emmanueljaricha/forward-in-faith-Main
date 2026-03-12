@@ -32,9 +32,11 @@ class ReportController extends Controller
             ->whereBetween('join_date', [$request->query('from'), $request->query('to')]);
         $user = auth('api')->user();
         if ($user->access_level !== 'Admin' && $user->assembly_id) $query->where('assembly_id', $user->assembly_id);
-        if ($t = $request->query('membership_type')) $query->where('membership_type', $t);
-        if ($g = $request->query('gender')) $query->where('gender', $g);
-        if ($s = $request->query('status_level')) $query->where('status_level', $s);
+        if ($t = $request->query('membership_type')) $query->whereIn('membership_type', explode(',', $t));
+        if ($g = $request->query('gender')) $query->whereIn('gender', explode(',', $g));
+        if ($s = $request->query('status_level')) $query->whereIn('status_level', explode(',', $s));
+        if ($ct = $request->query('church_title')) $query->whereIn('church_title', explode(',', $ct));
+        if ($aid = $request->query('assembly_id')) $query->whereIn('assembly_id', explode(',', $aid));
 
         $format = $request->query('format');
         if ($format === 'pdf') {
