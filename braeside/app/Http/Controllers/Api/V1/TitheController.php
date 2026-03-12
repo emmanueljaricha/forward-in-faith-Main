@@ -68,6 +68,9 @@ class TitheController extends Controller
 
         $this->audit->log('tithe_recorded', 'tithing', $tithe->tithe_id);
 
+        // F2.1 AC-5 — Dispatch async receipt SMS + email
+        \App\Jobs\TitheReceiptJob::dispatch($tithe->tithe_id);
+
         return response()->json([
             'success' => true,
             'tithe_id' => $tithe->tithe_id,

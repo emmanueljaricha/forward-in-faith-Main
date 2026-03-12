@@ -216,28 +216,121 @@ export default function ReportSelector() {
                             </div>
                         )}
 
-                        {/* Inline bar chart for financial/attendance reports */}
-                        {hasAmounts && rows.length > 1 && (
-                            <div className="mb-6 bg-slate-50 rounded-xl p-4">
-                                <h4 className="text-xs font-semibold text-slate-500 uppercase mb-3">Distribution</h4>
-                                <div className="flex items-end gap-1 h-24">
-                                    {rows.slice(0, 24).map((r, i) => {
-                                        const val = Number(r.amount || r.total || r.attendance || 0);
-                                        const pct = Math.max((val / maxAmount) * 100, 4);
-                                        const colors = ['bg-indigo-500', 'bg-purple-500', 'bg-amber-500', 'bg-green-500', 'bg-blue-500'];
-                                        return (
-                                            <div key={i} className="flex-1 flex flex-col items-center group relative" title={`${val.toLocaleString()}`}>
-                                                <div className={`w-full ${colors[i % colors.length]}/80 rounded-t transition-all hover:opacity-100 opacity-70`}
-                                                    style={{ height: `${pct}%` }} />
-                                                <span className="text-[8px] text-slate-400 mt-1 truncate w-full text-center">
-                                                    {(r.date_paid || r.date || r.month || '').toString().slice(5)}
-                                                </span>
+                        {/* Per-Report-Type Charts — F6.1 AC-4 */}
+                        {reportType === 'members' && rows.length > 0 && (() => {
+                            // Pie chart: breakdown by membership_type
+                            const typeCounts = {};
+                            rows.forEach(r => { const t = r.membership_type || 'Unknown'; typeCounts[t] = (typeCounts[t] || 0) + 1; });
+                            const total = rows.length;
+                            const pieColors = ['#6366f1', '#a855f7', '#f59e0b', '#10b981', '#ef4444', '#3b82f6', '#ec4899'];
+                            const typeEntries = Object.entries(typeCounts).sort((a, b) => b[1] - a[1]);
+                            // Gender bar chart
+                            const genderCounts = {};
+                            rows.forEach(r => { const g = r.gender || '?'; genderCounts[g] = (genderCounts[g] || 0) + 1; });
+                            const maxGender = Math.max(...Object.values(genderCounts), 1);
+                            const genderColors = { M: '#6366f1', F: '#ec4899', Other: '#f59e0b' };
+
+                            return (
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                    {/* Pie chart */}
+                                    <div className="bg-slate-50 rounded-xl p-4">
+                                        <h4 className="text-xs font-semibold text-slate-500 uppercase mb-3">By Membership Type</h4>
+                                        <div className="flex items-center gap-4">
+                                            <svg viewBox="0 0 100 100" className="w-24 h-24 -rotate-90">
+                                                {(() => {
+                                                    let offset = 0;
+                                                    return typeEntries.map(([type, count], i) => {
+                                                        const pct = (count / total) * 100;
+                                                        const circ = Math.PI * 2 * 40;
+                                                        const dash = (pct / 100) * circ;
+                                                        const el = <circle key={type} cx="50" cy="50" r="40" fill="none" stroke={pieColors[i % pieColors.length]}
+                                                            strokeWidth="20" strokeDasharray={`${dash} ${circ - dash}`} strokeDashoffset={-offset * circ / 100} />;
+                                                        offset += pct;
+                                                        return el;
+                                                    });
+                                                })()}
+                                            </svg>
+                                            <div className="space-y-1">
+                                                {typeEntries.map(([type, count], i) => (
+                                                    <div key={type} className="flex items-center gap-2 text-xs">
+                                                        <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: pieColors[i % pieColors.length] }} />
+                                                        <span className="text-slate-600">{type} ({count})</span>
+                                                    </div>
+                                                ))}
                                             </div>
-                                        );
-                                    })}
+                                        </div>
+                                    </div>
+                                    {/* Horizontal bars by gender */}
+                                    <div className="bg-slate-50 rounded-xl p-4">
+                                        <h4 className="text-xs font-semibold text-slate-500 uppercase mb-3">By Gender</h4>
+                                        <div className="space-y-2">
+                                            {Object.entries(genderCounts).map(([g, count]) => (
+                                                <div key={g} className="flex items-center gap-2">
+                                                    <span className="text-xs text-slate-500 w-12">{g === 'M' ? 'Male' : g === 'F' ? 'Female' : g}</span>
+                                                    <div className="flex-1 h-5 bg-slate-200 rounded-full overflow-hidden">
+                                                        <div className="h-full rounded-full transition-all" style={{
+                                                            width: `${(count / maxGender) * 100}%`,
+                                                            backgroundColor: genderColors[g] || '#94a3b8',
+                                                        }} />
+                                                    </div>
+                                                    <span className="text-xs font-medium text-slate-700 w-8 text-right">{count}</span>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
-                        )}
+                            );
+                        })()}
+
+                        {/* Financial & attendance trend bars */}
+                        {(reportType === 'tithes' || reportType === 'offerings' || reportType === 'sunday-services') && rows.length > 1 && (() => {
+                            const valKey = reportType === 'offerings' ? 'amount_received' : reportType === 'sunday-services' ? 'attendance' : 'amount';
+                            const label = reportType === 'sunday-services' ? 'Attendance Trend' : `${reportType === 'tithes' ? 'Tithe' : 'Offering'} Trend`;
+                            const color = reportType === 'tithes' ? 'bg-purple-500' : reportType === 'offerings' ? 'bg-amber-500' : 'bg-blue-500';
+                            const max = Math.max(...rows.map(r => Number(r[valKey] || r.amount || r.total || 0)), 1);
+                            return (
+                                <div className="mb-6 bg-slate-50 rounded-xl p-4">
+                                    <h4 className="text-xs font-semibold text-slate-500 uppercase mb-3">{label}</h4>
+                                    <div className="flex items-end gap-1 h-28">
+                                        {rows.slice(0, 30).map((r, i) => {
+                                            const val = Number(r[valKey] || r.amount || r.total || 0);
+                                            return (
+                                                <div key={i} className="flex-1 flex flex-col items-center group" title={val.toLocaleString()}>
+                                                    <div className={`w-full ${color}/80 rounded-t hover:opacity-100 opacity-70 transition-all`}
+                                                        style={{ height: `${Math.max((val / max) * 100, 4)}%` }} />
+                                                    <span className="text-[8px] text-slate-400 mt-1 truncate w-full text-center">
+                                                        {(r.date_paid || r.date || r.month || '').toString().slice(5)}
+                                                    </span>
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+                            );
+                        })()}
+
+                        {/* Cell group horizontal bars */}
+                        {reportType === 'cell-groups' && rows.length > 0 && (() => {
+                            const max = Math.max(...rows.map(r => Number(r.total_attendance || r.meeting_count || 0)), 1);
+                            return (
+                                <div className="mb-6 bg-slate-50 rounded-xl p-4">
+                                    <h4 className="text-xs font-semibold text-slate-500 uppercase mb-3">Groups by Attendance</h4>
+                                    <div className="space-y-2 max-h-48 overflow-y-auto">
+                                        {rows.slice(0, 15).map((r, i) => (
+                                            <div key={i} className="flex items-center gap-2">
+                                                <span className="text-xs text-slate-600 w-28 truncate">{r.group_name || r.name || `Group ${i + 1}`}</span>
+                                                <div className="flex-1 h-4 bg-slate-200 rounded-full overflow-hidden">
+                                                    <div className="h-full bg-green-500/80 rounded-full transition-all" style={{
+                                                        width: `${Math.max((Number(r.total_attendance || r.meeting_count || 0) / max) * 100, 4)}%`,
+                                                    }} />
+                                                </div>
+                                                <span className="text-xs font-medium text-slate-700 w-8 text-right">{r.total_attendance || r.meeting_count || 0}</span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            );
+                        })()}
 
                         {/* Data table */}
                         {Array.isArray(rows) && rows.length > 0 && (

@@ -283,6 +283,19 @@ export default function MemberImport() {
                         </div>
                     )}
 
+                    {result.errors?.length > 0 && (
+                        <button onClick={() => {
+                            const csv = 'Row,Errors\n' + result.errors.map(e => `${e.row},"${e.errors.join('; ')}"`).join('\n');
+                            const blob = new Blob([csv], { type: 'text/csv' });
+                            const url = URL.createObjectURL(blob);
+                            const a = document.createElement('a');
+                            a.href = url; a.download = 'import_errors.csv'; a.click();
+                            URL.revokeObjectURL(url);
+                        }} className="mb-4 px-4 py-2 border border-red-300 text-red-600 text-xs font-medium rounded-lg hover:bg-red-50 transition-colors">
+                            📥 Download Error Report (CSV)
+                        </button>
+                    )}
+
                     <div className="flex gap-3">
                         <button onClick={() => { setStep(0); setFile(null); setPreview(null); setValidation(null); setResult(null); }}
                             className="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg">Import Another</button>

@@ -21,6 +21,11 @@ export default function Dashboard() {
         queryFn: () => api.get('/dashboard/tithe-trend').then(r => r.data.data),
     });
 
+    const { data: activity } = useQuery({
+        queryKey: ['dashboard', 'recent-activity'],
+        queryFn: () => api.get('/dashboard/recent-activity').then(r => r.data.data),
+    });
+
     const kpis = [
         { label: 'Total Members', value: stats?.total_members ?? '—', color: 'bg-indigo-50 text-indigo-600', icon: '👥' },
         { label: 'New This Month', value: stats?.new_members_this_month ?? '—', color: 'bg-green-50 text-green-600', icon: '🆕' },
@@ -31,6 +36,12 @@ export default function Dashboard() {
     ];
 
     const maxTithe = Math.max(...(titheTrend?.map(t => t.total) || [1]));
+
+    const actionIcons = {
+        member_created: '👤', tithe_recorded: '💰', pledge_created: '📋', offering_recorded: '🙏',
+        member_updated: '✏️', member_deactivated: '🗑️', announcement_sent: '📨', service_recorded: '⛪',
+        login: '🔑', dsar_export: '📦', right_to_erasure: '🧹',
+    };
 
     return (
         <div>
@@ -54,7 +65,7 @@ export default function Dashboard() {
                 ))}
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
                 {/* Member Growth */}
                 <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
                     <h3 className="text-sm font-semibold text-slate-700 mb-4">Member Growth (12 months)</h3>
@@ -81,6 +92,28 @@ export default function Dashboard() {
                             </div>
                         ))}
                     </div>
+                </div>
+            </div>
+
+            {/* Recent Activity Feed — F5.3 AC-4 */}
+            <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+                <h3 className="text-sm font-semibold text-slate-700 mb-4">Recent Activity</h3>
+                <div className="space-y-3">
+                    {(activity || []).map((a, i) => (
+                        <div key={i} className="flex items-start gap-3 p-3 bg-slate-50 rounded-lg hover:bg-slate-100 transition-colors">
+                            <span className="text-lg">{actionIcons[a.action] || '📝'}</span>
+                            <div className="flex-1 min-w-0">
+                                <p className="text-sm font-medium text-slate-800">{(a.action || '').replace(/_/g, ' ')}</p>
+                                <p className="text-xs text-slate-500 truncate">
+                                    {a.user && <span className="font-medium">{a.user} · </span>}
+                                    {a.table_name && <span>{a.table_name} · </span>}
+                                    {a.description && <span className="truncate">{String(a.description).substring(0, 60)}</span>}
+                                </p>
+                            </div>
+                            <span className="text-xs text-slate-400 whitespace-nowrap">{a.created_at?.split('T')[0] || a.created_at?.substring(0, 10)}</span>
+                        </div>
+                    ))}
+                    {(!activity || activity.length === 0) && <p className="text-center text-sm text-slate-400 py-4">No recent activity</p>}
                 </div>
             </div>
         </div>
