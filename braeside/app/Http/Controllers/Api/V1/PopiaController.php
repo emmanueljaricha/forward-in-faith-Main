@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 
 class PopiaController extends Controller
 {
@@ -86,6 +87,26 @@ class PopiaController extends Controller
 
         $member = Member::findOrFail($id);
 
+        // Auto-generate DSAR archive before erasure (legal retention)
+        $dsarData = [
+            'erased_at' => now()->toIso8601String(),
+            'erased_by' => $user->username,
+            'member' => $member->toArray(),
+            'tithes' => DB::table('tithing')->where('member_id', $id)->get()->toArray(),
+            'pledges' => DB::table('tb_pledges')->where('member_id', $id)->get()->toArray(),
+            'pledge_payments' => DB::table('pledge_payments')
+                ->whereIn('pledge_id', DB::table('tb_pledges')->where('member_id', $id)->pluck('pledge_id'))
+                ->get()->toArray(),
+            'cell_groups' => DB::table('tb_cellgroupmembers')->where('member_id', $id)->get()->toArray(),
+            'consents' => DB::table('consents')->where('member_id', $id)->get()->toArray(),
+            'audit_entries' => DB::table('audit_logs')
+                ->where('table_name', 'people_info')->where('record_id', $id)->get()->toArray(),
+        ];
+        Storage::put(
+            'dsar/erasure_' . $id . '_' . now()->format('Y-m-d_His') . '.json',
+            json_encode($dsarData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)
+        );
+
         // Anonymize member data
         DB::transaction(function () use ($member, $id) {
             // Anonymize people_info
@@ -97,6 +118,8 @@ class PopiaController extends Controller
                 'telephone' => null,
                 'address' => null,
                 'dob' => null,
+                'nationality' => null,
+                'native_language' => null,
                 'deleted_at' => now(),
             ]);
 
