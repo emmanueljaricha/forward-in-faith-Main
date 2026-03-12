@@ -48,7 +48,9 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
     // Members
     Route::get('members', [MemberController::class, 'index']);
     Route::post('members', [MemberController::class, 'store']);
-    Route::post('members/import', [MemberController::class, 'import']);                 // API #15 — NEW
+    Route::post('members/import/preview', [MemberController::class, 'importPreview']);    // F1.6 Step 1
+    Route::post('members/import/validate', [MemberController::class, 'importValidate']); // F1.6 Step 2
+    Route::post('members/import', [MemberController::class, 'import']);                   // F1.6 Step 3
     Route::get('members/export', [MemberController::class, 'export']);                  // API #16 — NEW
     Route::get('members/{id}', [MemberController::class, 'show']);
     Route::put('members/{id}', [MemberController::class, 'update']);

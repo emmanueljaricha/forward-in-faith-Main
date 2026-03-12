@@ -383,23 +383,221 @@ class MemberController extends Controller
         ]);
     }
 
-    // ─── API #15 — POST /api/v1/members/import ───
-    public function import(Request $request): JsonResponse
+    // ─── F1.6 — POST /api/v1/members/import/preview ───
+    // Step 1: Upload file → return detected columns + first 5 rows
+    public function importPreview(Request $request): JsonResponse
     {
-        Gate::authorize('manage-users'); // Admin only
+        Gate::authorize('manage-users');
+        $request->validate(['file' => 'required|file|mimes:csv,xlsx,xls,txt|max:5120']);
 
+        $file = $request->file('file');
+        $path = $file->store('imports', 'local');
+
+        $rows = $this->parseCsv(storage_path('app/' . $path), 10);
+        if (empty($rows)) {
+            return response()->json(['success' => false, 'message' => 'File is empty or cannot be read'], 422);
+        }
+
+        $headers = array_keys($rows[0]);
+        $memberFields = ['name', 'surname', 'email', 'cell', 'telephone', 'dob', 'gender',
+            'membership_type', 'church_title', 'department', 'nationality', 'native_language',
+            'marital', 'address', 'assembly_id', 'join_date'];
+
+        // Auto-map: match headers to member fields (case-insensitive)
+        $autoMap = [];
+        foreach ($headers as $h) {
+            $normalized = strtolower(trim(str_replace([' ', '-'], '_', $h)));
+            if (in_array($normalized, $memberFields)) {
+                $autoMap[$h] = $normalized;
+            } elseif ($normalized === 'first_name' || $normalized === 'firstname') {
+                $autoMap[$h] = 'name';
+            } elseif ($normalized === 'last_name' || $normalized === 'lastname') {
+                $autoMap[$h] = 'surname';
+            } elseif ($normalized === 'phone' || $normalized === 'mobile' || $normalized === 'cell_number') {
+                $autoMap[$h] = 'cell';
+            } elseif ($normalized === 'date_of_birth' || $normalized === 'birth_date') {
+                $autoMap[$h] = 'dob';
+            } else {
+                $autoMap[$h] = ''; // unmapped
+            }
+        }
+
+        return response()->json([
+            'success' => true, 'file_path' => $path,
+            'detected_columns' => $headers,
+            'auto_mapping' => $autoMap,
+            'member_fields' => $memberFields,
+            'preview_rows' => array_slice($rows, 0, 5),
+            'total_rows' => count($rows),
+        ]);
+    }
+
+    // ─── F1.6 — POST /api/v1/members/import/validate ───
+    // Step 2: Apply column mapping → validate all rows → return valid/invalid
+    public function importValidate(Request $request): JsonResponse
+    {
+        Gate::authorize('manage-users');
         $request->validate([
-            'file' => 'required|file|mimes:csv,xlsx,xls|max:5120',
+            'file_path' => 'required|string',
+            'mapping' => 'required|array',
         ]);
 
-        // For now, return a structured response indicating the endpoint is ready
-        // Full implementation requires maatwebsite/excel package
+        $fullPath = storage_path('app/' . $request->input('file_path'));
+        if (!file_exists($fullPath)) {
+            return response()->json(['success' => false, 'message' => 'File not found. Please re-upload.'], 404);
+        }
+
+        $rows = $this->parseCsv($fullPath, 1000);
+        $mapping = $request->input('mapping'); // { "CSV Column" => "member_field" }
+
+        $valid = [];
+        $invalid = [];
+
+        foreach ($rows as $i => $row) {
+            $mapped = [];
+            foreach ($mapping as $csvCol => $memberField) {
+                if (!empty($memberField) && isset($row[$csvCol])) {
+                    $mapped[$memberField] = trim($row[$csvCol]);
+                }
+            }
+
+            $errors = $this->validateImportRow($mapped, $i + 2); // +2 for header row + 1-indexed
+            if (empty($errors)) {
+                $valid[] = ['row' => $i + 2, 'data' => $mapped];
+            } else {
+                $invalid[] = ['row' => $i + 2, 'data' => $mapped, 'errors' => $errors];
+            }
+        }
+
         return response()->json([
             'success' => true,
-            'message' => 'Import endpoint active. Submit CSV/XLSX file with columns: name, surname, email, cell, dob, gender, membership_type, assembly_id',
-            'accepted_columns' => ['name', 'surname', 'email', 'cell', 'dob', 'gender', 'membership_type', 'assembly_id'],
-            'max_rows' => 1000,
-        ], 202);
+            'total' => count($rows),
+            'valid_count' => count($valid),
+            'invalid_count' => count($invalid),
+            'valid_rows' => array_slice($valid, 0, 10), // preview
+            'invalid_rows' => $invalid,
+            'file_path' => $request->input('file_path'),
+            'mapping' => $mapping,
+        ]);
+    }
+
+    // ─── F1.6 — POST /api/v1/members/import ───
+    // Step 3: Commit validated rows
+    public function import(Request $request): JsonResponse
+    {
+        Gate::authorize('manage-users');
+        $request->validate([
+            'file_path' => 'required|string',
+            'mapping' => 'required|array',
+        ]);
+
+        $fullPath = storage_path('app/' . $request->input('file_path'));
+        if (!file_exists($fullPath)) {
+            return response()->json(['success' => false, 'message' => 'File not found'], 404);
+        }
+
+        $rows = $this->parseCsv($fullPath, 1000);
+        $mapping = $request->input('mapping');
+        $imported = 0;
+        $errors = [];
+
+        foreach ($rows as $i => $row) {
+            $mapped = [];
+            foreach ($mapping as $csvCol => $memberField) {
+                if (!empty($memberField) && isset($row[$csvCol])) {
+                    $mapped[$memberField] = trim($row[$csvCol]);
+                }
+            }
+
+            $rowErrors = $this->validateImportRow($mapped, $i + 2);
+            if (!empty($rowErrors)) {
+                $errors[] = ['row' => $i + 2, 'errors' => $rowErrors];
+                continue;
+            }
+
+            // Normalize
+            $mapped['name'] = mb_convert_case($mapped['name'] ?? '', MB_CASE_TITLE, 'UTF-8');
+            $mapped['surname'] = mb_convert_case($mapped['surname'] ?? '', MB_CASE_TITLE, 'UTF-8');
+            if (!empty($mapped['cell']) && str_starts_with($mapped['cell'], '0')) {
+                $mapped['cell'] = '+27' . substr($mapped['cell'], 1);
+            }
+            $mapped['status_level'] = $mapped['status_level'] ?? 'Active';
+            $mapped['membership_type'] = $mapped['membership_type'] ?? 'Full Member';
+
+            // Duplicate email check
+            if (!empty($mapped['email'])) {
+                $exists = Member::where('email', $mapped['email'])->whereNull('deleted_at')->exists();
+                if ($exists) {
+                    $errors[] = ['row' => $i + 2, 'errors' => ['Duplicate email: ' . $mapped['email']]];
+                    continue;
+                }
+            }
+
+            try {
+                Member::create($mapped);
+                $imported++;
+            } catch (\Throwable $e) {
+                $errors[] = ['row' => $i + 2, 'errors' => [$e->getMessage()]];
+            }
+        }
+
+        // Audit
+        $this->audit->log('members_imported', 'people_info', null, null, null, [
+            'imported' => $imported, 'errors' => count($errors),
+        ]);
+
+        // Cleanup temp file
+        @unlink($fullPath);
+
+        return response()->json([
+            'success' => true,
+            'message' => "Imported {$imported} members" . (count($errors) > 0 ? ", " . count($errors) . " errors" : ""),
+            'imported' => $imported,
+            'error_count' => count($errors),
+            'errors' => array_slice($errors, 0, 50),
+        ], 201);
+    }
+
+    private function parseCsv(string $path, int $maxRows): array
+    {
+        $rows = [];
+        $handle = @fopen($path, 'r');
+        if (!$handle) return [];
+
+        $headers = fgetcsv($handle);
+        if (!$headers) { fclose($handle); return []; }
+
+        // Clean BOM and trim
+        $headers = array_map(fn($h) => trim(preg_replace('/^\xEF\xBB\xBF/', '', $h)), $headers);
+
+        $count = 0;
+        while (($line = fgetcsv($handle)) !== false && $count < $maxRows) {
+            if (count($line) !== count($headers)) continue; // skip malformed rows
+            $rows[] = array_combine($headers, $line);
+            $count++;
+        }
+        fclose($handle);
+        return $rows;
+    }
+
+    private function validateImportRow(array $data, int $rowNum): array
+    {
+        $errors = [];
+        if (empty($data['name'])) $errors[] = "Row {$rowNum}: name is required";
+        if (empty($data['surname'])) $errors[] = "Row {$rowNum}: surname is required";
+        if (empty($data['email']) && empty($data['cell'])) $errors[] = "Row {$rowNum}: email or cell required";
+        if (!empty($data['email']) && !filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+            $errors[] = "Row {$rowNum}: invalid email format";
+        }
+        if (!empty($data['dob'])) {
+            $dob = \Carbon\Carbon::parse($data['dob'] ?? '2000-01-01');
+            if ($dob->isFuture()) $errors[] = "Row {$rowNum}: DOB cannot be future";
+            if ($dob->age < 16) $errors[] = "Row {$rowNum}: member must be 16+";
+        }
+        if (!empty($data['gender']) && !in_array($data['gender'], ['M', 'F', 'Other'])) {
+            $errors[] = "Row {$rowNum}: gender must be M, F, or Other";
+        }
+        return $errors;
     }
 
     // ─── API #16 — GET /api/v1/members/export ───
