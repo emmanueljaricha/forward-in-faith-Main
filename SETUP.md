@@ -1,4 +1,4 @@
-# Braeside Setup Guide
+# Forward in Faith Setup Guide
 
 > Step-by-step local development setup. Follow every step in order and you'll be up and running in under 10 minutes.
 
@@ -34,8 +34,8 @@ git --version   # Should say 2.x
 ## Step 1 — Clone the Repository
 
 ```bash
-git clone <your-repo-url> braeside-app
-cd braeside-app
+git clone <your-repo-url> Forward in Faith-app
+cd Forward in Faith-app
 ```
 
 > Replace `<your-repo-url>` with the actual GitHub/GitLab URL.
@@ -45,23 +45,23 @@ cd braeside-app
 ## Step 2 — Install PHP Dependencies
 
 ```bash
-cd braeside
+cd Forward in Faith
 composer install
 ```
 
-This downloads all Laravel packages into `braeside/vendor/`. It may take 1–2 minutes.
+This downloads all Laravel packages into `Forward in Faith/vendor/`. It may take 1–2 minutes.
 
 ---
 
 ## Step 3 — Install JavaScript Dependencies
 
-Still inside the `braeside/` folder:
+Still inside the `Forward in Faith/` folder:
 
 ```bash
 npm install
 ```
 
-This downloads all frontend packages into `braeside/node_modules/`.
+This downloads all frontend packages into `Forward in Faith/node_modules/`.
 
 ---
 
@@ -76,14 +76,14 @@ cp .env.example .env
 Now open `.env` in any text editor and fill in these values:
 
 ```env
-APP_NAME=Braeside
+APP_NAME=Forward in Faith
 APP_ENV=local
 APP_URL=http://127.0.0.1:8000
 
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=braeside        ← name of the MySQL database you'll create in Step 6
+DB_DATABASE=Forward in Faith        ← name of the MySQL database you'll create in Step 6
 DB_USERNAME=root            ← your MySQL username
 DB_PASSWORD=                ← your MySQL password (blank if none set)
 
@@ -123,7 +123,7 @@ This fills in `JWT_SECRET` in your `.env` — required for login tokens.
 Open MySQL (login with `mysql -u root -p`) and run:
 
 ```sql
-CREATE DATABASE braeside CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE Forward in Faith CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 EXIT;
 ```
 
@@ -164,7 +164,7 @@ This single command starts **four processes simultaneously**:
 
 Navigate to: **[http://127.0.0.1:8000](http://127.0.0.1:8000)**
 
-You should see the Braeside login screen. 🎉
+You should see the Forward in Faith login screen. 🎉
 
 ---
 
@@ -179,7 +179,7 @@ Then inside tinker, paste this (update the values):
 ```php
 \App\Models\User::create([
     'name'     => 'Admin User',
-    'email'    => 'admin@braeside.local',
+    'email'    => 'admin@Forward in Faith.local',
     'password' => bcrypt('password123'),
 ]);
 exit
@@ -233,7 +233,7 @@ npx playwright show-report
 ## Project Structure (Quick Reference)
 
 ```
-braeside/
+Forward in Faith/
 ├── app/
 │   ├── Http/Controllers/Api/V1/    ← API controllers
 │   ├── Models/                     ← Eloquent models

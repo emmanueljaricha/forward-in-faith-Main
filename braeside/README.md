@@ -1,6 +1,6 @@
-# Braeside Church Management System
+# Forward in Faith Church Management System
 
-A modern rewrite of the Braeside church administration platform, built on **Laravel 12 + React 18**.
+A modern rewrite of the Forward in Faith church administration platform, built on **Laravel 12 + React 18**.
 
 ## Features
 
@@ -19,7 +19,7 @@ See [../SETUP.md](../SETUP.md) for the full step-by-step guide.
 composer install && npm install
 cp .env.example .env
 php artisan key:generate && php artisan jwt:secret
-# Create MySQL database named 'braeside', then:
+# Create MySQL database, then:
 php artisan migrate --seed
 composer run dev
 ```

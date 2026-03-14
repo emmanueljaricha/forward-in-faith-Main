@@ -1,6 +1,6 @@
-# Braeside Church Management System — fif_v3
+# Forward in Faith Church Management System — fif_v3
 
-A modern full-stack rewrite of the Braeside church administration platform, built on **Laravel 12** (API) and **React 18** (frontend), replacing the old legacy PHP codebase.
+A modern full-stack rewrite of the Forward in Faith church administration platform, built on **Laravel 12** (API) and **React 18** (frontend).
 
 ## Repository Structure
 
@@ -48,9 +48,6 @@ cd braeside && composer run dev
 
 # Run tests
 cd braeside && composer run test
-
-# Run E2E tests
-cd braeside && npx playwright test
 ```
 
 See [SETUP.md](./SETUP.md) for the full walkthrough.
