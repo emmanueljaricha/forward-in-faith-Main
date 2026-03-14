@@ -1,0 +1,115 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - generic [ref=e8]: B
+        - generic [ref=e9]: Braeside
+      - button "Collapse sidebar" [ref=e10]:
+        - img [ref=e11]
+    - navigation [ref=e13]:
+      - list [ref=e14]:
+        - listitem [ref=e15]:
+          - link "Dashboard" [ref=e16] [cursor=pointer]:
+            - /url: /dashboard
+            - img [ref=e17]
+            - generic [ref=e19]: Dashboard
+        - listitem [ref=e20]:
+          - link "Members" [ref=e21] [cursor=pointer]:
+            - /url: /members
+            - img [ref=e22]
+            - generic [ref=e24]: Members
+        - listitem [ref=e25]:
+          - button "Finance" [ref=e26]:
+            - img [ref=e27]
+            - generic [ref=e29]: Finance
+            - img [ref=e30]
+        - listitem [ref=e32]:
+          - link "Cell Groups" [ref=e33] [cursor=pointer]:
+            - /url: /cell-groups
+            - img [ref=e34]
+            - generic [ref=e36]: Cell Groups
+        - listitem [ref=e37]:
+          - link "Sunday Services" [ref=e38] [cursor=pointer]:
+            - /url: /sunday-services
+            - img [ref=e39]
+            - generic [ref=e41]: Sunday Services
+        - listitem [ref=e42]:
+          - button "Announcements" [ref=e43]:
+            - img [ref=e44]
+            - generic [ref=e46]: Announcements
+            - img [ref=e47]
+        - listitem [ref=e49]:
+          - link "Reports" [ref=e50] [cursor=pointer]:
+            - /url: /reports
+            - img [ref=e51]
+            - generic [ref=e53]: Reports
+        - listitem [ref=e54]:
+          - button "Admin" [ref=e55]:
+            - img [ref=e56]
+            - generic [ref=e59]: Admin
+            - img [ref=e60]
+  - generic [ref=e62]:
+    - banner [ref=e63]:
+      - generic [ref=e64]:
+        - img [ref=e65]
+        - text: Braeside Assembly
+      - generic [ref=e67]:
+        - paragraph [ref=e69]: Guest
+        - generic [ref=e71]: G
+        - button "Logout" [ref=e72]:
+          - img [ref=e73]
+    - main [ref=e75]:
+      - generic [ref=e76]:
+        - heading "Reports" [level=1] [ref=e77]
+        - generic [ref=e78]:
+          - generic [ref=e79]:
+            - generic [ref=e80]:
+              - generic [ref=e81]: Report Type
+              - combobox [ref=e82]:
+                - option "Members" [selected]
+                - option "Tithes"
+                - option "Offerings"
+                - option "Cell Groups"
+                - option "Sunday Services"
+            - generic [ref=e83]:
+              - generic [ref=e84]: From
+              - textbox [ref=e85]
+            - generic [ref=e86]:
+              - generic [ref=e87]: To
+              - textbox [ref=e88]
+            - button "Generate" [disabled] [ref=e89]
+            - button "📊 Excel" [disabled] [ref=e90]
+            - button "📄 PDF" [disabled] [ref=e91]
+            - button "🖨️ Print" [disabled] [ref=e92]
+          - generic [ref=e93]:
+            - generic [ref=e94]:
+              - generic [ref=e95]: Membership Type
+              - button "All" [ref=e96]:
+                - generic [ref=e97]: All
+                - img [ref=e98]
+            - generic [ref=e100]:
+              - generic [ref=e101]: Status
+              - button "All" [ref=e102]:
+                - generic [ref=e103]: All
+                - img [ref=e104]
+            - generic [ref=e106]:
+              - generic [ref=e107]: Gender
+              - button "All" [ref=e108]:
+                - generic [ref=e109]: All
+                - img [ref=e110]
+            - generic [ref=e112]:
+              - generic [ref=e113]: Church Title
+              - button "All" [ref=e114]:
+                - generic [ref=e115]: All
+                - img [ref=e116]
+            - generic [ref=e118]:
+              - generic [ref=e119]: Assembly
+              - button "All" [ref=e120]:
+                - generic [ref=e121]: All
+                - img [ref=e122]
+    - contentinfo [ref=e124]:
+      - paragraph [ref=e125]: © 2026 Braeside Church Management System. All rights reserved.
+```

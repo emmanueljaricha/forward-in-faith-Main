@@ -1,58 +1,381 @@
 BRAESIDE E2E TEST RESULTS
-Run: 2026-03-11T15:27:12.588Z
-Duration: 96.5s
-Results: 53/53 passed, 0 failed, 0 skipped
+Run: 2026-03-13T05:05:49.826Z
+Duration: 1022.1s
+Results: 53/78 passed, 18 failed, 0 skipped
 
-[PASS] DIAG: login page smoke test (12.4s)
-[PASS] TC-01: should login with valid credentials and redirect to dashboard (6.2s)
-[PASS] TC-02: should show error on invalid credentials (5.3s)
-[PASS] TC-03: should lock account after 5 failed attempts (3.8s)
-[PASS] TC-04: should change password and reject old (4.2s)
-[PASS] TC-05: should not reveal whether email exists (1.5s)
-[PASS] TC-06: should create, disable, and enable a user (3.4s)
-[PASS] TC-07: should add a new member via UI (6.9s)
-[PASS] TC-08: should edit member details (0.9s)
-[PASS] TC-09: should view member profile with financial data (8.5s)
-[PASS] TC-10: should soft delete and restore a member (0.4s)
-[PASS] TC-11: should handle bulk import endpoint (0.3s)
-[PASS] TC-12: should search and filter members (0.4s)
-[PASS] TC-13: should record a tithe with receipt generation (0.5s)
-[PASS] TC-14: should list tithes with date filter (0.4s)
-[PASS] TC-15: should generate unique receipt numbers (0.4s)
-[PASS] TC-16: should create a pledge (0.5s)
-[PASS] TC-17: should make a partial pledge payment (0.6s)
-[PASS] TC-18: should auto-honour pledge when fully paid (0.7s)
-[PASS] TC-19: should block overpayment (0.5s)
-[PASS] TC-20: should list and filter pledges (0.4s)
-[PASS] TC-21: should record a freewill offering (0.3s)
-[PASS] TC-22: should list offerings with date filter (0.3s)
-[PASS] TC-23: should create a cell group (0.4s)
-[PASS] TC-24: should assign members to a cell group (0.5s)
-[PASS] TC-25: should remove a member from a cell group (0.5s)
-[PASS] TC-26: should record a cell group activity (0.4s)
-[PASS] TC-27: should view cell group detail with members and activities (0.4s)
-[PASS] TC-28: should send a bulk SMS announcement (0.4s)
-[PASS] TC-29: should list announcement history (0.4s)
-[PASS] TC-30: should list and preview SMS templates (0.3s)
-[PASS] TC-31: should display dashboard KPIs and charts (6.1s)
-[PASS] TC-32: should navigate via quick actions (5.1s)
-[PASS] TC-33: should generate a member report (0.4s)
-[PASS] TC-34: should generate a tithe report (0.5s)
-[PASS] TC-35: should generate an offering report (0.3s)
-[PASS] TC-36: should generate a cell group report (0.7s)
-[PASS] TC-37: should generate a sunday service report (0.5s)
-[PASS] TC-38: should record a Sunday service (0.4s)
-[PASS] TC-39: should allow editing recent services and block old ones (0.5s)
-[PASS] TC-40: should reject duplicate service date (0.4s)
-[PASS] TC-41: should view and filter audit log entries (0.4s)
-[PASS] TC-42: should export audit log as CSV (0.3s)
-[PASS] TC-43: should request a DSAR export (0.4s)
-[PASS] TC-44: should anonymize member PII on erasure (0.4s)
-[PASS] TC-45: should manage member consents (0.5s)
-[PASS] TC-46: should exclude members without SMS consent from bulk send (0.7s)
-[PASS] TC-47: should require consent checkbox on member registration (6.4s)
-[PASS] TC-48: should include security headers on all responses (0.5s)
-[PASS] TC-49: should scope data by assembly for non-admin users (0.3s)
-[PASS] TC-50: should rate-limit login attempts (3.3s)
-[PASS] TC-51: should run purge command without errors (0.5s)
-[PASS] TC-52: should verify legacy migration command exists (0.3s)
+[PASS] DIAG: login page smoke test (16.3s)
+[PASS] TC-01: should login with valid credentials and redirect to dashboard (6.3s)
+[PASS] TC-02: should show error on invalid credentials (5.7s)
+[PASS] TC-03: should lock account after 5 failed attempts (4.5s)
+[PASS] TC-04: should change password and reject old (4.5s)
+[PASS] TC-05: should not reveal whether email exists (1.4s)
+[PASS] TC-06: should create, disable, and enable a user (2.9s)
+[SKIP] TC-07: should add a new member via the form UI (34.4s)
+[FAIL] TC-08: should edit member details via UI (14.5s)
+  ERROR: Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoContain[2m([22m[32mexpected[39m[2m) // indexOf[22m
+
+Expected substring: [32m"UpdatedViaUI"[39m
+Received string:    [31m"[39m
+[31m        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGEditui OriginalFull MemberActive📥 Export DataEditDeactivate Member🖨️ PrintTotal TithesZAR 0Total PledgedZAR 0Pledge PaidZAR 0Pledge BalanceZAR 0PersonalFinancial (0)Pledges (0)Cell GroupActivity LogPOPIA ConsentEmailtest1773377413088@braeside-test.comCell+27717413088Telephone—GenderMaleDate of Birth1990-05-15Marital Status—Church Title—Nationality—Language—Department—AssemblyUltra CityJoin Date—Address—© 2026 Braeside Church Management System. All rights reserved.······[39m
+[31m"[39m
+  OUTPUT: [04:50:13.087] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...
+          [04:50:13.089] → POST http://127.0.0.1:8000/api/v1/members | {"name":"EditUI","surname":"Original","email":"test1773377413088@braeside-test.com","cell":"+27717413088","gender":"M","membership_type":"Full Member","dob":"1990-05-15","assembly_id":1}
+          [04:50:13.271] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {"success":true,"member":{"name":"Editui","surname":"Original","email":"test1773377413088@braeside-test.com","cell":"+27717413088","dob":"1990-05-15T00:00:00.000000Z","gender":"M","membership_type":"Full Member","assembly_id":1,"status_level":"Active","updated_at":"2026-03-13T04:50:13.000000Z","crea
+          [04:50:13.272] UI Login: navigating to /login for user admin
+          [04:50:16.442] UI Login: filling form
+          [04:50:16.801] UI Login: submitting
+          [04:50:17.871] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard
+          [04:50:26.505] 📋 Test failed: TC-08: should edit member details via UI
+          [04:50:26.505] 📋 Final URL: http://127.0.0.1:8000/members/212
+          [04:50:26.536] 📋 Final body: 
+        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGEditui OriginalFull MemberActive📥 Export DataEditDeactivate Member🖨️ PrintTotal TithesZAR 0Total PledgedZAR 0Pledge PaidZAR 0Pledge BalanceZAR 0PersonalFinancial (0)Pledges (0)Cell GroupActivity LogPOPIA ConsentEmailtest1773377413088@braeside-test.comCell+27717413088Telephone—GenderMaleDate of Birth1990-05-15Marital Status—Church Title—Nationality—Language—Department—AssemblyUltra
+[FAIL] TC-09: should view member profile with all tabs (22.0s)
+  ERROR: Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+Locator: locator('body')
+Timeout: 10000ms
+[32m- Expected substring  - 1[39m
+[31m+ Received string     + 5[39m
+
+[32m- ViewProfile[39m
+[31m+[39m
+[31m+         BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGViewprofile TestFull MemberActive📥 Export DataEditDeactivate Member🖨️ PrintTotal TithesZAR 750Total PledgedZAR 0Pledge PaidZAR 0Pledge BalanceZAR 0PersonalFinancial (1)Pledges (0)Cell GroupActivity LogPOPIA ConsentEmailtest1773377431541@braeside-test.comCell+27717431541Telephone—GenderMaleDate of Birth1990-05-15Marital Status—Church Title—Nationality—Language—Department—AssemblyUltra CityJoin Date—Address—© 2026 Braeside Church Management System. All rights reserved.[39m
+[31m+ [43m    [49m[39m
+[31m+[39m
+[31m+[39m
+
+Call log:
+[2m  - Expect "toContainText" with timeout 10000ms[22m
+[2m  - waiting for locator('body')[22m
+[2m    13 × locator resolved to <body>…</body>[22m
+[2m       - unexpected value "[22m
+[2m        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGViewprofile TestFull MemberActive📥 Export DataEditDeactivate Member🖨️ PrintTotal TithesZAR 750Total PledgedZAR 0Pledge PaidZAR 0Pledge BalanceZAR 0PersonalFinancial (1)Pledges (0)Cell GroupActivity LogPOPIA ConsentEmailtest1773377431541@braeside-test.comCell+27717431541Telephone—GenderMaleDate of Birth1990-05-15Marital Status—Church Title—Nationality—Language—Department—AssemblyUltra CityJoin Date—Address—© 2026 Braeside Church Management System. All rights reserved.[22m
+[2m    [22m
+[2m[22m
+[2m"[22m
+
+  OUTPUT: [04:50:31.541] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...
+          [04:50:31.545] → POST http://127.0.0.1:8000/api/v1/members | {"name":"ViewProfile","surname":"Test","email":"test1773377431541@braeside-test.com","cell":"+27717431541","gender":"M","membership_type":"Full Member","dob":"1990-05-15","assembly_id":1}
+          [04:50:31.723] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {"success":true,"member":{"name":"Viewprofile","surname":"Test","email":"test1773377431541@braeside-test.com","cell":"+27717431541","dob":"1990-05-15T00:00:00.000000Z","gender":"M","membership_type":"Full Member","assembly_id":1,"status_level":"Active","updated_at":"2026-03-13T04:50:31.000000Z","cre
+          [04:50:31.723] → POST http://127.0.0.1:8000/api/v1/tithes | {"member_id":213,"amount":750,"payment_mode":"Cash","date_paid":"2026-03-13"}
+          [04:50:31.830] ✅ POST http://127.0.0.1:8000/api/v1/tithes → 201 | {"success":true,"tithe_id":45,"receipt":"RCPT-BR-2026-03-00045","member_name":"Viewprofile Test","amount":750,"sms_queued":true,"email_queued":true}
+          [04:50:31.831] UI Login: navigating to /login for user admin
+          [04:50:35.187] UI Login: filling form
+          [04:50:35.524] UI Login: submitting
+          [04:50:36.369] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard
+          [04:50:50.258] 📋 Test failed: TC-09: should view member profile with all tabs
+          [04:50:50.258] 📋 Final URL: http://127.0.0.1:8000/members/213
+          [04:50:50.301] 📋 Final body: 
+        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGViewprofile TestFull MemberActive📥 Export DataEditDeactivate Member🖨️ PrintTotal TithesZAR 750Total PledgedZAR 0Pledge PaidZAR 0Pledge BalanceZAR 0PersonalFinancial (1)Pledges (0)Cell GroupActivity LogPOPIA ConsentEmailtest1773377431541@braeside-test.comCell+27717431541Telephone—GenderMaleDate of Birth1990-05-15Marital Status—Church Title—Nationality—Language—Department—AssemblyUl
+[PASS] TC-10: should soft delete and verify member hidden from list (10.2s)
+[PASS] TC-11: should render the member import page (7.9s)
+[FAIL] TC-12: should search members via the search input (11.6s)
+  ERROR: Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed
+
+Locator: locator('text=Searchable')
+Expected: visible
+Error: strict mode violation: locator('text=Searchable') resolved to 6 elements:
+    1) <td class="px-4 py-3 text-slate-700">Searchable</td> aka getByRole('cell', { name: 'Searchable' }).first()
+    2) <td class="px-4 py-3 text-slate-700">Searchable</td> aka getByRole('cell', { name: 'Searchable' }).nth(1)
+    3) <td class="px-4 py-3 text-slate-700">Searchable</td> aka getByRole('cell', { name: 'Searchable' }).nth(2)
+    4) <td class="px-4 py-3 text-slate-700">Searchable</td> aka getByRole('cell', { name: 'Searchable' }).nth(3)
+    5) <td class="px-4 py-3 text-slate-700">Searchable</td> aka getByRole('cell', { name: 'Searchable' }).nth(4)
+    6) <td class="px-4 py-3 text-slate-700">Searchable</td> aka getByRole('cell', { name: 'Searchable' }).nth(5)
+
+Call log:
+[2m  - Expect "toBeVisible" with timeout 5000ms[22m
+[2m  - waiting for locator('text=Searchable')[22m
+
+  OUTPUT: [04:51:15.368] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...
+          [04:51:15.369] → POST http://127.0.0.1:8000/api/v1/members | {"name":"Searchable","surname":"FindMe","email":"test1773377475369@braeside-test.com","cell":"+27717475369","gender":"M","membership_type":"Full Member","dob":"1990-05-15","assembly_id":1}
+          [04:51:15.481] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {"success":true,"member":{"name":"Searchable","surname":"Findme","email":"test1773377475369@braeside-test.com","cell":"+27717475369","dob":"1990-05-15T00:00:00.000000Z","gender":"M","membership_type":"Full Member","assembly_id":1,"status_level":"Active","updated_at":"2026-03-13T04:51:15.000000Z","cr
+          [04:51:15.481] UI Login: navigating to /login for user admin
+          [04:51:18.493] UI Login: filling form
+          [04:51:18.690] UI Login: submitting
+          [04:51:19.479] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard
+          [04:51:25.906] 📋 Test failed: TC-12: should search members via the search input
+          [04:51:25.906] 📋 Final URL: http://127.0.0.1:8000/members
+          [04:51:25.940] 📋 Final body: 
+        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGMembers📊 Export Excel📄 Export PDF+ Add MemberAll TypesFull MemberNew BelieverVisitorAll StatusesActiveInactiveAll Church TitlesDeaconElderMen's LeaderMusic DirectorPastorUsherWomen's LeaderYouth LeaderAll Cell GroupsGroup 1773242538683Test Group 1773242539624Test Group 1773242540653Test Group 1773242541850Test Group 1773242547257Group 1773242711155Test Group 1773242711610Test Grou
+[FAIL] TC-13: should record a tithe via the form UI (11.5s)
+  ERROR: Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeTruthy[2m()[22m
+
+Received: [31mfalse[39m
+  OUTPUT: [04:51:31.130] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...
+          [04:51:31.133] → POST http://127.0.0.1:8000/api/v1/members | {"name":"TitheUI","surname":"Payer","email":"test1773377491131@braeside-test.com","cell":"+27717491131","gender":"M","membership_type":"Full Member","dob":"1990-05-15","assembly_id":1}
+          [04:51:31.335] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {"success":true,"member":{"name":"Titheui","surname":"Payer","email":"test1773377491131@braeside-test.com","cell":"+27717491131","dob":"1990-05-15T00:00:00.000000Z","gender":"M","membership_type":"Full Member","assembly_id":1,"status_level":"Active","updated_at":"2026-03-13T04:51:31.000000Z","create
+          [04:51:31.335] UI Login: navigating to /login for user admin
+          [04:51:34.639] UI Login: filling form
+          [04:51:34.909] UI Login: submitting
+          [04:51:35.566] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard
+          [04:51:41.618] 📋 Test failed: TC-13: should record a tithe via the form UI
+          [04:51:41.618] 📋 Final URL: http://127.0.0.1:8000/tithes/new
+          [04:51:41.643] 📋 Final body: 
+        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGRecord TithePlease select a memberMember *Amount (ZAR) *Date Paid *Payment Mode *Select...CardCashEFTMobile MoneyRecord Tithe© 2026 Braeside Church Management System. All rights reserved.
+[PASS] TC-14: should display the tithes list page (8.8s)
+[PASS] TC-15: should show receipt numbers in tithe list (8.5s)
+[FAIL] TC-16: should create a pledge via the form UI (11.0s)
+  ERROR: Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeTruthy[2m()[22m
+
+Received: [31mfalse[39m
+  OUTPUT: [04:52:04.406] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...
+          [04:52:04.406] → POST http://127.0.0.1:8000/api/v1/members | {"name":"PledgeUI","surname":"Creator","email":"test1773377524406@braeside-test.com","cell":"+27717524406","gender":"M","membership_type":"Full Member","dob":"1990-05-15","assembly_id":1}
+          [04:52:04.695] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {"success":true,"member":{"name":"Pledgeui","surname":"Creator","email":"test1773377524406@braeside-test.com","cell":"+27717524406","dob":"1990-05-15T00:00:00.000000Z","gender":"M","membership_type":"Full Member","assembly_id":1,"status_level":"Active","updated_at":"2026-03-13T04:52:04.000000Z","cre
+          [04:52:04.695] UI Login: navigating to /login for user admin
+          [04:52:07.477] UI Login: filling form
+          [04:52:07.561] UI Login: submitting
+          [04:52:08.724] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard
+          [04:52:14.724] 📋 Test failed: TC-16: should create a pledge via the form UI
+          [04:52:14.724] 📋 Final URL: http://127.0.0.1:8000/pledges/new
+          [04:52:14.735] 📋 Final body: 
+        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGCreate PledgePlease select a memberMember *Amount Pledged (ZAR) *Pledge Date *Date to HonourPledge TowardsCreate Pledge© 2026 Braeside Church Management System. All rights reserved.
+[PASS] TC-17: should display pledge list with payment option (9.6s)
+[PASS] TC-18: should show honoured status after full payment (9.0s)
+[FAIL] TC-19: should block overpayment via API (0.9s)
+  ERROR: Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoContain[2m([22m[32mexpected[39m[2m) // indexOf[22m
+
+Expected value: [32m500[39m
+Received array: [31m[400, 422][39m
+  OUTPUT: [04:52:37.469] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...
+          [04:52:37.469] → POST http://127.0.0.1:8000/api/v1/members | {"name":"Juliet","surname":"SurnameGamma","email":"test1773377557469@braeside-test.com","cell":"+27717557469","gender":"M","membership_type":"Full Member","dob":"1990-05-15","assembly_id":1}
+          [04:52:37.686] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {"success":true,"member":{"name":"Juliet","surname":"Surnamegamma","email":"test1773377557469@braeside-test.com","cell":"+27717557469","dob":"1990-05-15T00:00:00.000000Z","gender":"M","membership_type":"Full Member","assembly_id":1,"status_level":"Active","updated_at":"2026-03-13T04:52:37.000000Z","
+          [04:52:37.686] → POST http://127.0.0.1:8000/api/v1/pledges | {"member_id":222,"amount_pledged":200,"date":"2026-03-13","pledge_towards":"Building Fund"}
+          [04:52:37.815] ❌ POST http://127.0.0.1:8000/api/v1/pledges → 500 | {"message":"Undefined array key \"date_to_honour_pledge\"","exception":"ErrorException","file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\app\\Http\\Controllers\\Api\\V1\\PledgeController.php","line":50,"trace":[{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\
+          [04:52:37.815] ❌ createPledge failed: 500 {"message":"Undefined array key \"date_to_honour_pledge\"","exception":"ErrorException","file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\app\\Http\\Controllers\\Api\\V1\\PledgeController.php","line":50,"trace":[{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Bootstrap\\HandleExceptions.php","line":258,"function":"handleError","class":"Illuminate\\Foundation\\Bootstrap\\HandleExceptions","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\app\\Http\\Controllers\\Api\\V1\\PledgeController.php","line":50,"function":"{closure:Illuminate\\Foundation\\Bootstrap\\HandleExceptions::forwardsTo():257}","class":"Illuminate\\Foundation\\Bootstrap\\HandleExceptions","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\ControllerDispatcher.php","line":46,"function":"store","class":"App\\Http\\Controllers\\Api\\V1\\PledgeController","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Route.php","line":265,"function":"dispatch","class":"Illuminate\\Routing\\ControllerDispatcher","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Route.php","line":211,"function":"runController","class":"Illuminate\\Routing\\Route","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php","line":822,"function":"run","class":"Illuminate\\Routing\\Route","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":180,"function":"{closure:Illuminate\\Routing\\Router::runRouteWithinStack():821}","class":"Illuminate\\Routing\\Router","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\app\\Http\\Middleware\\AssemblyScope.php","line":24,"function":"{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():178}","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":219,"function":"handle","class":"App\\Http\\Middleware\\AssemblyScope","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Middleware\\SubstituteBindings.php","line":50,"function":"{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":219,"function":"handle","class":"Illuminate\\Routing\\Middleware\\SubstituteBindings","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Auth\\Middleware\\Authenticate.php","line":63,"function":"{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":219,"function":"handle","class":"Illuminate\\Auth\\Middleware\\Authenticate","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":137,"function":"{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php","line":821,"function":"then","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php","line":800,"function":"runRouteWithinStack","class":"Illuminate\\Routing\\Router","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php","line":764,"function":"runRoute","class":"Illuminate\\Routing\\Router","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php","line":753,"function":"dispatchToRoute","class":"Illuminate\\Routing\\Router","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php","line":200,"function":"dispatch","class":"Illuminate\\Routing\\Router","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":180,"function":"{closure:Illuminate\\Foundation\\Http\\Kernel::dispatchToRouter():197}","class":"Illuminate\\Foundation\\Http\\Kernel","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest.php","line":21,"function":"{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():178}","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull.php","line":31,"function":"handle","class":"Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":219,"function":"handle","class":"Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest.php","line":21,"function":"{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\TrimStrings.php","line":51,"function":"handle","class":"Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":219,"function":"handle","class":"Illuminate\\Foundation\\Http\\Middleware\\TrimStrings","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Http\\Middleware\\ValidatePostSize.php","line":27,"function":"{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":219,"function":"handle","class":"Illuminate\\Http\\Middleware\\ValidatePostSize","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance.php","line":109,"function":"{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":219,"function":"handle","class":"Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Http\\Middleware\\HandleCors.php","line":74,"function":"{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":219,"function":"handle","class":"Illuminate\\Http\\Middleware\\HandleCors","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Http\\Middleware\\TrustProxies.php","line":58,"function":"{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":219,"function":"handle","class":"Illuminate\\Http\\Middleware\\TrustProxies","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks.php","line":22,"function":"{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":219,"function":"handle","class":"Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Http\\Middleware\\ValidatePathEncoding.php","line":26,"function":"{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":219,"function":"handle","class":"Illuminate\\Http\\Middleware\\ValidatePathEncoding","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":137,"function":"{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php","line":175,"function":"then","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php","line":144,"function":"sendRequestThroughRouter","class":"Illuminate\\Foundation\\Http\\Kernel","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Application.php","line":1220,"function":"handle","class":"Illuminate\\Foundation\\Http\\Kernel","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\public\\index.php","line":20,"function":"handleRequest","class":"Illuminate\\Foundation\\Application","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php","line":23,"function":"require_once"}]}
+          [04:52:37.815] → POST http://127.0.0.1:8000/api/v1/pledges/undefined/payments | {"amount_paid":300,"date":"2026-03-13"}
+          [04:52:37.921] ❌ POST http://127.0.0.1:8000/api/v1/pledges/undefined/payments → 500 | {"message":"App\\Http\\Controllers\\Api\\V1\\PledgeController::recordPayment(): Argument #2 ($id) must be of type int, string given, called in C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\ControllerDispatcher.php on line 46","exce
+          [04:52:38.005] 📋 Test failed: TC-19: should block overpayment via API
+          [04:52:38.005] 📋 Final URL: about:blank
+[PASS] TC-20: should display the pledges list page (10.4s)
+[FAIL] TC-21: should record an offering via the form UI (12.3s)
+  ERROR: Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeTruthy[2m()[22m
+
+Received: [31mfalse[39m
+  OUTPUT: [04:52:52.425] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...
+          [04:52:52.426] UI Login: navigating to /login for user admin
+          [04:52:57.182] UI Login: filling form
+          [04:52:57.305] UI Login: submitting
+          [04:52:58.368] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard
+          [04:53:04.374] 📋 Test failed: TC-21: should record an offering via the form UI
+          [04:53:04.374] 📋 Final URL: http://127.0.0.1:8000/offerings/new
+          [04:53:04.384] 📋 Final body: 
+        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGOffering RecordedRecord AnotherView All© 2026 Braeside Church Management System. All rights reserved.
+[PASS] TC-22: should display the offerings list page with data (8.6s)
+[PASS] TC-23: should create a cell group and see it in list (9.1s)
+[PASS] TC-24: should show assigned member on group detail (9.2s)
+[PASS] TC-25: should remove member from cell group (8.9s)
+[FAIL] TC-26: should show recorded activity on group detail (7.4s)
+  ERROR: Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoContain[2m([22m[32mexpected[39m[2m) // indexOf[22m
+
+Expected substring: [32m"Prayer Meeting"[39m
+Received string:    [31m"[39m
+[31m        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestG← Back to GroupsTest Group 17733776242030 members · 1 recent activitiesMembersActivitiesNo members assigned yet© 2026 Braeside Church Management System. All rights reserved.······[39m
+[31m"[39m
+  OUTPUT: [04:53:44.202] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...
+          [04:53:44.203] → POST http://127.0.0.1:8000/api/v1/cell-groups | {"group_name":"Test Group 1773377624203"}
+          [04:53:44.298] ✅ POST http://127.0.0.1:8000/api/v1/cell-groups → 201 | {"success":true,"group_id":35}
+          [04:53:44.298] → POST http://127.0.0.1:8000/api/v1/cell-groups/35/activities | {"date":"2026-03-13","theme":"Prayer Meeting","attendance":20,"new_believers":1,"offering":200}
+          [04:53:44.361] ✅ POST http://127.0.0.1:8000/api/v1/cell-groups/35/activities → 201 | {"success":true,"message":"Activity recorded"}
+          [04:53:44.362] UI Login: navigating to /login for user admin
+          [04:53:47.064] UI Login: filling form
+          [04:53:47.217] UI Login: submitting
+          [04:53:47.833] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard
+          [04:53:51.377] 📋 Test failed: TC-26: should show recorded activity on group detail
+          [04:53:51.377] 📋 Final URL: http://127.0.0.1:8000/cell-groups/35
+          [04:53:51.394] 📋 Final body: 
+        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestG← Back to GroupsTest Group 17733776242030 members · 1 recent activitiesMembersActivitiesNo members assigned yet© 2026 Braeside Church Management System. All rights reserved.
+[PASS] TC-27: should render cell group detail with sections (9.4s)
+[PASS] TC-28: should render the announcement send page and submit (12.7s)
+[PASS] TC-29: should display announcement history (9.2s)
+[PASS] TC-30: should display SMS templates on announcement page (9.3s)
+[PASS] TC-31: should display dashboard with KPI cards and charts (8.9s)
+[PASS] TC-32: should navigate via quick action buttons (18.2s)
+[FAIL] TC-33: should generate a member report via the reports page (24.7s)
+  ERROR: Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed
+
+Locator: locator('table').first()
+Expected: visible
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+[2m  - Expect "toBeVisible" with timeout 10000ms[22m
+[2m  - waiting for locator('table').first()[22m
+
+  OUTPUT: [04:55:04.353] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...
+          [04:55:04.353] UI Login: navigating to /login for user admin
+          [04:55:07.149] UI Login: filling form
+          [04:55:07.289] UI Login: submitting
+          [04:55:07.919] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard
+          [04:55:25.787] 📋 Test failed: TC-33: should generate a member report via the reports page
+          [04:55:25.788] 📋 Final URL: http://127.0.0.1:8000/reports
+          [04:55:25.806] 📋 Final body: 
+        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGReportsReport TypeMembersTithesOfferingsCell GroupsSunday ServicesFromToGenerate📊 Excel📄 PDF🖨️ PrintMembership TypeAllStatusAllGenderAllChurch TitleAllAssemblyAlltotal0No data found for the selected filters© 2026 Braeside Church Management System. All rights reserved.
+[FAIL] TC-34: should generate a tithe report via the reports page (14.3s)
+  ERROR: Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeTruthy[2m()[22m
+
+Received: [31mfalse[39m
+  OUTPUT: [04:55:36.140] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...
+          [04:55:36.145] UI Login: navigating to /login for user admin
+          [04:55:39.353] UI Login: filling form
+          [04:55:39.722] UI Login: submitting
+          [04:55:40.841] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard
+          [04:55:48.965] 📋 Test failed: TC-34: should generate a tithe report via the reports page
+          [04:55:48.965] 📋 Final URL: http://127.0.0.1:8000/reports
+          [04:55:48.997] 📋 Final body: 
+        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGReportsReport TypeMembersTithesOfferingsCell GroupsSunday ServicesFromToGenerate📊 Excel📄 PDF🖨️ PrintAssemblyAllAssemblyAlltotal amount19100.00Tithe Trend03-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-11firstnamesurnamedate paidamountreceiptreceipted bypayment modesms sentJulietSur
+[PASS] TC-35: should generate an offering report via the reports page (14.7s)
+[PASS] TC-36: should generate a cell group report (13.4s)
+[PASS] TC-37: should generate a sunday service report (12.8s)
+[PASS] TC-33b: should show multi-select filters for member reports (7.7s)
+[SKIP] TC-38: should record a sunday service via the form UI (34.3s)
+[PASS] TC-39: should display the sunday services list (8.9s)
+[SKIP] TC-40: should show error for duplicate service date (34.5s)
+[PASS] TC-41: should display the audit log page with entries (9.3s)
+[PASS] TC-42: should have export buttons on audit log page (8.2s)
+[PASS] TC-43: should trigger DSAR export from member profile (10.7s)
+[PASS] TC-44: should show erasure warning modal on profile (10.7s)
+[PASS] TC-45: should show consent toggle buttons on POPIA tab (9.2s)
+[PASS] TC-46: should respect consent for SMS sending (1.0s)
+[PASS] TC-47: should show privacy/consent section on registration form (8.4s)
+[PASS] TC-48: should include security headers on API responses (0.6s)
+[PASS] TC-49: should load member list with assembly scoping (12.0s)
+[PASS] TC-50: should rate-limit login attempts (18.3s)
+[PASS] TC-51: should render the user management page (9.2s)
+[PASS] TC-52: should access all admin pages without error (13.6s)
+[PASS] TC-14-01: default state shows Full Member filter and 20 per page (8.3s)
+[PASS] TC-14-02: per-page selector changes displayed row count (12.6s)
+[PASS] TC-14-03: column header click sorts with ▲/▼ indicator (13.0s)
+[PASS] TC-14-04: filter dropdowns have options (9.0s)
+[PASS] TC-14-05: changing filters updates table data (14.7s)
+[PASS] TC-14-06: show deleted members toggle works (14.0s)
+[PASS] TC-14-07: export Excel button triggers file download (10.0s)
+[PASS] TC-14-08: export PDF button triggers file download (10.3s)
+[PASS] TC-14-09: global search filters members correctly (11.9s)
+[PASS] TC-15-01: deactivate button visible on member profile (8.3s)
+[FAIL] TC-15-02: confirmation dialog appears with correct text, Cancel closes it (8.9s)
+  ERROR: Error: locator.textContent: Error: strict mode violation: locator('.fixed') resolved to 2 elements:
+    1) <aside class="↵        fixed top-0 left-0 z-50 h-full bg-white border-r border-slate-200 shadow-sm↵        transition-all duration-300 overflow-hidden↵        -translate-x-full↵        lg:translate-x-0↵        w-64↵    ">…</aside> aka getByText('BBraesideDashboardMembersFinanceCell GroupsSunday')
+    2) <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">…</div> aka locator('div').filter({ hasText: 'Deactivate MemberAre you sure' }).nth(4)
+
+Call log:
+[2m  - waiting for locator('.fixed')[22m
+
+  OUTPUT: [05:01:54.609] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...
+          [05:01:54.611] → POST http://127.0.0.1:8000/api/v1/members | {"name":"ConfirmDialog","surname":"TestCancel","email":"test1773378114610@braeside-test.com","cell":"+27718114610","gender":"M","membership_type":"Full Member","dob":"1990-05-15","assembly_id":1}
+          [05:01:54.689] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {"success":true,"member":{"name":"Confirmdialog","surname":"Testcancel","email":"test1773378114610@braeside-test.com","cell":"+27718114610","dob":"1990-05-15T00:00:00.000000Z","gender":"M","membership_type":"Full Member","assembly_id":1,"status_level":"Active","updated_at":"2026-03-13T05:01:54.00000
+          [TC-15-02] Created member id=246
+          [05:01:54.689] UI Login: navigating to /login for user admin
+          [05:01:57.643] UI Login: filling form
+          [05:01:57.810] UI Login: submitting
+          [05:01:58.468] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard
+          [TC-15-02] Modal title "Deactivate Member" visible
+          [05:02:02.788] 📋 Test failed: TC-15-02: confirmation dialog appears with correct text, Cancel closes it
+          [05:02:02.788] 📋 Final URL: http://127.0.0.1:8000/members/246
+          [05:02:02.815] 📋 Final body: 
+        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGConfirmdialog TestcancelFull MemberActive📥 Export DataEditDeactivate Member🖨️ PrintTotal TithesZAR 0Total PledgedZAR 0Pledge PaidZAR 0Pledge BalanceZAR 0PersonalFinancial (0)Pledges (0)Cell GroupActivity LogPOPIA ConsentEmailtest1773378114610@braeside-test.comCell+27718114610Telephone—GenderMaleDate of Birth1990-05-15Marital Status—Church Title—Nationality—Language—Department—Asse
+[PASS] TC-15-03: deactivating member redirects to /members and hides member (13.1s)
+[FAIL] TC-15-04: show deleted toggle reveals greyed-out deleted member (11.2s)
+  ERROR: Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThan[2m([22m[32mexpected[39m[2m)[22m
+
+Expected: > [32m0[39m
+Received:   [31m0[39m
+  OUTPUT: [05:02:20.844] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...
+          [05:02:20.846] → POST http://127.0.0.1:8000/api/v1/members | {"name":"GreyedOut","surname":"DeletedMbr","email":"test1773378140844@braeside-test.com","cell":"+27718140844","gender":"M","membership_type":"Full Member","dob":"1990-05-15","assembly_id":1}
+          [05:02:20.911] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {"success":true,"member":{"name":"Greyedout","surname":"Deletedmbr","email":"test1773378140844@braeside-test.com","cell":"+27718140844","dob":"1990-05-15T00:00:00.000000Z","gender":"M","membership_type":"Full Member","assembly_id":1,"status_level":"Active","updated_at":"2026-03-13T05:02:20.000000Z",
+          [05:02:20.912] → DELETE http://127.0.0.1:8000/api/v1/members/248
+          [05:02:20.963] ✅ DELETE http://127.0.0.1:8000/api/v1/members/248 → 200 | {"success":true,"message":"Member soft-deleted. Hard delete scheduled in 90 days."}
+          [TC-15-04] Created and deleted member id=248
+          [05:02:20.963] UI Login: navigating to /login for user admin
+          [05:02:23.647] UI Login: filling form
+          [05:02:23.788] UI Login: submitting
+          [05:02:24.705] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard
+          [TC-15-04] Member not visible in default list ✓
+          [TC-15-04] Member visible after toggle: false
+          [TC-15-04] Restore buttons visible: 0
+          [05:02:31.045] 📋 Test failed: TC-15-04: show deleted toggle reveals greyed-out deleted member
+          [05:02:31.045] 📋 Final URL: http://127.0.0.1:8000/members
+          [05:02:31.082] 📋 Final body: 
+        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGMembers📊 Export Excel📄 Export PDF+ Add MemberAll TypesFull MemberNew BelieverVisitorAll StatusesActiveInactiveAll Church TitlesDeaconElderMen's LeaderMusic DirectorPastorUsherWomen's LeaderYouth LeaderAll Cell GroupsGroup 1773242538683Test Group 1773242539624Test Group 1773242540653Test Group 1773242541850Test Group 1773242547257Group 1773242711155Test Group 1773242711610Test Grou
+[SKIP] TC-15-05: restore button returns member to active list (33.9s)
+[FAIL] TC-15-06: financial records preserved after soft delete (1.2s)
+  ERROR: Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThan[2m([22m[32mexpected[39m[2m)[22m
+
+Expected: < [32m300[39m
+Received:   [31m400[39m
+  OUTPUT: [05:03:14.457] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...
+          [05:03:14.460] → POST http://127.0.0.1:8000/api/v1/members | {"name":"FinanceKeep","surname":"AfterDelete","email":"test1773378194458@braeside-test.com","cell":"+27718194458","gender":"M","membership_type":"Full Member","dob":"1990-05-15","assembly_id":1}
+          [05:03:14.781] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {"success":true,"member":{"name":"Financekeep","surname":"Afterdelete","email":"test1773378194458@braeside-test.com","cell":"+27718194458","dob":"1990-05-15T00:00:00.000000Z","gender":"M","membership_type":"Full Member","assembly_id":1,"status_level":"Active","updated_at":"2026-03-13T05:03:14.000000
+          [TC-15-06] Created member id=251
+          [05:03:14.782] → POST http://127.0.0.1:8000/api/v1/tithes | {"member_id":251,"amount":750,"payment_mode":"Cash","date_paid":"2026-03-13"}
+          [05:03:14.853] ✅ POST http://127.0.0.1:8000/api/v1/tithes → 201 | {"success":true,"tithe_id":51,"receipt":"RCPT-BR-2026-03-00051","member_name":"Financekeep Afterdelete","amount":750,"sms_queued":true,"email_queued":true}
+          [05:03:14.853] → POST http://127.0.0.1:8000/api/v1/pledges | {"member_id":251,"amount_pledged":2000,"date":"2026-03-13","pledge_towards":"Building Fund"}
+          [05:03:14.918] ❌ POST http://127.0.0.1:8000/api/v1/pledges → 500 | {"message":"Undefined array key \"date_to_honour_pledge\"","exception":"ErrorException","file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\app\\Http\\Controllers\\Api\\V1\\PledgeController.php","line":50,"trace":[{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\
+          [05:03:14.918] ❌ createPledge failed: 500 {"message":"Undefined array key \"date_to_honour_pledge\"","exception":"ErrorException","file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\app\\Http\\Controllers\\Api\\V1\\PledgeController.php","line":50,"trace":[{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Bootstrap\\HandleExceptions.php","line":258,"function":"handleError","class":"Illuminate\\Foundation\\Bootstrap\\HandleExceptions","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\app\\Http\\Controllers\\Api\\V1\\PledgeController.php","line":50,"function":"{closure:Illuminate\\Foundation\\Bootstrap\\HandleExceptions::forwardsTo():257}","class":"Illuminate\\Foundation\\Bootstrap\\HandleExceptions","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\ControllerDispatcher.php","line":46,"function":"store","class":"App\\Http\\Controllers\\Api\\V1\\PledgeController","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Route.php","line":265,"function":"dispatch","class":"Illuminate\\Routing\\ControllerDispatcher","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Route.php","line":211,"function":"runController","class":"Illuminate\\Routing\\Route","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php","line":822,"function":"run","class":"Illuminate\\Routing\\Route","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":180,"function":"{closure:Illuminate\\Routing\\Router::runRouteWithinStack():821}","class":"Illuminate\\Routing\\Router","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\app\\Http\\Middleware\\AssemblyScope.php","line":24,"function":"{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():178}","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":219,"function":"handle","class":"App\\Http\\Middleware\\AssemblyScope","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Middleware\\SubstituteBindings.php","line":50,"function":"{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":219,"function":"handle","class":"Illuminate\\Routing\\Middleware\\SubstituteBindings","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Auth\\Middleware\\Authenticate.php","line":63,"function":"{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":219,"function":"handle","class":"Illuminate\\Auth\\Middleware\\Authenticate","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":137,"function":"{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php","line":821,"function":"then","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php","line":800,"function":"runRouteWithinStack","class":"Illuminate\\Routing\\Router","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php","line":764,"function":"runRoute","class":"Illuminate\\Routing\\Router","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Router.php","line":753,"function":"dispatchToRoute","class":"Illuminate\\Routing\\Router","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php","line":200,"function":"dispatch","class":"Illuminate\\Routing\\Router","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":180,"function":"{closure:Illuminate\\Foundation\\Http\\Kernel::dispatchToRouter():197}","class":"Illuminate\\Foundation\\Http\\Kernel","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest.php","line":21,"function":"{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():178}","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull.php","line":31,"function":"handle","class":"Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":219,"function":"handle","class":"Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest.php","line":21,"function":"{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\TrimStrings.php","line":51,"function":"handle","class":"Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":219,"function":"handle","class":"Illuminate\\Foundation\\Http\\Middleware\\TrimStrings","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Http\\Middleware\\ValidatePostSize.php","line":27,"function":"{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":219,"function":"handle","class":"Illuminate\\Http\\Middleware\\ValidatePostSize","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance.php","line":109,"function":"{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":219,"function":"handle","class":"Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Http\\Middleware\\HandleCors.php","line":74,"function":"{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":219,"function":"handle","class":"Illuminate\\Http\\Middleware\\HandleCors","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Http\\Middleware\\TrustProxies.php","line":58,"function":"{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":219,"function":"handle","class":"Illuminate\\Http\\Middleware\\TrustProxies","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks.php","line":22,"function":"{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":219,"function":"handle","class":"Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Http\\Middleware\\ValidatePathEncoding.php","line":26,"function":"{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":219,"function":"handle","class":"Illuminate\\Http\\Middleware\\ValidatePathEncoding","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":137,"function":"{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php","line":175,"function":"then","class":"Illuminate\\Pipeline\\Pipeline","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php","line":144,"function":"sendRequestThroughRouter","class":"Illuminate\\Foundation\\Http\\Kernel","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Application.php","line":1220,"function":"handle","class":"Illuminate\\Foundation\\Http\\Kernel","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\public\\index.php","line":20,"function":"handleRequest","class":"Illuminate\\Foundation\\Application","type":"->"},{"file":"C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php","line":23,"function":"require_once"}]}
+          [TC-15-06] Created tithe and pledge for member 251
+          [05:03:14.919] → DELETE http://127.0.0.1:8000/api/v1/members/251
+          [05:03:14.970] ❌ DELETE http://127.0.0.1:8000/api/v1/members/251 → 400 | {"success":false,"message":"Member has outstanding pledges","error_code":"HAS_PLEDGES"}
+          [05:03:15.088] 📋 Test failed: TC-15-06: financial records preserved after soft delete
+          [05:03:15.088] 📋 Final URL: about:blank
+[PASS] TC-15-07: audit log records member deletion (2.1s)
+[SKIP] TC-53: should register a New Believer and trigger onboarding (34.4s)
+[FAIL] TC-54: should allow revoking SMS consent for New Believer (0.9s)
+  ERROR: Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeTruthy[2m()[22m
+
+Received: [31mundefined[39m
+  OUTPUT: [05:04:00.965] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...
+          [05:04:00.967] → POST http://127.0.0.1:8000/api/v1/members | {"name":"Consent","surname":"Revoker","email":"nb_consent_1773378240967@braeside-test.com","cell":"+27722000002","dob":"1995-01-01","gender":"F","membership_type":"New Believer"}
+          [05:04:01.076] ❌ POST http://127.0.0.1:8000/api/v1/members → 422 | {"message":"The assembly id field is required.","errors":{"assembly_id":["The assembly id field is required."]}}
+          [05:04:01.184] 📋 Test failed: TC-54: should allow revoking SMS consent for New Believer
+          [05:04:01.185] 📋 Final URL: about:blank
+[FAIL] TC-55: should assign a New Believer to a cell group (0.9s)
+  ERROR: Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeTruthy[2m()[22m
+
+Received: [31mundefined[39m
+  OUTPUT: [05:04:05.382] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...
+          [05:04:05.385] → POST http://127.0.0.1:8000/api/v1/members | {"name":"CellGroup","surname":"NewBeliever","email":"nb_cg_1773378245384@braeside-test.com","cell":"+27722000003","dob":"2000-06-15","gender":"M","membership_type":"New Believer"}
+          [05:04:05.519] ❌ POST http://127.0.0.1:8000/api/v1/members → 422 | {"message":"The assembly id field is required.","errors":{"assembly_id":["The assembly id field is required."]}}
+          [05:04:05.636] 📋 Test failed: TC-55: should assign a New Believer to a cell group
+          [05:04:05.636] 📋 Final URL: about:blank
+[FAIL] TC-56: dashboard KPI should reflect new believers count (1.0s)
+  ERROR: Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+Expected: [32mtrue[39m
+Received: [31mundefined[39m
+  OUTPUT: [05:04:10.020] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...
+          [05:04:10.021] → GET http://127.0.0.1:8000/api/v1/dashboard/stats
+          [05:04:10.147] ✅ GET http://127.0.0.1:8000/api/v1/dashboard/stats → 200 | {"success":true,"data":{"total_members":245,"new_members_this_month":245,"total_tithes_this_month":"20250.00","total_offerings_this_month":"35000.00","active_cell_groups":41,"pending_pledges":33,"new_believers_this_month":0}}
+          [05:04:10.342] 📋 Test failed: TC-56: dashboard KPI should reflect new believers count
+          [05:04:10.343] 📋 Final URL: about:blank
+[SKIP] TC-57: should record visitor count in a sunday service (34.2s)
+[SKIP] TC-58: should convert a visitor to a New Believer member (35.2s)
+[FAIL] TC-59: visitor totals should appear in the sunday services report (9.3s)
+  ERROR: Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+Expected: [32mtrue[39m
+Received: [31mundefined[39m
+  OUTPUT: [05:05:34.549] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...
+          [05:05:34.551] → POST http://127.0.0.1:8000/api/v1/sunday-services | {"date":"2025-09-28","speaker":"Report Pastor","topic":"Report Sunday","attendance":200,"visitors":8}
+          [05:05:34.716] ✅ POST http://127.0.0.1:8000/api/v1/sunday-services → 201 | {"success":true,"service_id":10}
+          [05:05:34.717] UI Login: navigating to /login for user admin
+          [05:05:37.663] UI Login: filling form
+          [05:05:37.896] UI Login: submitting
+          [05:05:38.652] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard
+          [05:05:42.092] → GET http://127.0.0.1:8000/api/v1/reports/sunday-services
+          [05:05:42.159] ❌ GET http://127.0.0.1:8000/api/v1/reports/sunday-services → 422 | {"message":"The from field is required. (and 1 more error)","errors":{"from":["The from field is required."],"to":["The to field is required."]}}
+          [05:05:42.361] 📋 Test failed: TC-59: visitor totals should appear in the sunday services report
+          [05:05:42.361] 📋 Final URL: http://127.0.0.1:8000/reports/sunday-services
+          [05:05:42.394] 📋 Final body: 
+        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGReportsReport TypeMembersTithesOfferingsCell GroupsSunday ServicesFromToGenerate📊 Excel📄 PDF🖨️ PrintMembership TypeAllStatusAllGenderAllChurch TitleAllAssemblyAll© 2026 Braeside Church Management System. All rights reserved.
+[FAIL] TC-60: should record and display visitor count in cell group activity (1.0s)
+  ERROR: Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+Expected: [32mtrue[39m
+Received: [31mundefined[39m
+  OUTPUT: [05:05:48.717] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...
+          [05:05:48.720] → POST http://127.0.0.1:8000/api/v1/cell-groups | {"group_name":"Visitor CG 1773378348720","area":"South","meeting_day":"Wednesday","meeting_time":"19:00"}
+          [05:05:48.848] ✅ POST http://127.0.0.1:8000/api/v1/cell-groups → 201 | {"success":true,"group_id":42}
+          [05:05:48.859] → POST http://127.0.0.1:8000/api/v1/cell-groups/42/activities | {"activity_date":"2025-08-14","activity_type":"Bible Study","attendance":12,"visitors":3,"notes":"E2E visitor tracking test"}
+          [05:05:48.932] ❌ POST http://127.0.0.1:8000/api/v1/cell-groups/42/activities → 422 | {"message":"The date field is required.","errors":{"date":["The date field is required."]}}
+          [05:05:49.059] 📋 Test failed: TC-60: should record and display visitor count in cell group activity
+          [05:05:49.059] 📋 Final URL: about:blank

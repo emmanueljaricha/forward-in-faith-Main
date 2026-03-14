@@ -13,7 +13,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const LOG_DIR = path.resolve(__dirname, '../../tests/e2e-logs');
-const LOG_FILE = path.join(LOG_DIR, `run-${new Date().toISOString().replace(/[:.]/g, '-')}.log`);
 
 // Ensure log directory exists
 if (!fs.existsSync(LOG_DIR)) fs.mkdirSync(LOG_DIR, { recursive: true });
@@ -69,11 +68,13 @@ export const logger = {
         console.log(line);
     },
 
-    /** Flush all logs to file */
+    /** Flush all logs to file (run-stamped filename) */
     flush() {
         try {
             if (!fs.existsSync(LOG_DIR)) fs.mkdirSync(LOG_DIR, { recursive: true });
-            fs.writeFileSync(LOG_FILE, lines.join('\n') + '\n');
+            const runStamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+            const logFile = path.join(LOG_DIR, `run-${runStamp}.log`);
+            fs.writeFileSync(logFile, lines.join('\n') + '\n');
         } catch {
             // Swallow file write errors in CI
         }

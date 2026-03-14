@@ -1,0 +1,139 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - generic [ref=e8]: B
+        - generic [ref=e9]: Braeside
+      - button "Collapse sidebar" [ref=e10]:
+        - img [ref=e11]
+    - navigation [ref=e13]:
+      - list [ref=e14]:
+        - listitem [ref=e15]:
+          - link "Dashboard" [ref=e16] [cursor=pointer]:
+            - /url: /dashboard
+            - img [ref=e17]
+            - generic [ref=e19]: Dashboard
+        - listitem [ref=e20]:
+          - link "Members" [ref=e21] [cursor=pointer]:
+            - /url: /members
+            - img [ref=e22]
+            - generic [ref=e24]: Members
+        - listitem [ref=e25]:
+          - button "Finance" [ref=e26]:
+            - img [ref=e27]
+            - generic [ref=e29]: Finance
+            - img [ref=e30]
+        - listitem [ref=e32]:
+          - link "Cell Groups" [ref=e33] [cursor=pointer]:
+            - /url: /cell-groups
+            - img [ref=e34]
+            - generic [ref=e36]: Cell Groups
+        - listitem [ref=e37]:
+          - link "Sunday Services" [ref=e38] [cursor=pointer]:
+            - /url: /sunday-services
+            - img [ref=e39]
+            - generic [ref=e41]: Sunday Services
+        - listitem [ref=e42]:
+          - button "Announcements" [ref=e43]:
+            - img [ref=e44]
+            - generic [ref=e46]: Announcements
+            - img [ref=e47]
+        - listitem [ref=e49]:
+          - link "Reports" [ref=e50] [cursor=pointer]:
+            - /url: /reports
+            - img [ref=e51]
+            - generic [ref=e53]: Reports
+        - listitem [ref=e54]:
+          - button "Admin" [ref=e55]:
+            - img [ref=e56]
+            - generic [ref=e59]: Admin
+            - img [ref=e60]
+  - generic [ref=e62]:
+    - banner [ref=e63]:
+      - generic [ref=e64]:
+        - img [ref=e65]
+        - text: Braeside Assembly
+      - generic [ref=e67]:
+        - paragraph [ref=e69]: Guest
+        - generic [ref=e71]: G
+        - button "Logout" [ref=e72]:
+          - img [ref=e73]
+    - main [ref=e75]:
+      - generic [ref=e76]:
+        - generic [ref=e77]:
+          - generic [ref=e78]:
+            - heading "Viewprofile Test" [level=1] [ref=e79]
+            - generic [ref=e80]:
+              - generic [ref=e81]: Full Member
+              - generic [ref=e82]: Active
+          - generic [ref=e83]:
+            - button "📥 Export Data" [ref=e84]
+            - button "Edit" [ref=e85]
+            - button "Deactivate Member" [ref=e86]
+            - button "🖨️ Print" [ref=e87]
+        - generic [ref=e88]:
+          - generic [ref=e89]:
+            - paragraph [ref=e90]: Total Tithes
+            - paragraph [ref=e91]: ZAR 750
+          - generic [ref=e92]:
+            - paragraph [ref=e93]: Total Pledged
+            - paragraph [ref=e94]: ZAR 0
+          - generic [ref=e95]:
+            - paragraph [ref=e96]: Pledge Paid
+            - paragraph [ref=e97]: ZAR 0
+          - generic [ref=e98]:
+            - paragraph [ref=e99]: Pledge Balance
+            - paragraph [ref=e100]: ZAR 0
+        - navigation [ref=e102]:
+          - button "Personal" [ref=e103]
+          - button "Financial (1)" [ref=e104]
+          - button "Pledges (0)" [ref=e105]
+          - button "Cell Group" [ref=e106]
+          - button "Activity Log" [ref=e107]
+          - button "POPIA Consent" [ref=e108]
+        - generic [ref=e110]:
+          - generic [ref=e111]:
+            - term [ref=e112]: Email
+            - definition [ref=e113]: test1773377733285@braeside-test.com
+          - generic [ref=e114]:
+            - term [ref=e115]: Cell
+            - definition [ref=e116]: "+27717733285"
+          - generic [ref=e117]:
+            - term [ref=e118]: Telephone
+            - definition [ref=e119]: —
+          - generic [ref=e120]:
+            - term [ref=e121]: Gender
+            - definition [ref=e122]: Male
+          - generic [ref=e123]:
+            - term [ref=e124]: Date of Birth
+            - definition [ref=e125]: 1990-05-15
+          - generic [ref=e126]:
+            - term [ref=e127]: Marital Status
+            - definition [ref=e128]: —
+          - generic [ref=e129]:
+            - term [ref=e130]: Church Title
+            - definition [ref=e131]: —
+          - generic [ref=e132]:
+            - term [ref=e133]: Nationality
+            - definition [ref=e134]: —
+          - generic [ref=e135]:
+            - term [ref=e136]: Language
+            - definition [ref=e137]: —
+          - generic [ref=e138]:
+            - term [ref=e139]: Department
+            - definition [ref=e140]: —
+          - generic [ref=e141]:
+            - term [ref=e142]: Assembly
+            - definition [ref=e143]: Ultra City
+          - generic [ref=e144]:
+            - term [ref=e145]: Join Date
+            - definition [ref=e146]: —
+          - generic [ref=e147]:
+            - term [ref=e148]: Address
+            - definition [ref=e149]: —
+    - contentinfo [ref=e150]:
+      - paragraph [ref=e151]: © 2026 Braeside Church Management System. All rights reserved.
+```

@@ -1,0 +1,193 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - generic [ref=e8]: B
+        - generic [ref=e9]: Braeside
+      - button "Collapse sidebar" [ref=e10]:
+        - img [ref=e11]
+    - navigation [ref=e13]:
+      - list [ref=e14]:
+        - listitem [ref=e15]:
+          - link "Dashboard" [ref=e16] [cursor=pointer]:
+            - /url: /dashboard
+            - img [ref=e17]
+            - generic [ref=e19]: Dashboard
+        - listitem [ref=e20]:
+          - link "Members" [ref=e21] [cursor=pointer]:
+            - /url: /members
+            - img [ref=e22]
+            - generic [ref=e24]: Members
+        - listitem [ref=e25]:
+          - button "Finance" [ref=e26]:
+            - img [ref=e27]
+            - generic [ref=e29]: Finance
+            - img [ref=e30]
+        - listitem [ref=e32]:
+          - link "Cell Groups" [ref=e33] [cursor=pointer]:
+            - /url: /cell-groups
+            - img [ref=e34]
+            - generic [ref=e36]: Cell Groups
+        - listitem [ref=e37]:
+          - link "Sunday Services" [ref=e38] [cursor=pointer]:
+            - /url: /sunday-services
+            - img [ref=e39]
+            - generic [ref=e41]: Sunday Services
+        - listitem [ref=e42]:
+          - button "Announcements" [ref=e43]:
+            - img [ref=e44]
+            - generic [ref=e46]: Announcements
+            - img [ref=e47]
+        - listitem [ref=e49]:
+          - link "Reports" [ref=e50] [cursor=pointer]:
+            - /url: /reports
+            - img [ref=e51]
+            - generic [ref=e53]: Reports
+        - listitem [ref=e54]:
+          - button "Admin" [ref=e55]:
+            - img [ref=e56]
+            - generic [ref=e59]: Admin
+            - img [ref=e60]
+  - generic [ref=e62]:
+    - banner [ref=e63]:
+      - generic [ref=e64]:
+        - img [ref=e65]
+        - text: Braeside Assembly
+      - generic [ref=e67]:
+        - paragraph [ref=e69]: Guest
+        - generic [ref=e71]: G
+        - button "Logout" [ref=e72]:
+          - img [ref=e73]
+    - main [ref=e75]:
+      - generic [ref=e76]:
+        - heading "Add Member" [level=1] [ref=e77]
+        - generic [ref=e78]:
+          - generic [ref=e79]:
+            - generic [ref=e80]:
+              - generic [ref=e81]: Title
+              - combobox [ref=e82]:
+                - option "Select..." [selected]
+                - option "Deacon"
+                - option "Dr"
+                - option "Elder"
+                - option "Mr"
+                - option "Mrs"
+                - option "Ms"
+                - option "Pastor"
+            - generic [ref=e83]:
+              - generic [ref=e84]: First Name *
+              - textbox [ref=e85]: New
+            - generic [ref=e86]:
+              - generic [ref=e87]: Surname *
+              - textbox [ref=e88]: Believer
+            - generic [ref=e89]:
+              - generic [ref=e90]: Gender *
+              - combobox [ref=e91]:
+                - option "Select..."
+                - option "Male" [selected]
+                - option "Female"
+                - option "Other"
+            - generic [ref=e92]:
+              - generic [ref=e93]: Date of Birth *
+              - textbox [active] [ref=e94]: 1998-05-10
+            - generic [ref=e95]:
+              - generic [ref=e96]: Email
+              - textbox [ref=e97]: nb_1773378451964@braeside-test.com
+            - generic [ref=e98]:
+              - generic [ref=e99]: Cell Phone
+              - textbox "+27..." [ref=e100]: "+27722000001"
+            - generic [ref=e101]:
+              - generic [ref=e102]: Telephone
+              - textbox [ref=e103]
+            - generic [ref=e104]:
+              - generic [ref=e105]: Address
+              - textbox [ref=e106]
+            - generic [ref=e107]:
+              - generic [ref=e108]: Membership Type *
+              - combobox [ref=e109]:
+                - option "Select..."
+                - option "Full Member"
+                - option "New Believer" [selected]
+                - option "Visitor"
+            - generic [ref=e110]:
+              - generic [ref=e111]: Church Title
+              - combobox [ref=e112]:
+                - option "Select..." [selected]
+                - option "Deacon"
+                - option "Elder"
+                - option "Men's Leader"
+                - option "Music Director"
+                - option "Pastor"
+                - option "Usher"
+                - option "Women's Leader"
+                - option "Youth Leader"
+            - generic [ref=e113]:
+              - generic [ref=e114]: Marital Status
+              - combobox [ref=e115]:
+                - option "Select..." [selected]
+                - option "Single"
+                - option "Married"
+                - option "Divorced"
+                - option "Widowed"
+            - generic [ref=e116]:
+              - generic [ref=e117]: Nationality
+              - combobox [ref=e118]:
+                - option "Select..." [selected]
+                - option "Congolese"
+                - option "Ghanaian"
+                - option "Kenyan"
+                - option "Malawian"
+                - option "Mozambican"
+                - option "Nigerian"
+                - option "South African"
+                - option "Zambian"
+                - option "Zimbabwean"
+            - generic [ref=e119]:
+              - generic [ref=e120]: Native Language
+              - combobox [ref=e121]:
+                - option "Select..." [selected]
+                - option "Afrikaans"
+                - option "English"
+                - option "French"
+                - option "Ndebele"
+                - option "Portuguese"
+                - option "Shona"
+                - option "Sotho"
+                - option "Tswana"
+                - option "Xhosa"
+                - option "Zulu"
+            - generic [ref=e122]:
+              - generic [ref=e123]: Join Date
+              - textbox [ref=e124]
+          - heading "Assembly Assignment" [level=3] [ref=e125]
+          - generic [ref=e126]:
+            - generic [ref=e127]:
+              - generic [ref=e128]: Country
+              - combobox [ref=e129]:
+                - option "Select..." [selected]
+                - option "South Africa"
+            - generic [ref=e130]:
+              - generic [ref=e131]: Province
+              - combobox [ref=e132]:
+                - option "Select..." [selected]
+            - generic [ref=e133]:
+              - generic [ref=e134]: District
+              - combobox [ref=e135]:
+                - option "Select..." [selected]
+            - generic [ref=e136]:
+              - generic [ref=e137]: Region
+              - combobox [ref=e138]:
+                - option "Select..." [selected]
+            - generic [ref=e139]:
+              - generic [ref=e140]: Assembly *
+              - combobox [ref=e141]:
+                - option "Select..." [selected]
+          - generic [ref=e142]:
+            - button "Cancel" [ref=e143]
+            - button "Create Member" [ref=e144]
+    - contentinfo [ref=e145]:
+      - paragraph [ref=e146]: © 2026 Braeside Church Management System. All rights reserved.
+```

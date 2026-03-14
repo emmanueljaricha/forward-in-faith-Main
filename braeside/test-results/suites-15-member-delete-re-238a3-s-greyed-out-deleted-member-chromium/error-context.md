@@ -1,0 +1,414 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - generic [ref=e8]: B
+        - generic [ref=e9]: Braeside
+      - button "Collapse sidebar" [ref=e10]:
+        - img [ref=e11]
+    - navigation [ref=e13]:
+      - list [ref=e14]:
+        - listitem [ref=e15]:
+          - link "Dashboard" [ref=e16] [cursor=pointer]:
+            - /url: /dashboard
+            - img [ref=e17]
+            - generic [ref=e19]: Dashboard
+        - listitem [ref=e20]:
+          - link "Members" [ref=e21] [cursor=pointer]:
+            - /url: /members
+            - img [ref=e22]
+            - generic [ref=e24]: Members
+        - listitem [ref=e25]:
+          - button "Finance" [ref=e26]:
+            - img [ref=e27]
+            - generic [ref=e29]: Finance
+            - img [ref=e30]
+        - listitem [ref=e32]:
+          - link "Cell Groups" [ref=e33] [cursor=pointer]:
+            - /url: /cell-groups
+            - img [ref=e34]
+            - generic [ref=e36]: Cell Groups
+        - listitem [ref=e37]:
+          - link "Sunday Services" [ref=e38] [cursor=pointer]:
+            - /url: /sunday-services
+            - img [ref=e39]
+            - generic [ref=e41]: Sunday Services
+        - listitem [ref=e42]:
+          - button "Announcements" [ref=e43]:
+            - img [ref=e44]
+            - generic [ref=e46]: Announcements
+            - img [ref=e47]
+        - listitem [ref=e49]:
+          - link "Reports" [ref=e50] [cursor=pointer]:
+            - /url: /reports
+            - img [ref=e51]
+            - generic [ref=e53]: Reports
+        - listitem [ref=e54]:
+          - button "Admin" [ref=e55]:
+            - img [ref=e56]
+            - generic [ref=e59]: Admin
+            - img [ref=e60]
+  - generic [ref=e62]:
+    - banner [ref=e63]:
+      - generic [ref=e64]:
+        - img [ref=e65]
+        - text: Braeside Assembly
+      - generic [ref=e67]:
+        - paragraph [ref=e69]: Guest
+        - generic [ref=e71]: G
+        - button "Logout" [ref=e72]:
+          - img [ref=e73]
+    - main [ref=e75]:
+      - generic [ref=e76]:
+        - generic [ref=e77]:
+          - heading "Members" [level=1] [ref=e78]
+          - generic [ref=e79]:
+            - button "📊 Export Excel" [ref=e80]
+            - button "📄 Export PDF" [ref=e81]
+            - button "+ Add Member" [ref=e82]
+        - generic [ref=e83]:
+          - searchbox "Search members..." [ref=e84]
+          - combobox [ref=e85]:
+            - option "All Types"
+            - option "Full Member" [selected]
+            - option "New Believer"
+            - option "Visitor"
+          - combobox [ref=e86]:
+            - option "All Statuses" [selected]
+            - option "Active"
+            - option "Inactive"
+          - combobox [ref=e87]:
+            - option "All Church Titles" [selected]
+            - option "Deacon"
+            - option "Elder"
+            - option "Men's Leader"
+            - option "Music Director"
+            - option "Pastor"
+            - option "Usher"
+            - option "Women's Leader"
+            - option "Youth Leader"
+          - combobox [ref=e88]:
+            - option "All Cell Groups" [selected]
+            - option "Group 1773242538683"
+            - option "Test Group 1773242539624"
+            - option "Test Group 1773242540653"
+            - option "Test Group 1773242541850"
+            - option "Test Group 1773242547257"
+            - option "Group 1773242711155"
+            - option "Test Group 1773242711610"
+            - option "Test Group 1773242712137"
+            - option "Test Group 1773242712682"
+            - option "Test Group 1773242713152"
+            - option "Group 1773242799368"
+            - option "Test Group 1773242799789"
+            - option "Test Group 1773242800269"
+            - option "Test Group 1773242800757"
+            - option "Test Group 1773242801203"
+            - option "UIGroup 1773352135779"
+            - option "Test Group 1773352169639"
+            - option "Test Group 1773352203377"
+            - option "Test Group 1773352237370"
+            - option "Test Group 1773352271240"
+            - option "UIGroup 1773353996641"
+            - option "Test Group 1773354006063"
+            - option "Test Group 1773354015602"
+            - option "Test Group 1773354025810"
+            - option "Test Group 1773354039176"
+            - option "UIGroup 1773374025255"
+            - option "Test Group 1773374032967"
+            - option "Test Group 1773374040766"
+            - option "Test Group 1773374048721"
+            - option "Test Group 1773374073172"
+            - option "Test Group 1773375228493"
+            - option "UIGroup 1773377596848"
+            - option "Test Group 1773377605897"
+            - option "Test Group 1773377615236"
+            - option "Test Group 1773377624203"
+            - option "Test Group 1773377636293"
+            - option "UIGroup 1773377881434"
+            - option "Test Group 1773377889604"
+            - option "Test Group 1773377897929"
+            - option "Test Group 1773377906020"
+            - option "Test Group 1773377917695"
+            - option "Visitor CG 1773378348720"
+          - combobox [ref=e89]:
+            - option "All Assemblies" [selected]
+        - generic [ref=e90]:
+          - generic [ref=e91] [cursor=pointer]:
+            - checkbox "Show Deleted Members" [checked] [active] [ref=e92]
+            - text: Show Deleted Members
+          - generic [ref=e93]:
+            - generic [ref=e94]: Show
+            - combobox [ref=e95]:
+              - option "10"
+              - option "20" [selected]
+              - option "50"
+              - option "100"
+            - generic [ref=e96]: per page
+        - generic [ref=e97]:
+          - table [ref=e99]:
+            - rowgroup [ref=e100]:
+              - row "First Name ⇅ Last Name ▲ Email ⇅ Cell Join Date ⇅ Type ⇅ Status ⇅ Church Title Assembly" [ref=e101]:
+                - columnheader "First Name ⇅" [ref=e102] [cursor=pointer]:
+                  - button "First Name ⇅" [ref=e104]:
+                    - text: First Name
+                    - generic [ref=e105]: ⇅
+                - columnheader "Last Name ▲" [ref=e106] [cursor=pointer]:
+                  - button "Last Name ▲" [ref=e108]:
+                    - text: Last Name
+                    - generic [ref=e109]: ▲
+                - columnheader "Email ⇅" [ref=e110] [cursor=pointer]:
+                  - button "Email ⇅" [ref=e112]:
+                    - text: Email
+                    - generic [ref=e113]: ⇅
+                - columnheader "Cell" [ref=e114] [cursor=pointer]:
+                  - generic [ref=e115]: Cell
+                - columnheader "Join Date ⇅" [ref=e116] [cursor=pointer]:
+                  - button "Join Date ⇅" [ref=e118]:
+                    - text: Join Date
+                    - generic [ref=e119]: ⇅
+                - columnheader "Type ⇅" [ref=e120] [cursor=pointer]:
+                  - button "Type ⇅" [ref=e122]:
+                    - text: Type
+                    - generic [ref=e123]: ⇅
+                - columnheader "Status ⇅" [ref=e124] [cursor=pointer]:
+                  - button "Status ⇅" [ref=e126]:
+                    - text: Status
+                    - generic [ref=e127]: ⇅
+                - columnheader "Church Title" [ref=e128] [cursor=pointer]:
+                  - generic [ref=e129]: Church Title
+                - columnheader "Assembly" [ref=e130] [cursor=pointer]:
+                  - generic [ref=e131]: Assembly
+                - columnheader [ref=e132] [cursor=pointer]
+            - rowgroup [ref=e133]:
+              - row "Financekeep Afterdelete test1773354610638@braeside-test.com +27714610638 Full Member Active" [ref=e134] [cursor=pointer]:
+                - cell "Financekeep" [ref=e135]
+                - cell "Afterdelete" [ref=e136]
+                - cell "test1773354610638@braeside-test.com" [ref=e137]
+                - cell "+27714610638" [ref=e138]
+                - cell [ref=e139]
+                - cell "Full Member" [ref=e140]
+                - cell "Active" [ref=e141]
+                - cell [ref=e142]
+                - cell [ref=e143]
+                - cell [ref=e144]
+              - row "Financekeep Afterdelete test1773374529902@braeside-test.com +27714529902 Full Member Active" [ref=e145] [cursor=pointer]:
+                - cell "Financekeep" [ref=e146]
+                - cell "Afterdelete" [ref=e147]
+                - cell "test1773374529902@braeside-test.com" [ref=e148]
+                - cell "+27714529902" [ref=e149]
+                - cell [ref=e150]
+                - cell "Full Member" [ref=e151]
+                - cell "Active" [ref=e152]
+                - cell [ref=e153]
+                - cell [ref=e154]
+                - cell [ref=e155]
+              - row "Financekeep Afterdelete test1773375394934@braeside-test.com +27715394934 Full Member Active" [ref=e156] [cursor=pointer]:
+                - cell "Financekeep" [ref=e157]
+                - cell "Afterdelete" [ref=e158]
+                - cell "test1773375394934@braeside-test.com" [ref=e159]
+                - cell "+27715394934" [ref=e160]
+                - cell [ref=e161]
+                - cell "Full Member" [ref=e162]
+                - cell "Active" [ref=e163]
+                - cell [ref=e164]
+                - cell [ref=e165]
+                - cell [ref=e166]
+              - row "Financekeep Afterdelete test1773378194458@braeside-test.com +27718194458 Full Member Active" [ref=e167] [cursor=pointer]:
+                - cell "Financekeep" [ref=e168]
+                - cell "Afterdelete" [ref=e169]
+                - cell "test1773378194458@braeside-test.com" [ref=e170]
+                - cell "+27718194458" [ref=e171]
+                - cell [ref=e172]
+                - cell "Full Member" [ref=e173]
+                - cell "Active" [ref=e174]
+                - cell [ref=e175]
+                - cell [ref=e176]
+                - cell [ref=e177]
+              - row "Bellerophon Alpha test1773240741624@braeside-test.com +27710741624 Full Member Active" [ref=e178] [cursor=pointer]:
+                - cell "Bellerophon" [ref=e179]
+                - cell "Alpha" [ref=e180]
+                - cell "test1773240741624@braeside-test.com" [ref=e181]
+                - cell "+27710741624" [ref=e182]
+                - cell [ref=e183]
+                - cell "Full Member" [ref=e184]
+                - cell "Active" [ref=e185]
+                - cell [ref=e186]
+                - cell [ref=e187]
+                - cell [ref=e188]
+              - row "Cassandra Alpha test1773241346390@braeside-test.com +27711346390 Full Member Active" [ref=e189] [cursor=pointer]:
+                - cell "Cassandra" [ref=e190]
+                - cell "Alpha" [ref=e191]
+                - cell "test1773241346390@braeside-test.com" [ref=e192]
+                - cell "+27711346390" [ref=e193]
+                - cell [ref=e194]
+                - cell "Full Member" [ref=e195]
+                - cell "Active" [ref=e196]
+                - cell [ref=e197]
+                - cell [ref=e198]
+                - cell [ref=e199]
+              - row "Galatea Alpha test1773241562800@braeside-test.com +27711562800 Full Member Active" [ref=e200] [cursor=pointer]:
+                - cell "Galatea" [ref=e201]
+                - cell "Alpha" [ref=e202]
+                - cell "test1773241562800@braeside-test.com" [ref=e203]
+                - cell "+27711562800" [ref=e204]
+                - cell [ref=e205]
+                - cell "Full Member" [ref=e206]
+                - cell "Active" [ref=e207]
+                - cell [ref=e208]
+                - cell [ref=e209]
+                - cell [ref=e210]
+              - row "Daphne Alpha test1773241956363@braeside-test.com +27711956363 Full Member Active" [ref=e211] [cursor=pointer]:
+                - cell "Daphne" [ref=e212]
+                - cell "Alpha" [ref=e213]
+                - cell "test1773241956363@braeside-test.com" [ref=e214]
+                - cell "+27711956363" [ref=e215]
+                - cell [ref=e216]
+                - cell "Full Member" [ref=e217]
+                - cell "Active" [ref=e218]
+                - cell [ref=e219]
+                - cell [ref=e220]
+                - cell [ref=e221]
+              - row "Cassandra Alpha test1773242524015@braeside-test.com +27712524015 Full Member Active" [ref=e222] [cursor=pointer]:
+                - cell "Cassandra" [ref=e223]
+                - cell "Alpha" [ref=e224]
+                - cell "test1773242524015@braeside-test.com" [ref=e225]
+                - cell "+27712524015" [ref=e226]
+                - cell [ref=e227]
+                - cell "Full Member" [ref=e228]
+                - cell "Active" [ref=e229]
+                - cell [ref=e230]
+                - cell [ref=e231]
+                - cell [ref=e232]
+              - row "Bellerophon Alpha test1773242793949@braeside-test.com +27712793949 Full Member Active" [ref=e233] [cursor=pointer]:
+                - cell "Bellerophon" [ref=e234]
+                - cell "Alpha" [ref=e235]
+                - cell "test1773242793949@braeside-test.com" [ref=e236]
+                - cell "+27712793949" [ref=e237]
+                - cell [ref=e238]
+                - cell "Full Member" [ref=e239]
+                - cell "Active" [ref=e240]
+                - cell [ref=e241]
+                - cell [ref=e242]
+                - cell [ref=e243]
+              - row "Restoreme Backtolife test1773354573022@braeside-test.com +27714573022 Full Member Active" [ref=e244] [cursor=pointer]:
+                - cell "Restoreme" [ref=e245]
+                - cell "Backtolife" [ref=e246]
+                - cell "test1773354573022@braeside-test.com" [ref=e247]
+                - cell "+27714573022" [ref=e248]
+                - cell [ref=e249]
+                - cell "Full Member" [ref=e250]
+                - cell "Active" [ref=e251]
+                - cell [ref=e252]
+                - cell [ref=e253]
+                - cell [ref=e254]
+              - row "Restoreme Backtolife test1773374496768@braeside-test.com +27714496768 Full Member Active" [ref=e255] [cursor=pointer]:
+                - cell "Restoreme" [ref=e256]
+                - cell "Backtolife" [ref=e257]
+                - cell "test1773374496768@braeside-test.com" [ref=e258]
+                - cell "+27714496768" [ref=e259]
+                - cell [ref=e260]
+                - cell "Full Member" [ref=e261]
+                - cell "Active" [ref=e262]
+                - cell [ref=e263]
+                - cell [ref=e264]
+                - cell [ref=e265]
+              - row "Restoreme Backtolife test1773375361776@braeside-test.com +27715361776 Full Member Active" [ref=e266] [cursor=pointer]:
+                - cell "Restoreme" [ref=e267]
+                - cell "Backtolife" [ref=e268]
+                - cell "test1773375361776@braeside-test.com" [ref=e269]
+                - cell "+27715361776" [ref=e270]
+                - cell [ref=e271]
+                - cell "Full Member" [ref=e272]
+                - cell "Active" [ref=e273]
+                - cell [ref=e274]
+                - cell [ref=e275]
+                - cell [ref=e276]
+              - row "Restoreme Backtolife test1773378155671@braeside-test.com +27718155671 Full Member Active" [ref=e277] [cursor=pointer]:
+                - cell "Restoreme" [ref=e278]
+                - cell "Backtolife" [ref=e279]
+                - cell "test1773378155671@braeside-test.com" [ref=e280]
+                - cell "+27718155671" [ref=e281]
+                - cell [ref=e282]
+                - cell "Full Member" [ref=e283]
+                - cell "Active" [ref=e284]
+                - cell [ref=e285]
+                - cell [ref=e286]
+                - cell [ref=e287]
+              - row "Pledgeui Creator test1773351924451@braeside-test.com +27711924451 Full Member Active" [ref=e288] [cursor=pointer]:
+                - cell "Pledgeui" [ref=e289]
+                - cell "Creator" [ref=e290]
+                - cell "test1773351924451@braeside-test.com" [ref=e291]
+                - cell "+27711924451" [ref=e292]
+                - cell [ref=e293]
+                - cell "Full Member" [ref=e294]
+                - cell "Active" [ref=e295]
+                - cell [ref=e296]
+                - cell [ref=e297]
+                - cell [ref=e298]
+              - row "Pledgeui Creator test1773353923894@braeside-test.com +27713923894 Full Member Active" [ref=e299] [cursor=pointer]:
+                - cell "Pledgeui" [ref=e300]
+                - cell "Creator" [ref=e301]
+                - cell "test1773353923894@braeside-test.com" [ref=e302]
+                - cell "+27713923894" [ref=e303]
+                - cell [ref=e304]
+                - cell "Full Member" [ref=e305]
+                - cell "Active" [ref=e306]
+                - cell [ref=e307]
+                - cell [ref=e308]
+                - cell [ref=e309]
+              - row "Pledgeui Creator test1773373967409@braeside-test.com +27713967409 Full Member Active" [ref=e310] [cursor=pointer]:
+                - cell "Pledgeui" [ref=e311]
+                - cell "Creator" [ref=e312]
+                - cell "test1773373967409@braeside-test.com" [ref=e313]
+                - cell "+27713967409" [ref=e314]
+                - cell [ref=e315]
+                - cell "Full Member" [ref=e316]
+                - cell "Active" [ref=e317]
+                - cell [ref=e318]
+                - cell [ref=e319]
+                - cell [ref=e320]
+              - row "Pledgeui Creator test1773375202262@braeside-test.com +27715202262 Full Member Active" [ref=e321] [cursor=pointer]:
+                - cell "Pledgeui" [ref=e322]
+                - cell "Creator" [ref=e323]
+                - cell "test1773375202262@braeside-test.com" [ref=e324]
+                - cell "+27715202262" [ref=e325]
+                - cell [ref=e326]
+                - cell "Full Member" [ref=e327]
+                - cell "Active" [ref=e328]
+                - cell [ref=e329]
+                - cell [ref=e330]
+                - cell [ref=e331]
+              - row "Pledgeui Creator test1773377524406@braeside-test.com +27717524406 Full Member Active" [ref=e332] [cursor=pointer]:
+                - cell "Pledgeui" [ref=e333]
+                - cell "Creator" [ref=e334]
+                - cell "test1773377524406@braeside-test.com" [ref=e335]
+                - cell "+27717524406" [ref=e336]
+                - cell [ref=e337]
+                - cell "Full Member" [ref=e338]
+                - cell "Active" [ref=e339]
+                - cell [ref=e340]
+                - cell [ref=e341]
+                - cell [ref=e342]
+              - row "Pledgeui Creator test1773377814852@braeside-test.com +27717814852 Full Member Active" [ref=e343] [cursor=pointer]:
+                - cell "Pledgeui" [ref=e344]
+                - cell "Creator" [ref=e345]
+                - cell "test1773377814852@braeside-test.com" [ref=e346]
+                - cell "+27717814852" [ref=e347]
+                - cell [ref=e348]
+                - cell "Full Member" [ref=e349]
+                - cell "Active" [ref=e350]
+                - cell [ref=e351]
+                - cell [ref=e352]
+                - cell [ref=e353]
+          - generic [ref=e354]:
+            - paragraph [ref=e355]: Page 1 of 14
+            - generic [ref=e356]:
+              - button "Previous" [disabled] [ref=e357]
+              - button "Next" [ref=e358]
+    - contentinfo [ref=e359]:
+      - paragraph [ref=e360]: © 2026 Braeside Church Management System. All rights reserved.
+```

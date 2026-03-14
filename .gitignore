@@ -1,0 +1,20 @@
+# Legacy / temp directories
+braeside_clone_temp/
+
+# IDE / Editor settings
+.cursor/
+.idea/
+.vscode/
+.nova/
+.zed/
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Raw SQL dumps in docs (contain real data)
+docs/**/*.sql
+
+# Antigravity AI assistant files
+.gemini/

@@ -1,0 +1,257 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - generic [ref=e8]: B
+        - generic [ref=e9]: Braeside
+      - button "Collapse sidebar" [ref=e10]:
+        - img [ref=e11]
+    - navigation [ref=e13]:
+      - list [ref=e14]:
+        - listitem [ref=e15]:
+          - link "Dashboard" [ref=e16] [cursor=pointer]:
+            - /url: /dashboard
+            - img [ref=e17]
+            - generic [ref=e19]: Dashboard
+        - listitem [ref=e20]:
+          - link "Members" [ref=e21] [cursor=pointer]:
+            - /url: /members
+            - img [ref=e22]
+            - generic [ref=e24]: Members
+        - listitem [ref=e25]:
+          - button "Finance" [ref=e26]:
+            - img [ref=e27]
+            - generic [ref=e29]: Finance
+            - img [ref=e30]
+        - listitem [ref=e32]:
+          - link "Cell Groups" [ref=e33] [cursor=pointer]:
+            - /url: /cell-groups
+            - img [ref=e34]
+            - generic [ref=e36]: Cell Groups
+        - listitem [ref=e37]:
+          - link "Sunday Services" [ref=e38] [cursor=pointer]:
+            - /url: /sunday-services
+            - img [ref=e39]
+            - generic [ref=e41]: Sunday Services
+        - listitem [ref=e42]:
+          - button "Announcements" [ref=e43]:
+            - img [ref=e44]
+            - generic [ref=e46]: Announcements
+            - img [ref=e47]
+        - listitem [ref=e49]:
+          - link "Reports" [ref=e50] [cursor=pointer]:
+            - /url: /reports
+            - img [ref=e51]
+            - generic [ref=e53]: Reports
+        - listitem [ref=e54]:
+          - button "Admin" [ref=e55]:
+            - img [ref=e56]
+            - generic [ref=e59]: Admin
+            - img [ref=e60]
+  - generic [ref=e62]:
+    - banner [ref=e63]:
+      - generic [ref=e64]:
+        - img [ref=e65]
+        - text: Braeside Assembly
+      - generic [ref=e67]:
+        - paragraph [ref=e69]: Guest
+        - generic [ref=e71]: G
+        - button "Logout" [ref=e72]:
+          - img [ref=e73]
+    - main [ref=e75]:
+      - generic [ref=e76]:
+        - generic [ref=e77]:
+          - heading "Members" [level=1] [ref=e78]
+          - generic [ref=e79]:
+            - button "📊 Export Excel" [ref=e80]
+            - button "📄 Export PDF" [ref=e81]
+            - button "+ Add Member" [ref=e82]
+        - generic [ref=e83]:
+          - searchbox "Search members..." [active] [ref=e84]: Searchable
+          - combobox [ref=e85]:
+            - option "All Types"
+            - option "Full Member" [selected]
+            - option "New Believer"
+            - option "Visitor"
+          - combobox [ref=e86]:
+            - option "All Statuses" [selected]
+            - option "Active"
+            - option "Inactive"
+          - combobox [ref=e87]:
+            - option "All Church Titles" [selected]
+            - option "Deacon"
+            - option "Elder"
+            - option "Men's Leader"
+            - option "Music Director"
+            - option "Pastor"
+            - option "Usher"
+            - option "Women's Leader"
+            - option "Youth Leader"
+          - combobox [ref=e88]:
+            - option "All Cell Groups" [selected]
+            - option "Group 1773242538683"
+            - option "Test Group 1773242539624"
+            - option "Test Group 1773242540653"
+            - option "Test Group 1773242541850"
+            - option "Test Group 1773242547257"
+            - option "Group 1773242711155"
+            - option "Test Group 1773242711610"
+            - option "Test Group 1773242712137"
+            - option "Test Group 1773242712682"
+            - option "Test Group 1773242713152"
+            - option "Group 1773242799368"
+            - option "Test Group 1773242799789"
+            - option "Test Group 1773242800269"
+            - option "Test Group 1773242800757"
+            - option "Test Group 1773242801203"
+            - option "UIGroup 1773352135779"
+            - option "Test Group 1773352169639"
+            - option "Test Group 1773352203377"
+            - option "Test Group 1773352237370"
+            - option "Test Group 1773352271240"
+            - option "UIGroup 1773353996641"
+            - option "Test Group 1773354006063"
+            - option "Test Group 1773354015602"
+            - option "Test Group 1773354025810"
+            - option "Test Group 1773354039176"
+            - option "UIGroup 1773374025255"
+            - option "Test Group 1773374032967"
+            - option "Test Group 1773374040766"
+            - option "Test Group 1773374048721"
+            - option "Test Group 1773374073172"
+            - option "Test Group 1773375228493"
+            - option "UIGroup 1773377596848"
+            - option "Test Group 1773377605897"
+            - option "Test Group 1773377615236"
+            - option "Test Group 1773377624203"
+            - option "Test Group 1773377636293"
+          - combobox [ref=e89]:
+            - option "All Assemblies" [selected]
+        - generic [ref=e90]:
+          - generic [ref=e91] [cursor=pointer]:
+            - checkbox "Show Deleted Members" [ref=e92]
+            - text: Show Deleted Members
+          - generic [ref=e93]:
+            - generic [ref=e94]: Show
+            - combobox [ref=e95]:
+              - option "10"
+              - option "20" [selected]
+              - option "50"
+              - option "100"
+            - generic [ref=e96]: per page
+        - generic [ref=e97]:
+          - table [ref=e99]:
+            - rowgroup [ref=e100]:
+              - row "First Name ⇅ Last Name ▲ Email ⇅ Cell Join Date ⇅ Type ⇅ Status ⇅ Church Title Assembly" [ref=e101]:
+                - columnheader "First Name ⇅" [ref=e102] [cursor=pointer]:
+                  - button "First Name ⇅" [ref=e104]:
+                    - text: First Name
+                    - generic [ref=e105]: ⇅
+                - columnheader "Last Name ▲" [ref=e106] [cursor=pointer]:
+                  - button "Last Name ▲" [ref=e108]:
+                    - text: Last Name
+                    - generic [ref=e109]: ▲
+                - columnheader "Email ⇅" [ref=e110] [cursor=pointer]:
+                  - button "Email ⇅" [ref=e112]:
+                    - text: Email
+                    - generic [ref=e113]: ⇅
+                - columnheader "Cell" [ref=e114] [cursor=pointer]:
+                  - generic [ref=e115]: Cell
+                - columnheader "Join Date ⇅" [ref=e116] [cursor=pointer]:
+                  - button "Join Date ⇅" [ref=e118]:
+                    - text: Join Date
+                    - generic [ref=e119]: ⇅
+                - columnheader "Type ⇅" [ref=e120] [cursor=pointer]:
+                  - button "Type ⇅" [ref=e122]:
+                    - text: Type
+                    - generic [ref=e123]: ⇅
+                - columnheader "Status ⇅" [ref=e124] [cursor=pointer]:
+                  - button "Status ⇅" [ref=e126]:
+                    - text: Status
+                    - generic [ref=e127]: ⇅
+                - columnheader "Church Title" [ref=e128] [cursor=pointer]:
+                  - generic [ref=e129]: Church Title
+                - columnheader "Assembly" [ref=e130] [cursor=pointer]:
+                  - generic [ref=e131]: Assembly
+            - rowgroup [ref=e132]:
+              - row "Searchable Findme test1773351776706@braeside-test.com +27711776706 Full Member Active" [ref=e133] [cursor=pointer]:
+                - cell "Searchable" [ref=e134]
+                - cell "Findme" [ref=e135]
+                - cell "test1773351776706@braeside-test.com" [ref=e136]
+                - cell "+27711776706" [ref=e137]
+                - cell [ref=e138]
+                - cell "Full Member" [ref=e139]
+                - cell "Active" [ref=e140]
+                - cell [ref=e141]
+                - cell [ref=e142]
+              - row "Searchable Findme test1773353385022@braeside-test.com +27713385022 Full Member Active" [ref=e143] [cursor=pointer]:
+                - cell "Searchable" [ref=e144]
+                - cell "Findme" [ref=e145]
+                - cell "test1773353385022@braeside-test.com" [ref=e146]
+                - cell "+27713385022" [ref=e147]
+                - cell [ref=e148]
+                - cell "Full Member" [ref=e149]
+                - cell "Active" [ref=e150]
+                - cell [ref=e151]
+                - cell [ref=e152]
+              - row "Searchable Findme test1773353859998@braeside-test.com +27713859998 Full Member Active" [ref=e153] [cursor=pointer]:
+                - cell "Searchable" [ref=e154]
+                - cell "Findme" [ref=e155]
+                - cell "test1773353859998@braeside-test.com" [ref=e156]
+                - cell "+27713859998" [ref=e157]
+                - cell [ref=e158]
+                - cell "Full Member" [ref=e159]
+                - cell "Active" [ref=e160]
+                - cell [ref=e161]
+                - cell [ref=e162]
+              - row "Searchable Findme test1773373929483@braeside-test.com +27713929483 Full Member Active" [ref=e163] [cursor=pointer]:
+                - cell "Searchable" [ref=e164]
+                - cell "Findme" [ref=e165]
+                - cell "test1773373929483@braeside-test.com" [ref=e166]
+                - cell "+27713929483" [ref=e167]
+                - cell [ref=e168]
+                - cell "Full Member" [ref=e169]
+                - cell "Active" [ref=e170]
+                - cell [ref=e171]
+                - cell [ref=e172]
+              - row "Searchable Findme test1773375179621@braeside-test.com +27715179621 Full Member Active" [ref=e173] [cursor=pointer]:
+                - cell "Searchable" [ref=e174]
+                - cell "Findme" [ref=e175]
+                - cell "test1773375179621@braeside-test.com" [ref=e176]
+                - cell "+27715179621" [ref=e177]
+                - cell [ref=e178]
+                - cell "Full Member" [ref=e179]
+                - cell "Active" [ref=e180]
+                - cell [ref=e181]
+                - cell [ref=e182]
+              - row "Searchable Findme test1773377475369@braeside-test.com +27717475369 Full Member Active" [ref=e183] [cursor=pointer]:
+                - cell "Searchable" [ref=e184]
+                - cell "Findme" [ref=e185]
+                - cell "test1773377475369@braeside-test.com" [ref=e186]
+                - cell "+27717475369" [ref=e187]
+                - cell [ref=e188]
+                - cell "Full Member" [ref=e189]
+                - cell "Active" [ref=e190]
+                - cell [ref=e191]
+                - cell [ref=e192]
+              - row "Searchable Findme test1773377772455@braeside-test.com +27717772455 Full Member Active" [ref=e193] [cursor=pointer]:
+                - cell "Searchable" [ref=e194]
+                - cell "Findme" [ref=e195]
+                - cell "test1773377772455@braeside-test.com" [ref=e196]
+                - cell "+27717772455" [ref=e197]
+                - cell [ref=e198]
+                - cell "Full Member" [ref=e199]
+                - cell "Active" [ref=e200]
+                - cell [ref=e201]
+                - cell [ref=e202]
+          - generic [ref=e203]:
+            - paragraph [ref=e204]: Page 1 of 1
+            - generic [ref=e205]:
+              - button "Previous" [disabled] [ref=e206]
+              - button "Next" [disabled] [ref=e207]
+    - contentinfo [ref=e208]:
+      - paragraph [ref=e209]: © 2026 Braeside Church Management System. All rights reserved.
+```

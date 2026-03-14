@@ -1,9 +1,13 @@
 /**
- * Braeside E2E — Custom Playwright Reporter
- * ──────────────────────────────────────────
+ * Braeside E2E — Custom Playwright Reporter & Test Execution Error Logging
+ * ───────────────────────────────────────────────────────────────────────
  * Captures ALL test results, errors, and timing at the framework level.
- * Writes a human-readable summary + machine-readable JSON after every run.
- * 
+ * Writes:
+ *   - latest.json / latest.txt — full results (overwritten each run)
+ *   - run-<timestamp>.json / run-<timestamp>.txt — run-stamped archive
+ *   - errors.ndjson — FAILURES ONLY, one JSON object per line (for investigations)
+ *
+ * For debugging: open errors.ndjson or latest.json "tests" filtered by status failed.
  * This runs OUTSIDE the test process, so it captures errors that crash tests.
  */
 import type { Reporter, TestCase, TestResult, FullResult, Suite } from '@playwright/test/reporter';
@@ -22,6 +26,7 @@ interface TestEntry {
     duration: number;
     error?: string;
     errorSnippet?: string;
+    stack?: string;
     stdout: string[];
     stderr: string[];
 }
@@ -59,6 +64,7 @@ class BraesideReporter implements Reporter {
         if (result.status === 'failed' && result.error) {
             entry.error = result.error.message || 'Unknown error';
             entry.errorSnippet = result.error.snippet || '';
+            entry.stack = result.error.stack || '';
 
             // Print full error immediately so we don't lose it
             console.log(`\n  ┌─ FAILURE DETAIL: ${test.title}`);
@@ -102,16 +108,23 @@ class BraesideReporter implements Reporter {
             console.log('');
         }
 
-        // Write JSON results file
-        const jsonPath = path.join(REPORT_DIR, 'latest.json');
-        fs.writeFileSync(jsonPath, JSON.stringify({
+        const runTimestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+        const payload = {
             timestamp: new Date().toISOString(),
             duration: elapsed,
             summary: { total, passed, failed, skipped },
             tests: this.results,
-        }, null, 2));
+        };
 
-        // Write human-readable text file
+        // Write latest.json (overwritten each run)
+        const jsonPath = path.join(REPORT_DIR, 'latest.json');
+        fs.writeFileSync(jsonPath, JSON.stringify(payload, null, 2));
+
+        // Write run-stamped archive for history
+        const runJsonPath = path.join(REPORT_DIR, `run-${runTimestamp}.json`);
+        fs.writeFileSync(runJsonPath, JSON.stringify(payload, null, 2));
+
+        // Write human-readable latest.txt
         const txtPath = path.join(REPORT_DIR, 'latest.txt');
         const lines: string[] = [
             `BRAESIDE E2E TEST RESULTS`,
@@ -131,7 +144,33 @@ class BraesideReporter implements Reporter {
         ];
         fs.writeFileSync(txtPath, lines.join('\n'));
 
-        console.log(`  Results written to: ${REPORT_DIR}/latest.{json,txt}\n`);
+        // Write run-stamped .txt archive
+        const runTxtPath = path.join(REPORT_DIR, `run-${runTimestamp}.txt`);
+        fs.writeFileSync(runTxtPath, lines.join('\n'));
+
+        // Errors-only NDJSON: one JSON object per failure (easy to grep/jq for investigations)
+        const errorsPath = path.join(REPORT_DIR, 'errors.ndjson');
+        const failures = this.results.filter(r => r.status === 'failed');
+        if (failures.length > 0) {
+            const errorLines = failures.map(r => JSON.stringify({
+                run: new Date().toISOString(),
+                title: r.title,
+                suite: r.suite,
+                durationMs: r.duration,
+                error: r.error,
+                errorSnippet: r.errorSnippet,
+                stack: r.stack,
+                stdout: r.stdout,
+                stderr: r.stderr,
+            }));
+            fs.writeFileSync(errorsPath, errorLines.join('\n') + '\n');
+            console.log(`  Failures log: ${REPORT_DIR}/errors.ndjson (${failures.length} entries)`);
+        } else if (fs.existsSync(errorsPath)) {
+            fs.writeFileSync(errorsPath, '');
+        }
+
+        console.log(`  Results written to: ${REPORT_DIR}/latest.{json,txt}`);
+        console.log(`  Run archive: ${REPORT_DIR}/run-${runTimestamp}.{json,txt}\n`);
     }
 }
 

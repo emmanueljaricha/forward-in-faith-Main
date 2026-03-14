@@ -22,3 +22,9 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Test artifacts
+/playwright-report/
+/test-results/
+/tests/e2e-results/
+*.tsbuildinfo

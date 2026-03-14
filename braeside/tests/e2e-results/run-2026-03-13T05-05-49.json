@@ -1,0 +1,1439 @@
+{
+  "timestamp": "2026-03-13T05:05:49.812Z",
+  "duration": "1022.1",
+  "summary": {
+    "total": 78,
+    "passed": 53,
+    "failed": 18,
+    "skipped": 0
+  },
+  "tests": [
+    {
+      "title": "DIAG: login page smoke test",
+      "suite": "suites\\00-diagnostic.spec.ts",
+      "status": "passed",
+      "duration": 16281,
+      "stdout": [
+        "[DIAG] Step 1: Navigate to /login",
+        "[DIAG] Step 2: Current URL: http://127.0.0.1:8000/login",
+        "[DIAG] Step 3: Page title: Braeside",
+        "[DIAG] Step 4: Body length: \u001b[33m2761\u001b[39m",
+        "[DIAG] Step 5: Has #username: \u001b[33mtrue\u001b[39m",
+        "[DIAG] Step 6: Has Braeside: \u001b[33mtrue\u001b[39m",
+        "[DIAG] Step 7: Fill username",
+        "[DIAG] Step 8: Fill password",
+        "[DIAG] Step 9: Click submit",
+        "[DIAG] Step 10: Wait for navigation...",
+        "[DIAG] Step 11: Current URL after login: http://127.0.0.1:8000/dashboard",
+        "[DIAG] Step 12: Token: 267|TK3XZEqhUZZXHLRp...",
+        "[DIAG] Step 13: Console errors: none"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-01: should login with valid credentials and redirect to dashboard",
+      "suite": "01 — Authentication & User Management",
+      "status": "passed",
+      "duration": 6307,
+      "stdout": [
+        "[04:49:08.752] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...",
+        "[TC-01] Step 1: Navigate to /login",
+        "[TC-01] Step 2: URL is http://127.0.0.1:8000/login",
+        "[TC-01] Step 3: #username visible: true",
+        "[TC-01] Step 4: Fill credentials",
+        "[TC-01] Step 5: Click submit and intercept response",
+        "[TC-01] Step 6: Login API returned 200 | {\"success\":true,\"token\":\"268|zytdUC88KxI0GPW8aIV1MHwrd7dd1b7wzVFNEw9w917b3e14\",\"user\":{\"id\":1,\"firstname\":\"System\",\"surname\":\"Admin\",\"username\":\"admin\",\"access_level\":\"Admin\",\"assembly_id\":null},\"expi",
+        "[TC-01] Step 7: Wait for redirect to /dashboard",
+        "[TC-01] Step 8: Token: 268|zytdUC88KxI0GPW8..."
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-02: should show error on invalid credentials",
+      "suite": "01 — Authentication & User Management",
+      "status": "passed",
+      "duration": 5663,
+      "stdout": [
+        "[TC-02] Login with wrong password: status=401"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-03: should lock account after 5 failed attempts",
+      "suite": "01 — Authentication & User Management",
+      "status": "passed",
+      "duration": 4493,
+      "stdout": [
+        "[04:49:20.510] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...",
+        "[TC-03] Creating user: locktest_1773377360511",
+        "[04:49:20.512] → POST http://127.0.0.1:8000/api/v1/users | {\"firstname\":\"Lock\",\"surname\":\"Test\",\"username\":\"locktest_1773377360511\",\"password\":\"Password1!\",\"access_level\":\"User\",\"email\":\"locktest_1773377360511@test.com\",\"active\":true}",
+        "[04:49:21.114] ✅ POST http://127.0.0.1:8000/api/v1/users → 201 | {\"success\":true,\"user\":{\"id\":56,\"firstname\":\"Lock\",\"surname\":\"Test\",\"username\":\"locktest_1773377360511\",\"access_level\":\"User\",\"email\":\"locktest_1773377360511@test.com\",\"active\":true,\"assembly_id\":null}}",
+        "[04:49:21.115] → POST (raw) http://127.0.0.1:8000/api/v1/auth/login | {\"username\":\"locktest_1773377360511\",\"password\":\"wrong\"}",
+        "[04:49:21.634] ❌ POST http://127.0.0.1:8000/api/v1/auth/login → 401 | {\"success\":false,\"message\":\"Invalid credentials\",\"error_code\":\"AUTH_FAILED\"}",
+        "[TC-03] Attempt 1: 401",
+        "[04:49:21.637] → POST (raw) http://127.0.0.1:8000/api/v1/auth/login | {\"username\":\"locktest_1773377360511\",\"password\":\"wrong\"}",
+        "[04:49:22.147] ❌ POST http://127.0.0.1:8000/api/v1/auth/login → 401 | {\"success\":false,\"message\":\"Invalid credentials\",\"error_code\":\"AUTH_FAILED\"}",
+        "[TC-03] Attempt 2: 401",
+        "[04:49:22.153] → POST (raw) http://127.0.0.1:8000/api/v1/auth/login | {\"username\":\"locktest_1773377360511\",\"password\":\"wrong\"}",
+        "[04:49:22.530] ❌ POST http://127.0.0.1:8000/api/v1/auth/login → 401 | {\"success\":false,\"message\":\"Invalid credentials\",\"error_code\":\"AUTH_FAILED\"}",
+        "[TC-03] Attempt 3: 401",
+        "[04:49:22.534] → POST (raw) http://127.0.0.1:8000/api/v1/auth/login | {\"username\":\"locktest_1773377360511\",\"password\":\"wrong\"}",
+        "[04:49:22.926] ❌ POST http://127.0.0.1:8000/api/v1/auth/login → 401 | {\"success\":false,\"message\":\"Invalid credentials\",\"error_code\":\"AUTH_FAILED\"}",
+        "[TC-03] Attempt 4: 401",
+        "[04:49:22.927] → POST (raw) http://127.0.0.1:8000/api/v1/auth/login | {\"username\":\"locktest_1773377360511\",\"password\":\"wrong\"}",
+        "[04:49:23.386] ❌ POST http://127.0.0.1:8000/api/v1/auth/login → 401 | {\"success\":false,\"message\":\"Invalid credentials\",\"error_code\":\"AUTH_FAILED\"}",
+        "[TC-03] Attempt 5: 401",
+        "[04:49:23.388] → POST (raw) http://127.0.0.1:8000/api/v1/auth/login | {\"username\":\"locktest_1773377360511\",\"password\":\"Password1!\"}",
+        "[04:49:23.489] ❌ POST http://127.0.0.1:8000/api/v1/auth/login → 423 | {\"success\":false,\"message\":\"Account locked. Try again in 15 minute(s).\",\"error_code\":\"ACCOUNT_LOCKED\"}",
+        "[TC-03] 6th attempt (correct pw): 423 | {\"success\":false,\"message\":\"Account locked. Try again in 15 minute(s).\",\"error_code\":\"ACCOUNT_LOCKED\"}"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-04: should change password and reject old",
+      "suite": "01 — Authentication & User Management",
+      "status": "passed",
+      "duration": 4451,
+      "stdout": [
+        "[04:49:25.085] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...",
+        "[04:49:25.086] → POST http://127.0.0.1:8000/api/v1/users | {\"firstname\":\"PW\",\"surname\":\"Change\",\"username\":\"pwchange_1773377365086\",\"password\":\"OldPass1!\",\"access_level\":\"User\",\"email\":\"pwchange_1773377365086@test.com\",\"active\":true}",
+        "[04:49:25.622] ✅ POST http://127.0.0.1:8000/api/v1/users → 201 | {\"success\":true,\"user\":{\"id\":57,\"firstname\":\"PW\",\"surname\":\"Change\",\"username\":\"pwchange_1773377365086\",\"access_level\":\"User\",\"email\":\"pwchange_1773377365086@test.com\",\"active\":true,\"assembly_id\":null}}",
+        "[04:49:25.622] → POST (raw) http://127.0.0.1:8000/api/v1/auth/login | {\"username\":\"pwchange_1773377365086\",\"password\":\"OldPass1!\"}",
+        "[04:49:26.014] ✅ POST http://127.0.0.1:8000/api/v1/auth/login → 200 | {\"success\":true,\"token\":\"269|IpIGiIFKMJ3tnGM0qAzbWdFZl1taBB7gIEBPG3KA9ae77aed\",\"user\":{\"id\":57,\"firstname\":\"PW\",\"surname\":\"Change\",\"username\":\"pwchange_1773377365086\",\"access_level\":\"User\",\"assembly_id\":null},\"expires_at\":\"2026-03-13T12:49:26.006114Z\"}",
+        "[TC-04] Got token for pwchange_1773377365086",
+        "[TC-04] Change password: 200 | {\"success\":true,\"message\":\"Password changed successfully\"}",
+        "[04:49:26.993] → POST (raw) http://127.0.0.1:8000/api/v1/auth/login | {\"username\":\"pwchange_1773377365086\",\"password\":\"OldPass1!\"}",
+        "[04:49:27.500] ❌ POST http://127.0.0.1:8000/api/v1/auth/login → 401 | {\"success\":false,\"message\":\"Invalid credentials\",\"error_code\":\"AUTH_FAILED\"}",
+        "[04:49:27.501] → POST (raw) http://127.0.0.1:8000/api/v1/auth/login | {\"username\":\"pwchange_1773377365086\",\"password\":\"NewPass2@\"}",
+        "[04:49:28.049] ✅ POST http://127.0.0.1:8000/api/v1/auth/login → 200 | {\"success\":true,\"token\":\"270|vNtNP1SCYTW2luw7csh0BhqoKfkg2HHbPkFF8i94817ad69b\",\"user\":{\"id\":57,\"firstname\":\"PW\",\"surname\":\"Change\",\"username\":\"pwchange_1773377365086\",\"access_level\":\"User\",\"assembly_id\":null},\"expires_at\":\"2026-03-13T12:49:28.039150Z\"}"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-05: should not reveal whether email exists",
+      "suite": "01 — Authentication & User Management",
+      "status": "passed",
+      "duration": 1424,
+      "stdout": [
+        "[04:49:29.602] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...",
+        "[04:49:29.603] → POST (raw) http://127.0.0.1:8000/api/v1/auth/forgot-password | {\"email\":\"admin@braeside.org\"}",
+        "[04:49:30.185] ✅ POST http://127.0.0.1:8000/api/v1/auth/forgot-password → 200 | {\"success\":true,\"message\":\"If a matching account was found, a password reset link has been sent.\"}",
+        "[TC-05] Existing email: 200",
+        "[04:49:30.187] → POST (raw) http://127.0.0.1:8000/api/v1/auth/forgot-password | {\"email\":\"nobody@example.com\"}",
+        "[04:49:30.432] ✅ POST http://127.0.0.1:8000/api/v1/auth/forgot-password → 200 | {\"success\":true,\"message\":\"If a matching account was found, a password reset link has been sent.\"}",
+        "[TC-05] Non-existent email: 200"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-06: should create, disable, and enable a user",
+      "suite": "01 — Authentication & User Management",
+      "status": "passed",
+      "duration": 2861,
+      "stdout": [
+        "[04:49:31.059] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...",
+        "[04:49:31.063] → POST http://127.0.0.1:8000/api/v1/users | {\"firstname\":\"Mgmt\",\"surname\":\"User\",\"username\":\"mgmt_1773377371062\",\"password\":\"Password1!\",\"access_level\":\"User\",\"email\":\"mgmt_1773377371062@test.com\",\"active\":true}",
+        "[04:49:31.502] ✅ POST http://127.0.0.1:8000/api/v1/users → 201 | {\"success\":true,\"user\":{\"id\":58,\"firstname\":\"Mgmt\",\"surname\":\"User\",\"username\":\"mgmt_1773377371062\",\"access_level\":\"User\",\"email\":\"mgmt_1773377371062@test.com\",\"active\":true,\"assembly_id\":null}}",
+        "[TC-06] Created user: id=58",
+        "[04:49:31.502] → POST (raw) http://127.0.0.1:8000/api/v1/auth/login | {\"username\":\"mgmt_1773377371062\",\"password\":\"Password1!\"}",
+        "[04:49:32.009] ✅ POST http://127.0.0.1:8000/api/v1/auth/login → 200 | {\"success\":true,\"token\":\"271|Zt06JSXmS598VvFHEyhRq9lgkPIoN6n1juPDENmH06771656\",\"user\":{\"id\":58,\"firstname\":\"Mgmt\",\"surname\":\"User\",\"username\":\"mgmt_1773377371062\",\"access_level\":\"User\",\"assembly_id\":null},\"expires_at\":\"2026-03-13T12:49:32.004687Z\"}",
+        "[TC-06] Login 1: 200",
+        "[04:49:32.012] → PATCH http://127.0.0.1:8000/api/v1/users/58/disable",
+        "[04:49:32.115] ✅ PATCH http://127.0.0.1:8000/api/v1/users/58/disable → 200 | {\"success\":true,\"message\":\"User disabled\"}",
+        "[TC-06] Disable: 200",
+        "[04:49:32.117] → POST (raw) http://127.0.0.1:8000/api/v1/auth/login | {\"username\":\"mgmt_1773377371062\",\"password\":\"Password1!\"}",
+        "[04:49:32.504] ❌ POST http://127.0.0.1:8000/api/v1/auth/login → 403 | {\"success\":false,\"message\":\"Account disabled\",\"error_code\":\"ACCOUNT_DISABLED\"}",
+        "[TC-06] Login after disable: 403",
+        "[04:49:32.507] → PATCH http://127.0.0.1:8000/api/v1/users/58/enable",
+        "[04:49:32.582] ✅ PATCH http://127.0.0.1:8000/api/v1/users/58/enable → 200 | {\"success\":true,\"message\":\"User enabled\"}",
+        "[TC-06] Enable: 200",
+        "[04:49:32.585] → POST (raw) http://127.0.0.1:8000/api/v1/auth/login | {\"username\":\"mgmt_1773377371062\",\"password\":\"Password1!\"}",
+        "[04:49:33.207] ✅ POST http://127.0.0.1:8000/api/v1/auth/login → 200 | {\"success\":true,\"token\":\"272|fbf9Q06SlJta4UlaKSinLBkOXsGHew5AKgyblrsW347b5d7c\",\"user\":{\"id\":58,\"firstname\":\"Mgmt\",\"surname\":\"User\",\"username\":\"mgmt_1773377371062\",\"access_level\":\"User\",\"assembly_id\":null},\"expires_at\":\"2026-03-13T12:49:33.200846Z\"}",
+        "[TC-06] Login after enable: 200"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-07: should add a new member via the form UI",
+      "suite": "02 — Member Management (UI)",
+      "status": "timedOut",
+      "duration": 34430,
+      "stdout": [
+        "[04:49:33.994] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...",
+        "[04:49:33.996] UI Login: navigating to /login for user admin",
+        "[04:49:36.947] UI Login: filling form",
+        "[04:49:37.109] UI Login: submitting",
+        "[04:49:37.761] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-08: should edit member details via UI",
+      "suite": "02 — Member Management (UI)",
+      "status": "failed",
+      "duration": 14490,
+      "stdout": [
+        "[04:50:13.087] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...",
+        "[04:50:13.089] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"EditUI\",\"surname\":\"Original\",\"email\":\"test1773377413088@braeside-test.com\",\"cell\":\"+27717413088\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[04:50:13.271] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Editui\",\"surname\":\"Original\",\"email\":\"test1773377413088@braeside-test.com\",\"cell\":\"+27717413088\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-13T04:50:13.000000Z\",\"crea",
+        "[04:50:13.272] UI Login: navigating to /login for user admin",
+        "[04:50:16.442] UI Login: filling form",
+        "[04:50:16.801] UI Login: submitting",
+        "[04:50:17.871] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[04:50:26.505] 📋 Test failed: TC-08: should edit member details via UI",
+        "[04:50:26.505] 📋 Final URL: http://127.0.0.1:8000/members/212",
+        "[04:50:26.536] 📋 Final body: \n        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGEditui OriginalFull MemberActive📥 Export DataEditDeactivate Member🖨️ PrintTotal TithesZAR 0Total PledgedZAR 0Pledge PaidZAR 0Pledge BalanceZAR 0PersonalFinancial (0)Pledges (0)Cell GroupActivity LogPOPIA ConsentEmailtest1773377413088@braeside-test.comCell+27717413088Telephone—GenderMaleDate of Birth1990-05-15Marital Status—Church Title—Nationality—Language—Department—AssemblyUltra"
+      ],
+      "stderr": [],
+      "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"UpdatedViaUI\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[39m\n\u001b[31m        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGEditui OriginalFull MemberActive📥 Export DataEditDeactivate Member🖨️ PrintTotal TithesZAR 0Total PledgedZAR 0Pledge PaidZAR 0Pledge BalanceZAR 0PersonalFinancial (0)Pledges (0)Cell GroupActivity LogPOPIA ConsentEmailtest1773377413088@braeside-test.comCell+27717413088Telephone—GenderMaleDate of Birth1990-05-15Marital Status—Church Title—Nationality—Language—Department—AssemblyUltra CityJoin Date—Address—© 2026 Braeside Church Management System. All rights reserved.······\u001b[39m\n\u001b[31m\"\u001b[39m",
+      "errorSnippet": "  68 |         await page.waitForTimeout(2000);\n  69 |         const bodyText = await page.locator('body').textContent();\n> 70 |         expect(bodyText).toContain('UpdatedViaUI');\n     |                          ^\n  71 |     });\n  72 |\n  73 |     // TC-09: View Member Profile with tabs",
+      "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"UpdatedViaUI\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[39m\n\u001b[31m        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGEditui OriginalFull MemberActive📥 Export DataEditDeactivate Member🖨️ PrintTotal TithesZAR 0Total PledgedZAR 0Pledge PaidZAR 0Pledge BalanceZAR 0PersonalFinancial (0)Pledges (0)Cell GroupActivity LogPOPIA ConsentEmailtest1773377413088@braeside-test.comCell+27717413088Telephone—GenderMaleDate of Birth1990-05-15Marital Status—Church Title—Nationality—Language—Department—AssemblyUltra CityJoin Date—Address—© 2026 Braeside Church Management System. All rights reserved.······\u001b[39m\n\u001b[31m\"\u001b[39m\n    at C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\tests\\e2e\\suites\\02-members.spec.ts:70:26"
+    },
+    {
+      "title": "TC-09: should view member profile with all tabs",
+      "suite": "02 — Member Management (UI)",
+      "status": "failed",
+      "duration": 21957,
+      "stdout": [
+        "[04:50:31.541] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...",
+        "[04:50:31.545] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"ViewProfile\",\"surname\":\"Test\",\"email\":\"test1773377431541@braeside-test.com\",\"cell\":\"+27717431541\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[04:50:31.723] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Viewprofile\",\"surname\":\"Test\",\"email\":\"test1773377431541@braeside-test.com\",\"cell\":\"+27717431541\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-13T04:50:31.000000Z\",\"cre",
+        "[04:50:31.723] → POST http://127.0.0.1:8000/api/v1/tithes | {\"member_id\":213,\"amount\":750,\"payment_mode\":\"Cash\",\"date_paid\":\"2026-03-13\"}",
+        "[04:50:31.830] ✅ POST http://127.0.0.1:8000/api/v1/tithes → 201 | {\"success\":true,\"tithe_id\":45,\"receipt\":\"RCPT-BR-2026-03-00045\",\"member_name\":\"Viewprofile Test\",\"amount\":750,\"sms_queued\":true,\"email_queued\":true}",
+        "[04:50:31.831] UI Login: navigating to /login for user admin",
+        "[04:50:35.187] UI Login: filling form",
+        "[04:50:35.524] UI Login: submitting",
+        "[04:50:36.369] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[04:50:50.258] 📋 Test failed: TC-09: should view member profile with all tabs",
+        "[04:50:50.258] 📋 Final URL: http://127.0.0.1:8000/members/213",
+        "[04:50:50.301] 📋 Final body: \n        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGViewprofile TestFull MemberActive📥 Export DataEditDeactivate Member🖨️ PrintTotal TithesZAR 750Total PledgedZAR 0Pledge PaidZAR 0Pledge BalanceZAR 0PersonalFinancial (1)Pledges (0)Cell GroupActivity LogPOPIA ConsentEmailtest1773377431541@braeside-test.comCell+27717431541Telephone—GenderMaleDate of Birth1990-05-15Marital Status—Church Title—Nationality—Language—Department—AssemblyUl"
+      ],
+      "stderr": [],
+      "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('body')\nTimeout: 10000ms\n\u001b[32m- Expected substring  - 1\u001b[39m\n\u001b[31m+ Received string     + 5\u001b[39m\n\n\u001b[32m- ViewProfile\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+         BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGViewprofile TestFull MemberActive📥 Export DataEditDeactivate Member🖨️ PrintTotal TithesZAR 750Total PledgedZAR 0Pledge PaidZAR 0Pledge BalanceZAR 0PersonalFinancial (1)Pledges (0)Cell GroupActivity LogPOPIA ConsentEmailtest1773377431541@braeside-test.comCell+27717431541Telephone—GenderMaleDate of Birth1990-05-15Marital Status—Church Title—Nationality—Language—Department—AssemblyUltra CityJoin Date—Address—© 2026 Braeside Church Management System. All rights reserved.\u001b[39m\n\u001b[31m+ \u001b[43m    \u001b[49m\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+\u001b[39m\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('body')\u001b[22m\n\u001b[2m    13 × locator resolved to <body>…</body>\u001b[22m\n\u001b[2m       - unexpected value \"\u001b[22m\n\u001b[2m        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGViewprofile TestFull MemberActive📥 Export DataEditDeactivate Member🖨️ PrintTotal TithesZAR 750Total PledgedZAR 0Pledge PaidZAR 0Pledge BalanceZAR 0PersonalFinancial (1)Pledges (0)Cell GroupActivity LogPOPIA ConsentEmailtest1773377431541@braeside-test.comCell+27717431541Telephone—GenderMaleDate of Birth1990-05-15Marital Status—Church Title—Nationality—Language—Department—AssemblyUltra CityJoin Date—Address—© 2026 Braeside Church Management System. All rights reserved.\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m\u001b[22m\n\u001b[2m\"\u001b[22m\n",
+      "errorSnippet": "  82 |\n  83 |         // Verify member name displayed\n> 84 |         await expect(page.locator('body')).toContainText('ViewProfile');\n     |                                            ^\n  85 |\n  86 |         // Verify tabs exist\n  87 |         const tabs = ['Personal', 'Financial', 'Cell Group', 'Activity Log', 'POPIA'];",
+      "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('body')\nTimeout: 10000ms\n\u001b[32m- Expected substring  - 1\u001b[39m\n\u001b[31m+ Received string     + 5\u001b[39m\n\n\u001b[32m- ViewProfile\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+         BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGViewprofile TestFull MemberActive📥 Export DataEditDeactivate Member🖨️ PrintTotal TithesZAR 750Total PledgedZAR 0Pledge PaidZAR 0Pledge BalanceZAR 0PersonalFinancial (1)Pledges (0)Cell GroupActivity LogPOPIA ConsentEmailtest1773377431541@braeside-test.comCell+27717431541Telephone—GenderMaleDate of Birth1990-05-15Marital Status—Church Title—Nationality—Language—Department—AssemblyUltra CityJoin Date—Address—© 2026 Braeside Church Management System. All rights reserved.\u001b[39m\n\u001b[31m+ \u001b[43m    \u001b[49m\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+\u001b[39m\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('body')\u001b[22m\n\u001b[2m    13 × locator resolved to <body>…</body>\u001b[22m\n\u001b[2m       - unexpected value \"\u001b[22m\n\u001b[2m        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGViewprofile TestFull MemberActive📥 Export DataEditDeactivate Member🖨️ PrintTotal TithesZAR 750Total PledgedZAR 0Pledge PaidZAR 0Pledge BalanceZAR 0PersonalFinancial (1)Pledges (0)Cell GroupActivity LogPOPIA ConsentEmailtest1773377431541@braeside-test.comCell+27717431541Telephone—GenderMaleDate of Birth1990-05-15Marital Status—Church Title—Nationality—Language—Department—AssemblyUltra CityJoin Date—Address—© 2026 Braeside Church Management System. All rights reserved.\u001b[22m\n\u001b[2m    \u001b[22m\n\u001b[2m\u001b[22m\n\u001b[2m\"\u001b[22m\n\n    at C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\tests\\e2e\\suites\\02-members.spec.ts:84:44"
+    },
+    {
+      "title": "TC-10: should soft delete and verify member hidden from list",
+      "suite": "02 — Member Management (UI)",
+      "status": "passed",
+      "duration": 10247,
+      "stdout": [
+        "[04:50:57.636] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...",
+        "[04:50:57.638] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"SoftDelUI\",\"surname\":\"ListCheck\",\"email\":\"test1773377457637@braeside-test.com\",\"cell\":\"+27717457637\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[04:50:57.989] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Softdelui\",\"surname\":\"Listcheck\",\"email\":\"test1773377457637@braeside-test.com\",\"cell\":\"+27717457637\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-13T04:50:57.000000Z\",\"",
+        "[04:50:57.989] → DELETE http://127.0.0.1:8000/api/v1/members/214",
+        "[04:50:58.065] ❌ DELETE http://127.0.0.1:8000/api/v1/members/214 → 500 | {\"message\":\"SQLSTATE[42S22]: Column not found: 1054 Unknown column 'deleted_by' in 'SET' (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: braeside, SQL: update `people_info` set `deleted_by` = 1 where `member_id` = 214)\",\"exception\":\"Illuminate\\\\Database\\\\QueryException\",\"file\":\"C:\\\\Users\\",
+        "[04:50:58.066] UI Login: navigating to /login for user admin",
+        "[04:51:00.763] UI Login: filling form",
+        "[04:51:01.101] UI Login: submitting",
+        "[04:51:01.947] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[04:51:05.489] → POST http://127.0.0.1:8000/api/v1/members/214/restore",
+        "[04:51:05.640] ✅ POST http://127.0.0.1:8000/api/v1/members/214/restore → 200 | {\"success\":true,\"message\":\"Member restored\",\"member\":{\"member_id\":214,\"title_id\":null,\"name\":\"Softdelui\",\"surname\":\"Listcheck\",\"gender\":\"M\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"marital\":null,\"email\":\"test1773377457637@braeside-test.com\",\"cell\":\"+27717457637\",\"telephone\":null,\"address\":null,\"join_dat"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-11: should render the member import page",
+      "suite": "02 — Member Management (UI)",
+      "status": "passed",
+      "duration": 7853,
+      "stdout": [
+        "[04:51:07.475] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...",
+        "[04:51:07.477] UI Login: navigating to /login for user admin",
+        "[04:51:10.791] UI Login: filling form",
+        "[04:51:10.998] UI Login: submitting",
+        "[04:51:11.682] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-12: should search members via the search input",
+      "suite": "02 — Member Management (UI)",
+      "status": "failed",
+      "duration": 11577,
+      "stdout": [
+        "[04:51:15.368] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...",
+        "[04:51:15.369] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Searchable\",\"surname\":\"FindMe\",\"email\":\"test1773377475369@braeside-test.com\",\"cell\":\"+27717475369\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[04:51:15.481] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Searchable\",\"surname\":\"Findme\",\"email\":\"test1773377475369@braeside-test.com\",\"cell\":\"+27717475369\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-13T04:51:15.000000Z\",\"cr",
+        "[04:51:15.481] UI Login: navigating to /login for user admin",
+        "[04:51:18.493] UI Login: filling form",
+        "[04:51:18.690] UI Login: submitting",
+        "[04:51:19.479] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[04:51:25.906] 📋 Test failed: TC-12: should search members via the search input",
+        "[04:51:25.906] 📋 Final URL: http://127.0.0.1:8000/members",
+        "[04:51:25.940] 📋 Final body: \n        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGMembers📊 Export Excel📄 Export PDF+ Add MemberAll TypesFull MemberNew BelieverVisitorAll StatusesActiveInactiveAll Church TitlesDeaconElderMen's LeaderMusic DirectorPastorUsherWomen's LeaderYouth LeaderAll Cell GroupsGroup 1773242538683Test Group 1773242539624Test Group 1773242540653Test Group 1773242541850Test Group 1773242547257Group 1773242711155Test Group 1773242711610Test Grou"
+      ],
+      "stderr": [],
+      "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('text=Searchable')\nExpected: visible\nError: strict mode violation: locator('text=Searchable') resolved to 6 elements:\n    1) <td class=\"px-4 py-3 text-slate-700\">Searchable</td> aka getByRole('cell', { name: 'Searchable' }).first()\n    2) <td class=\"px-4 py-3 text-slate-700\">Searchable</td> aka getByRole('cell', { name: 'Searchable' }).nth(1)\n    3) <td class=\"px-4 py-3 text-slate-700\">Searchable</td> aka getByRole('cell', { name: 'Searchable' }).nth(2)\n    4) <td class=\"px-4 py-3 text-slate-700\">Searchable</td> aka getByRole('cell', { name: 'Searchable' }).nth(3)\n    5) <td class=\"px-4 py-3 text-slate-700\">Searchable</td> aka getByRole('cell', { name: 'Searchable' }).nth(4)\n    6) <td class=\"px-4 py-3 text-slate-700\">Searchable</td> aka getByRole('cell', { name: 'Searchable' }).nth(5)\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('text=Searchable')\u001b[22m\n",
+      "errorSnippet": "  155 |             await searchInput.fill(tag);\n  156 |             await page.waitForTimeout(2000);\n> 157 |             await expect(page.locator(`text=${tag}`)).toBeVisible({ timeout: 5000 });\n      |                                                       ^\n  158 |         } else {\n  159 |             // Fallback: verify member appears in default list\n  160 |             await expect(page.locator(`text=${tag}`).first()).toBeVisible({ timeout: 5000 });",
+      "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('text=Searchable')\nExpected: visible\nError: strict mode violation: locator('text=Searchable') resolved to 6 elements:\n    1) <td class=\"px-4 py-3 text-slate-700\">Searchable</td> aka getByRole('cell', { name: 'Searchable' }).first()\n    2) <td class=\"px-4 py-3 text-slate-700\">Searchable</td> aka getByRole('cell', { name: 'Searchable' }).nth(1)\n    3) <td class=\"px-4 py-3 text-slate-700\">Searchable</td> aka getByRole('cell', { name: 'Searchable' }).nth(2)\n    4) <td class=\"px-4 py-3 text-slate-700\">Searchable</td> aka getByRole('cell', { name: 'Searchable' }).nth(3)\n    5) <td class=\"px-4 py-3 text-slate-700\">Searchable</td> aka getByRole('cell', { name: 'Searchable' }).nth(4)\n    6) <td class=\"px-4 py-3 text-slate-700\">Searchable</td> aka getByRole('cell', { name: 'Searchable' }).nth(5)\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('text=Searchable')\u001b[22m\n\n    at C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\tests\\e2e\\suites\\02-members.spec.ts:157:55"
+    },
+    {
+      "title": "TC-13: should record a tithe via the form UI",
+      "suite": "03 — Tithes (UI)",
+      "status": "failed",
+      "duration": 11490,
+      "stdout": [
+        "[04:51:31.130] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...",
+        "[04:51:31.133] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"TitheUI\",\"surname\":\"Payer\",\"email\":\"test1773377491131@braeside-test.com\",\"cell\":\"+27717491131\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[04:51:31.335] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Titheui\",\"surname\":\"Payer\",\"email\":\"test1773377491131@braeside-test.com\",\"cell\":\"+27717491131\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-13T04:51:31.000000Z\",\"create",
+        "[04:51:31.335] UI Login: navigating to /login for user admin",
+        "[04:51:34.639] UI Login: filling form",
+        "[04:51:34.909] UI Login: submitting",
+        "[04:51:35.566] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[04:51:41.618] 📋 Test failed: TC-13: should record a tithe via the form UI",
+        "[04:51:41.618] 📋 Final URL: http://127.0.0.1:8000/tithes/new",
+        "[04:51:41.643] 📋 Final body: \n        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGRecord TithePlease select a memberMember *Amount (ZAR) *Date Paid *Payment Mode *Select...CardCashEFTMobile MoneyRecord Tithe© 2026 Braeside Church Management System. All rights reserved."
+      ],
+      "stderr": [],
+      "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m",
+      "errorSnippet": "  42 |         const success = url.includes('/tithes') && !url.includes('/new');\n  43 |         const toastVisible = await page.locator('text=success, text=recorded, text=receipt').first().isVisible().catch(() => false);\n> 44 |         expect(success || toastVisible).toBeTruthy();\n     |                                         ^\n  45 |     });\n  46 |\n  47 |     // TC-14: Browse tithes list via UI",
+      "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n    at C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\tests\\e2e\\suites\\03-tithes.spec.ts:44:41"
+    },
+    {
+      "title": "TC-14: should display the tithes list page",
+      "suite": "03 — Tithes (UI)",
+      "status": "passed",
+      "duration": 8831,
+      "stdout": [
+        "[04:51:47.005] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...",
+        "[04:51:47.006] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Golf\",\"surname\":\"SurnameJuliet\",\"email\":\"test1773377507006@braeside-test.com\",\"cell\":\"+27717507006\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[04:51:47.289] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Golf\",\"surname\":\"Surnamejuliet\",\"email\":\"test1773377507006@braeside-test.com\",\"cell\":\"+27717507006\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-13T04:51:47.000000Z\",\"c",
+        "[04:51:47.289] → POST http://127.0.0.1:8000/api/v1/tithes | {\"member_id\":217,\"amount\":300,\"payment_mode\":\"Cash\",\"date_paid\":\"2026-03-13\"}",
+        "[04:51:47.453] ✅ POST http://127.0.0.1:8000/api/v1/tithes → 201 | {\"success\":true,\"tithe_id\":46,\"receipt\":\"RCPT-BR-2026-03-00046\",\"member_name\":\"Golf Surnamejuliet\",\"amount\":300,\"sms_queued\":true,\"email_queued\":true}",
+        "[04:51:47.453] UI Login: navigating to /login for user admin",
+        "[04:51:50.196] UI Login: filling form",
+        "[04:51:50.361] UI Login: submitting",
+        "[04:51:51.503] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-15: should show receipt numbers in tithe list",
+      "suite": "03 — Tithes (UI)",
+      "status": "passed",
+      "duration": 8495,
+      "stdout": [
+        "[04:51:55.824] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...",
+        "[04:51:55.825] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Echo\",\"surname\":\"SurnameHotel\",\"email\":\"test1773377515824@braeside-test.com\",\"cell\":\"+27717515824\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[04:51:56.079] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Echo\",\"surname\":\"Surnamehotel\",\"email\":\"test1773377515824@braeside-test.com\",\"cell\":\"+27717515824\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-13T04:51:56.000000Z\",\"cr",
+        "[04:51:56.079] → POST http://127.0.0.1:8000/api/v1/tithes | {\"member_id\":218,\"amount\":100,\"payment_mode\":\"Cash\",\"date_paid\":\"2026-03-13\"}",
+        "[04:51:56.217] ✅ POST http://127.0.0.1:8000/api/v1/tithes → 201 | {\"success\":true,\"tithe_id\":47,\"receipt\":\"RCPT-BR-2026-03-00047\",\"member_name\":\"Echo Surnamehotel\",\"amount\":100,\"sms_queued\":true,\"email_queued\":true}",
+        "[04:51:56.218] UI Login: navigating to /login for user admin",
+        "[04:51:58.923] UI Login: filling form",
+        "[04:51:59.019] UI Login: submitting",
+        "[04:51:59.967] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-16: should create a pledge via the form UI",
+      "suite": "04 — Pledges (UI)",
+      "status": "failed",
+      "duration": 10990,
+      "stdout": [
+        "[04:52:04.406] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...",
+        "[04:52:04.406] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"PledgeUI\",\"surname\":\"Creator\",\"email\":\"test1773377524406@braeside-test.com\",\"cell\":\"+27717524406\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[04:52:04.695] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Pledgeui\",\"surname\":\"Creator\",\"email\":\"test1773377524406@braeside-test.com\",\"cell\":\"+27717524406\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-13T04:52:04.000000Z\",\"cre",
+        "[04:52:04.695] UI Login: navigating to /login for user admin",
+        "[04:52:07.477] UI Login: filling form",
+        "[04:52:07.561] UI Login: submitting",
+        "[04:52:08.724] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[04:52:14.724] 📋 Test failed: TC-16: should create a pledge via the form UI",
+        "[04:52:14.724] 📋 Final URL: http://127.0.0.1:8000/pledges/new",
+        "[04:52:14.735] 📋 Final body: \n        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGCreate PledgePlease select a memberMember *Amount Pledged (ZAR) *Pledge Date *Date to HonourPledge TowardsCreate Pledge© 2026 Braeside Church Management System. All rights reserved."
+      ],
+      "stderr": [],
+      "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m",
+      "errorSnippet": "  42 |\n  43 |         const url = page.url();\n> 44 |         expect(url.includes('/pledges') && !url.includes('/new')).toBeTruthy();\n     |                                                                   ^\n  45 |     });\n  46 |\n  47 |     // TC-17: Verify pledge payment modal on list page",
+      "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n    at C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\tests\\e2e\\suites\\04-pledges.spec.ts:44:67"
+    },
+    {
+      "title": "TC-17: should display pledge list with payment option",
+      "suite": "04 — Pledges (UI)",
+      "status": "passed",
+      "duration": 9576,
+      "stdout": [
+        "[04:52:18.850] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...",
+        "[04:52:18.851] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Beta\",\"surname\":\"SurnameEcho\",\"email\":\"test1773377538851@braeside-test.com\",\"cell\":\"+27717538851\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[04:52:19.137] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Beta\",\"surname\":\"Surnameecho\",\"email\":\"test1773377538851@braeside-test.com\",\"cell\":\"+27717538851\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-13T04:52:19.000000Z\",\"cre",
+        "[04:52:19.137] → POST http://127.0.0.1:8000/api/v1/pledges | {\"member_id\":220,\"amount_pledged\":2000,\"date\":\"2026-03-13\",\"pledge_towards\":\"Building Fund\"}",
+        "[04:52:19.282] ❌ POST http://127.0.0.1:8000/api/v1/pledges → 500 | {\"message\":\"Undefined array key \\\"date_to_honour_pledge\\\"\",\"exception\":\"ErrorException\",\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\app\\\\Http\\\\Controllers\\\\Api\\\\V1\\\\PledgeController.php\",\"line\":50,\"trace\":[{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\",
+        "[04:52:19.283] ❌ createPledge failed: 500 {\"message\":\"Undefined array key \\\"date_to_honour_pledge\\\"\",\"exception\":\"ErrorException\",\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\app\\\\Http\\\\Controllers\\\\Api\\\\V1\\\\PledgeController.php\",\"line\":50,\"trace\":[{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Bootstrap\\\\HandleExceptions.php\",\"line\":258,\"function\":\"handleError\",\"class\":\"Illuminate\\\\Foundation\\\\Bootstrap\\\\HandleExceptions\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\app\\\\Http\\\\Controllers\\\\Api\\\\V1\\\\PledgeController.php\",\"line\":50,\"function\":\"{closure:Illuminate\\\\Foundation\\\\Bootstrap\\\\HandleExceptions::forwardsTo():257}\",\"class\":\"Illuminate\\\\Foundation\\\\Bootstrap\\\\HandleExceptions\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\ControllerDispatcher.php\",\"line\":46,\"function\":\"store\",\"class\":\"App\\\\Http\\\\Controllers\\\\Api\\\\V1\\\\PledgeController\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Route.php\",\"line\":265,\"function\":\"dispatch\",\"class\":\"Illuminate\\\\Routing\\\\ControllerDispatcher\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Route.php\",\"line\":211,\"function\":\"runController\",\"class\":\"Illuminate\\\\Routing\\\\Route\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\"line\":822,\"function\":\"run\",\"class\":\"Illuminate\\\\Routing\\\\Route\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":180,\"function\":\"{closure:Illuminate\\\\Routing\\\\Router::runRouteWithinStack():821}\",\"class\":\"Illuminate\\\\Routing\\\\Router\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\app\\\\Http\\\\Middleware\\\\AssemblyScope.php\",\"line\":24,\"function\":\"{closure:Illuminate\\\\Pipeline\\\\Pipeline::prepareDestination():178}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"App\\\\Http\\\\Middleware\\\\AssemblyScope\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Middleware\\\\SubstituteBindings.php\",\"line\":50,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Routing\\\\Middleware\\\\SubstituteBindings\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Auth\\\\Middleware\\\\Authenticate.php\",\"line\":63,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Auth\\\\Middleware\\\\Authenticate\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":137,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\"line\":821,\"function\":\"then\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\"line\":800,\"function\":\"runRouteWithinStack\",\"class\":\"Illuminate\\\\Routing\\\\Router\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\"line\":764,\"function\":\"runRoute\",\"class\":\"Illuminate\\\\Routing\\\\Router\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\"line\":753,\"function\":\"dispatchToRoute\",\"class\":\"Illuminate\\\\Routing\\\\Router\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Kernel.php\",\"line\":200,\"function\":\"dispatch\",\"class\":\"Illuminate\\\\Routing\\\\Router\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":180,\"function\":\"{closure:Illuminate\\\\Foundation\\\\Http\\\\Kernel::dispatchToRouter():197}\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Kernel\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest.php\",\"line\":21,\"function\":\"{closure:Illuminate\\\\Pipeline\\\\Pipeline::prepareDestination():178}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\ConvertEmptyStringsToNull.php\",\"line\":31,\"function\":\"handle\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\ConvertEmptyStringsToNull\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest.php\",\"line\":21,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TrimStrings.php\",\"line\":51,\"function\":\"handle\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TrimStrings\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Http\\\\Middleware\\\\ValidatePostSize.php\",\"line\":27,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Http\\\\Middleware\\\\ValidatePostSize\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\PreventRequestsDuringMaintenance.php\",\"line\":109,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\PreventRequestsDuringMaintenance\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Http\\\\Middleware\\\\HandleCors.php\",\"line\":74,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Http\\\\Middleware\\\\HandleCors\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Http\\\\Middleware\\\\TrustProxies.php\",\"line\":58,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Http\\\\Middleware\\\\TrustProxies\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\InvokeDeferredCallbacks.php\",\"line\":22,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\InvokeDeferredCallbacks\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Http\\\\Middleware\\\\ValidatePathEncoding.php\",\"line\":26,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Http\\\\Middleware\\\\ValidatePathEncoding\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":137,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Kernel.php\",\"line\":175,\"function\":\"then\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Kernel.php\",\"line\":144,\"function\":\"sendRequestThroughRouter\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Kernel\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Application.php\",\"line\":1220,\"function\":\"handle\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Kernel\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\public\\\\index.php\",\"line\":20,\"function\":\"handleRequest\",\"class\":\"Illuminate\\\\Foundation\\\\Application\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\resources\\\\server.php\",\"line\":23,\"function\":\"require_once\"}]}",
+        "[04:52:19.285] UI Login: navigating to /login for user admin",
+        "[04:52:23.031] UI Login: filling form",
+        "[04:52:23.214] UI Login: submitting",
+        "[04:52:23.831] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[TC-17] Pay button visible: true"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-18: should show honoured status after full payment",
+      "suite": "04 — Pledges (UI)",
+      "status": "passed",
+      "duration": 8998,
+      "stdout": [
+        "[04:52:28.481] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...",
+        "[04:52:28.482] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Beta\",\"surname\":\"SurnameEcho\",\"email\":\"test1773377548481@braeside-test.com\",\"cell\":\"+27717548481\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[04:52:28.625] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Beta\",\"surname\":\"Surnameecho\",\"email\":\"test1773377548481@braeside-test.com\",\"cell\":\"+27717548481\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-13T04:52:28.000000Z\",\"cre",
+        "[04:52:28.626] → POST http://127.0.0.1:8000/api/v1/pledges | {\"member_id\":221,\"amount_pledged\":500,\"date\":\"2026-03-13\",\"pledge_towards\":\"Building Fund\"}",
+        "[04:52:28.699] ❌ POST http://127.0.0.1:8000/api/v1/pledges → 500 | {\"message\":\"Undefined array key \\\"date_to_honour_pledge\\\"\",\"exception\":\"ErrorException\",\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\app\\\\Http\\\\Controllers\\\\Api\\\\V1\\\\PledgeController.php\",\"line\":50,\"trace\":[{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\",
+        "[04:52:28.699] ❌ createPledge failed: 500 {\"message\":\"Undefined array key \\\"date_to_honour_pledge\\\"\",\"exception\":\"ErrorException\",\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\app\\\\Http\\\\Controllers\\\\Api\\\\V1\\\\PledgeController.php\",\"line\":50,\"trace\":[{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Bootstrap\\\\HandleExceptions.php\",\"line\":258,\"function\":\"handleError\",\"class\":\"Illuminate\\\\Foundation\\\\Bootstrap\\\\HandleExceptions\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\app\\\\Http\\\\Controllers\\\\Api\\\\V1\\\\PledgeController.php\",\"line\":50,\"function\":\"{closure:Illuminate\\\\Foundation\\\\Bootstrap\\\\HandleExceptions::forwardsTo():257}\",\"class\":\"Illuminate\\\\Foundation\\\\Bootstrap\\\\HandleExceptions\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\ControllerDispatcher.php\",\"line\":46,\"function\":\"store\",\"class\":\"App\\\\Http\\\\Controllers\\\\Api\\\\V1\\\\PledgeController\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Route.php\",\"line\":265,\"function\":\"dispatch\",\"class\":\"Illuminate\\\\Routing\\\\ControllerDispatcher\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Route.php\",\"line\":211,\"function\":\"runController\",\"class\":\"Illuminate\\\\Routing\\\\Route\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\"line\":822,\"function\":\"run\",\"class\":\"Illuminate\\\\Routing\\\\Route\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":180,\"function\":\"{closure:Illuminate\\\\Routing\\\\Router::runRouteWithinStack():821}\",\"class\":\"Illuminate\\\\Routing\\\\Router\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\app\\\\Http\\\\Middleware\\\\AssemblyScope.php\",\"line\":24,\"function\":\"{closure:Illuminate\\\\Pipeline\\\\Pipeline::prepareDestination():178}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"App\\\\Http\\\\Middleware\\\\AssemblyScope\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Middleware\\\\SubstituteBindings.php\",\"line\":50,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Routing\\\\Middleware\\\\SubstituteBindings\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Auth\\\\Middleware\\\\Authenticate.php\",\"line\":63,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Auth\\\\Middleware\\\\Authenticate\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":137,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\"line\":821,\"function\":\"then\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\"line\":800,\"function\":\"runRouteWithinStack\",\"class\":\"Illuminate\\\\Routing\\\\Router\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\"line\":764,\"function\":\"runRoute\",\"class\":\"Illuminate\\\\Routing\\\\Router\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\"line\":753,\"function\":\"dispatchToRoute\",\"class\":\"Illuminate\\\\Routing\\\\Router\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Kernel.php\",\"line\":200,\"function\":\"dispatch\",\"class\":\"Illuminate\\\\Routing\\\\Router\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":180,\"function\":\"{closure:Illuminate\\\\Foundation\\\\Http\\\\Kernel::dispatchToRouter():197}\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Kernel\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest.php\",\"line\":21,\"function\":\"{closure:Illuminate\\\\Pipeline\\\\Pipeline::prepareDestination():178}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\ConvertEmptyStringsToNull.php\",\"line\":31,\"function\":\"handle\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\ConvertEmptyStringsToNull\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest.php\",\"line\":21,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TrimStrings.php\",\"line\":51,\"function\":\"handle\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TrimStrings\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Http\\\\Middleware\\\\ValidatePostSize.php\",\"line\":27,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Http\\\\Middleware\\\\ValidatePostSize\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\PreventRequestsDuringMaintenance.php\",\"line\":109,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\PreventRequestsDuringMaintenance\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Http\\\\Middleware\\\\HandleCors.php\",\"line\":74,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Http\\\\Middleware\\\\HandleCors\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Http\\\\Middleware\\\\TrustProxies.php\",\"line\":58,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Http\\\\Middleware\\\\TrustProxies\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\InvokeDeferredCallbacks.php\",\"line\":22,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\InvokeDeferredCallbacks\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Http\\\\Middleware\\\\ValidatePathEncoding.php\",\"line\":26,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Http\\\\Middleware\\\\ValidatePathEncoding\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":137,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Kernel.php\",\"line\":175,\"function\":\"then\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Kernel.php\",\"line\":144,\"function\":\"sendRequestThroughRouter\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Kernel\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Application.php\",\"line\":1220,\"function\":\"handle\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Kernel\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\public\\\\index.php\",\"line\":20,\"function\":\"handleRequest\",\"class\":\"Illuminate\\\\Foundation\\\\Application\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\resources\\\\server.php\",\"line\":23,\"function\":\"require_once\"}]}",
+        "[04:52:28.700] → POST http://127.0.0.1:8000/api/v1/pledges/undefined/payments | {\"amount_paid\":500,\"date\":\"2026-03-13\"}",
+        "[04:52:28.743] ❌ POST http://127.0.0.1:8000/api/v1/pledges/undefined/payments → 500 | {\"message\":\"App\\\\Http\\\\Controllers\\\\Api\\\\V1\\\\PledgeController::recordPayment(): Argument #2 ($id) must be of type int, string given, called in C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\ControllerDispatcher.php on line 46\",\"exce",
+        "[04:52:28.743] UI Login: navigating to /login for user admin",
+        "[04:52:32.729] UI Login: filling form",
+        "[04:52:32.900] UI Login: submitting",
+        "[04:52:33.528] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-19: should block overpayment via API",
+      "suite": "04 — Pledges (UI)",
+      "status": "failed",
+      "duration": 884,
+      "stdout": [
+        "[04:52:37.469] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...",
+        "[04:52:37.469] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Juliet\",\"surname\":\"SurnameGamma\",\"email\":\"test1773377557469@braeside-test.com\",\"cell\":\"+27717557469\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[04:52:37.686] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Juliet\",\"surname\":\"Surnamegamma\",\"email\":\"test1773377557469@braeside-test.com\",\"cell\":\"+27717557469\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-13T04:52:37.000000Z\",\"",
+        "[04:52:37.686] → POST http://127.0.0.1:8000/api/v1/pledges | {\"member_id\":222,\"amount_pledged\":200,\"date\":\"2026-03-13\",\"pledge_towards\":\"Building Fund\"}",
+        "[04:52:37.815] ❌ POST http://127.0.0.1:8000/api/v1/pledges → 500 | {\"message\":\"Undefined array key \\\"date_to_honour_pledge\\\"\",\"exception\":\"ErrorException\",\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\app\\\\Http\\\\Controllers\\\\Api\\\\V1\\\\PledgeController.php\",\"line\":50,\"trace\":[{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\",
+        "[04:52:37.815] ❌ createPledge failed: 500 {\"message\":\"Undefined array key \\\"date_to_honour_pledge\\\"\",\"exception\":\"ErrorException\",\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\app\\\\Http\\\\Controllers\\\\Api\\\\V1\\\\PledgeController.php\",\"line\":50,\"trace\":[{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Bootstrap\\\\HandleExceptions.php\",\"line\":258,\"function\":\"handleError\",\"class\":\"Illuminate\\\\Foundation\\\\Bootstrap\\\\HandleExceptions\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\app\\\\Http\\\\Controllers\\\\Api\\\\V1\\\\PledgeController.php\",\"line\":50,\"function\":\"{closure:Illuminate\\\\Foundation\\\\Bootstrap\\\\HandleExceptions::forwardsTo():257}\",\"class\":\"Illuminate\\\\Foundation\\\\Bootstrap\\\\HandleExceptions\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\ControllerDispatcher.php\",\"line\":46,\"function\":\"store\",\"class\":\"App\\\\Http\\\\Controllers\\\\Api\\\\V1\\\\PledgeController\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Route.php\",\"line\":265,\"function\":\"dispatch\",\"class\":\"Illuminate\\\\Routing\\\\ControllerDispatcher\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Route.php\",\"line\":211,\"function\":\"runController\",\"class\":\"Illuminate\\\\Routing\\\\Route\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\"line\":822,\"function\":\"run\",\"class\":\"Illuminate\\\\Routing\\\\Route\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":180,\"function\":\"{closure:Illuminate\\\\Routing\\\\Router::runRouteWithinStack():821}\",\"class\":\"Illuminate\\\\Routing\\\\Router\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\app\\\\Http\\\\Middleware\\\\AssemblyScope.php\",\"line\":24,\"function\":\"{closure:Illuminate\\\\Pipeline\\\\Pipeline::prepareDestination():178}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"App\\\\Http\\\\Middleware\\\\AssemblyScope\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Middleware\\\\SubstituteBindings.php\",\"line\":50,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Routing\\\\Middleware\\\\SubstituteBindings\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Auth\\\\Middleware\\\\Authenticate.php\",\"line\":63,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Auth\\\\Middleware\\\\Authenticate\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":137,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\"line\":821,\"function\":\"then\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\"line\":800,\"function\":\"runRouteWithinStack\",\"class\":\"Illuminate\\\\Routing\\\\Router\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\"line\":764,\"function\":\"runRoute\",\"class\":\"Illuminate\\\\Routing\\\\Router\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\"line\":753,\"function\":\"dispatchToRoute\",\"class\":\"Illuminate\\\\Routing\\\\Router\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Kernel.php\",\"line\":200,\"function\":\"dispatch\",\"class\":\"Illuminate\\\\Routing\\\\Router\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":180,\"function\":\"{closure:Illuminate\\\\Foundation\\\\Http\\\\Kernel::dispatchToRouter():197}\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Kernel\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest.php\",\"line\":21,\"function\":\"{closure:Illuminate\\\\Pipeline\\\\Pipeline::prepareDestination():178}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\ConvertEmptyStringsToNull.php\",\"line\":31,\"function\":\"handle\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\ConvertEmptyStringsToNull\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest.php\",\"line\":21,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TrimStrings.php\",\"line\":51,\"function\":\"handle\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TrimStrings\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Http\\\\Middleware\\\\ValidatePostSize.php\",\"line\":27,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Http\\\\Middleware\\\\ValidatePostSize\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\PreventRequestsDuringMaintenance.php\",\"line\":109,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\PreventRequestsDuringMaintenance\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Http\\\\Middleware\\\\HandleCors.php\",\"line\":74,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Http\\\\Middleware\\\\HandleCors\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Http\\\\Middleware\\\\TrustProxies.php\",\"line\":58,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Http\\\\Middleware\\\\TrustProxies\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\InvokeDeferredCallbacks.php\",\"line\":22,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\InvokeDeferredCallbacks\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Http\\\\Middleware\\\\ValidatePathEncoding.php\",\"line\":26,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Http\\\\Middleware\\\\ValidatePathEncoding\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":137,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Kernel.php\",\"line\":175,\"function\":\"then\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Kernel.php\",\"line\":144,\"function\":\"sendRequestThroughRouter\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Kernel\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Application.php\",\"line\":1220,\"function\":\"handle\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Kernel\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\public\\\\index.php\",\"line\":20,\"function\":\"handleRequest\",\"class\":\"Illuminate\\\\Foundation\\\\Application\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\resources\\\\server.php\",\"line\":23,\"function\":\"require_once\"}]}",
+        "[04:52:37.815] → POST http://127.0.0.1:8000/api/v1/pledges/undefined/payments | {\"amount_paid\":300,\"date\":\"2026-03-13\"}",
+        "[04:52:37.921] ❌ POST http://127.0.0.1:8000/api/v1/pledges/undefined/payments → 500 | {\"message\":\"App\\\\Http\\\\Controllers\\\\Api\\\\V1\\\\PledgeController::recordPayment(): Argument #2 ($id) must be of type int, string given, called in C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\ControllerDispatcher.php on line 46\",\"exce",
+        "[04:52:38.005] 📋 Test failed: TC-19: should block overpayment via API",
+        "[04:52:38.005] 📋 Final URL: about:blank"
+      ],
+      "stderr": [],
+      "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: \u001b[32m500\u001b[39m\nReceived array: \u001b[31m[400, 422]\u001b[39m",
+      "errorSnippet": "   97 |             amount_paid: 300, date: new Date().toISOString().split('T')[0],\n   98 |         });\n>  99 |         expect([400, 422]).toContain(overRes.status);\n      |                            ^\n  100 |     });\n  101 |\n  102 |     // TC-20: Browse pledges list page",
+      "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: \u001b[32m500\u001b[39m\nReceived array: \u001b[31m[400, 422]\u001b[39m\n    at C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\tests\\e2e\\suites\\04-pledges.spec.ts:99:28"
+    },
+    {
+      "title": "TC-20: should display the pledges list page",
+      "suite": "04 — Pledges (UI)",
+      "status": "passed",
+      "duration": 10377,
+      "stdout": [
+        "[04:52:42.102] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...",
+        "[04:52:42.103] UI Login: navigating to /login for user admin",
+        "[04:52:46.701] UI Login: filling form",
+        "[04:52:46.847] UI Login: submitting",
+        "[04:52:48.038] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-21: should record an offering via the form UI",
+      "suite": "05 — Offerings (UI)",
+      "status": "failed",
+      "duration": 12319,
+      "stdout": [
+        "[04:52:52.425] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...",
+        "[04:52:52.426] UI Login: navigating to /login for user admin",
+        "[04:52:57.182] UI Login: filling form",
+        "[04:52:57.305] UI Login: submitting",
+        "[04:52:58.368] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[04:53:04.374] 📋 Test failed: TC-21: should record an offering via the form UI",
+        "[04:53:04.374] 📋 Final URL: http://127.0.0.1:8000/offerings/new",
+        "[04:53:04.384] 📋 Final body: \n        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGOffering RecordedRecord AnotherView All© 2026 Braeside Church Management System. All rights reserved."
+      ],
+      "stderr": [],
+      "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m",
+      "errorSnippet": "  25 |         const success = url.includes('/offerings') && !url.includes('/new');\n  26 |         const toastVisible = await page.locator('text=success, text=recorded').first().isVisible().catch(() => false);\n> 27 |         expect(success || toastVisible).toBeTruthy();\n     |                                         ^\n  28 |     });\n  29 |\n  30 |     // TC-22: Browse offerings list via UI",
+      "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n    at C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\tests\\e2e\\suites\\05-offerings.spec.ts:27:41"
+    },
+    {
+      "title": "TC-22: should display the offerings list page with data",
+      "suite": "05 — Offerings (UI)",
+      "status": "passed",
+      "duration": 8604,
+      "stdout": [
+        "[04:53:08.194] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...",
+        "[04:53:08.195] → POST http://127.0.0.1:8000/api/v1/offerings | {\"amount_received\":2500,\"date\":\"2026-03-13\"}",
+        "[04:53:08.404] ✅ POST http://127.0.0.1:8000/api/v1/offerings → 201 | {\"success\":true,\"offering_id\":10}",
+        "[04:53:08.404] UI Login: navigating to /login for user admin",
+        "[04:53:11.366] UI Login: filling form",
+        "[04:53:11.467] UI Login: submitting",
+        "[04:53:12.553] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-23: should create a cell group and see it in list",
+      "suite": "06 — Cell Groups (UI)",
+      "status": "passed",
+      "duration": 9067,
+      "stdout": [
+        "[04:53:16.847] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...",
+        "[04:53:16.848] → POST http://127.0.0.1:8000/api/v1/cell-groups | {\"group_name\":\"UIGroup 1773377596848\"}",
+        "[04:53:17.106] ✅ POST http://127.0.0.1:8000/api/v1/cell-groups → 201 | {\"success\":true,\"group_id\":32}",
+        "[04:53:17.106] UI Login: navigating to /login for user admin",
+        "[04:53:20.389] UI Login: filling form",
+        "[04:53:20.510] UI Login: submitting",
+        "[04:53:21.511] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-24: should show assigned member on group detail",
+      "suite": "06 — Cell Groups (UI)",
+      "status": "passed",
+      "duration": 9210,
+      "stdout": [
+        "[04:53:25.897] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...",
+        "[04:53:25.898] → POST http://127.0.0.1:8000/api/v1/cell-groups | {\"group_name\":\"Test Group 1773377605897\"}",
+        "[04:53:26.098] ✅ POST http://127.0.0.1:8000/api/v1/cell-groups → 201 | {\"success\":true,\"group_id\":33}",
+        "[04:53:26.099] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Assigned\",\"surname\":\"ToGroup\",\"email\":\"test1773377605898@braeside-test.com\",\"cell\":\"+27717605898\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[04:53:26.200] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Assigned\",\"surname\":\"Togroup\",\"email\":\"test1773377605898@braeside-test.com\",\"cell\":\"+27717605898\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-13T04:53:26.000000Z\",\"cre",
+        "[04:53:26.201] → POST http://127.0.0.1:8000/api/v1/cell-groups/33/members | {\"member_ids\":[223]}",
+        "[04:53:26.290] ✅ POST http://127.0.0.1:8000/api/v1/cell-groups/33/members → 200 | {\"success\":true,\"message\":\"1 members assigned\"}",
+        "[04:53:26.291] UI Login: navigating to /login for user admin",
+        "[04:53:29.331] UI Login: filling form",
+        "[04:53:29.674] UI Login: submitting",
+        "[04:53:30.469] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-25: should remove member from cell group",
+      "suite": "06 — Cell Groups (UI)",
+      "status": "passed",
+      "duration": 8946,
+      "stdout": [
+        "[04:53:35.236] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...",
+        "[04:53:35.237] → POST http://127.0.0.1:8000/api/v1/cell-groups | {\"group_name\":\"Test Group 1773377615236\"}",
+        "[04:53:35.380] ✅ POST http://127.0.0.1:8000/api/v1/cell-groups → 201 | {\"success\":true,\"group_id\":34}",
+        "[04:53:35.380] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Removable\",\"surname\":\"Member\",\"email\":\"test1773377615237@braeside-test.com\",\"cell\":\"+27717615237\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[04:53:35.448] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Removable\",\"surname\":\"Member\",\"email\":\"test1773377615237@braeside-test.com\",\"cell\":\"+27717615237\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-13T04:53:35.000000Z\",\"cre",
+        "[04:53:35.448] → POST http://127.0.0.1:8000/api/v1/cell-groups/34/members | {\"member_ids\":[224]}",
+        "[04:53:35.503] ✅ POST http://127.0.0.1:8000/api/v1/cell-groups/34/members → 200 | {\"success\":true,\"message\":\"1 members assigned\"}",
+        "[04:53:35.504] → DELETE http://127.0.0.1:8000/api/v1/cell-groups/34/members/224",
+        "[04:53:35.552] ✅ DELETE http://127.0.0.1:8000/api/v1/cell-groups/34/members/224 → 200 | {\"success\":true,\"message\":\"Member removed from group\"}",
+        "[04:53:35.553] UI Login: navigating to /login for user admin",
+        "[04:53:38.391] UI Login: filling form",
+        "[04:53:38.562] UI Login: submitting",
+        "[04:53:39.424] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-26: should show recorded activity on group detail",
+      "suite": "06 — Cell Groups (UI)",
+      "status": "failed",
+      "duration": 7355,
+      "stdout": [
+        "[04:53:44.202] Setup: baseURL=http://127.0.0.1:8000, token=266|OJLtbTXZU9k...",
+        "[04:53:44.203] → POST http://127.0.0.1:8000/api/v1/cell-groups | {\"group_name\":\"Test Group 1773377624203\"}",
+        "[04:53:44.298] ✅ POST http://127.0.0.1:8000/api/v1/cell-groups → 201 | {\"success\":true,\"group_id\":35}",
+        "[04:53:44.298] → POST http://127.0.0.1:8000/api/v1/cell-groups/35/activities | {\"date\":\"2026-03-13\",\"theme\":\"Prayer Meeting\",\"attendance\":20,\"new_believers\":1,\"offering\":200}",
+        "[04:53:44.361] ✅ POST http://127.0.0.1:8000/api/v1/cell-groups/35/activities → 201 | {\"success\":true,\"message\":\"Activity recorded\"}",
+        "[04:53:44.362] UI Login: navigating to /login for user admin",
+        "[04:53:47.064] UI Login: filling form",
+        "[04:53:47.217] UI Login: submitting",
+        "[04:53:47.833] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[04:53:51.377] 📋 Test failed: TC-26: should show recorded activity on group detail",
+        "[04:53:51.377] 📋 Final URL: http://127.0.0.1:8000/cell-groups/35",
+        "[04:53:51.394] 📋 Final body: \n        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestG← Back to GroupsTest Group 17733776242030 members · 1 recent activitiesMembersActivitiesNo members assigned yet© 2026 Braeside Church Management System. All rights reserved."
+      ],
+      "stderr": [],
+      "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Prayer Meeting\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[39m\n\u001b[31m        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestG← Back to GroupsTest Group 17733776242030 members · 1 recent activitiesMembersActivitiesNo members assigned yet© 2026 Braeside Church Management System. All rights reserved.······\u001b[39m\n\u001b[31m\"\u001b[39m",
+      "errorSnippet": "  77 |\n  78 |         const body = await page.locator('body').textContent();\n> 79 |         expect(body).toContain('Prayer Meeting');\n     |                      ^\n  80 |     });\n  81 |\n  82 |     // TC-27: View cell group detail page renders correctly",
+      "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Prayer Meeting\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[39m\n\u001b[31m        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestG← Back to GroupsTest Group 17733776242030 members · 1 recent activitiesMembersActivitiesNo members assigned yet© 2026 Braeside Church Management System. All rights reserved.······\u001b[39m\n\u001b[31m\"\u001b[39m\n    at C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\tests\\e2e\\suites\\06-cell-groups.spec.ts:79:22"
+    },
+    {
+      "title": "TC-27: should render cell group detail with sections",
+      "suite": "06 — Cell Groups (UI)",
+      "status": "passed",
+      "duration": 9447,
+      "stdout": [
+        "[04:53:56.292] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[04:53:56.298] → POST http://127.0.0.1:8000/api/v1/cell-groups | {\"group_name\":\"Test Group 1773377636293\"}",
+        "[04:53:56.452] ✅ POST http://127.0.0.1:8000/api/v1/cell-groups → 201 | {\"success\":true,\"group_id\":36}",
+        "[04:53:56.452] UI Login: navigating to /login for user admin",
+        "[04:53:59.203] UI Login: filling form",
+        "[04:53:59.569] UI Login: submitting",
+        "[04:54:00.387] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-28: should render the announcement send page and submit",
+      "suite": "07 — SMS & Announcements (UI)",
+      "status": "passed",
+      "duration": 12745,
+      "stdout": [
+        "[04:54:05.683] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[04:54:05.684] UI Login: navigating to /login for user admin",
+        "[04:54:08.477] UI Login: filling form",
+        "[04:54:08.684] UI Login: submitting",
+        "[04:54:09.833] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-29: should display announcement history",
+      "suite": "07 — SMS & Announcements (UI)",
+      "status": "passed",
+      "duration": 9187,
+      "stdout": [
+        "[04:54:18.489] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[04:54:18.490] UI Login: navigating to /login for user admin",
+        "[04:54:21.347] UI Login: filling form",
+        "[04:54:21.514] UI Login: submitting",
+        "[04:54:22.564] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-30: should display SMS templates on announcement page",
+      "suite": "07 — SMS & Announcements (UI)",
+      "status": "passed",
+      "duration": 9262,
+      "stdout": [
+        "[04:54:27.714] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[04:54:27.715] UI Login: navigating to /login for user admin",
+        "[04:54:30.881] UI Login: filling form",
+        "[04:54:31.086] UI Login: submitting",
+        "[04:54:32.238] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-31: should display dashboard with KPI cards and charts",
+      "suite": "08 — Dashboard (UI)",
+      "status": "passed",
+      "duration": 8911,
+      "stdout": [
+        "[04:54:37.101] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[04:54:37.102] UI Login: navigating to /login for user admin",
+        "[04:54:39.798] UI Login: filling form",
+        "[04:54:39.938] UI Login: submitting",
+        "[04:54:40.822] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[TC-31] Chart bars visible: true"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-32: should navigate via quick action buttons",
+      "suite": "08 — Dashboard (UI)",
+      "status": "passed",
+      "duration": 18157,
+      "stdout": [
+        "[04:54:46.140] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[04:54:46.143] UI Login: navigating to /login for user admin",
+        "[04:54:48.931] UI Login: filling form",
+        "[04:54:49.080] UI Login: submitting",
+        "[04:54:49.819] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-33: should generate a member report via the reports page",
+      "suite": "09 — Reports (UI)",
+      "status": "failed",
+      "duration": 24696,
+      "stdout": [
+        "[04:55:04.353] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[04:55:04.353] UI Login: navigating to /login for user admin",
+        "[04:55:07.149] UI Login: filling form",
+        "[04:55:07.289] UI Login: submitting",
+        "[04:55:07.919] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[04:55:25.787] 📋 Test failed: TC-33: should generate a member report via the reports page",
+        "[04:55:25.788] 📋 Final URL: http://127.0.0.1:8000/reports",
+        "[04:55:25.806] 📋 Final body: \n        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGReportsReport TypeMembersTithesOfferingsCell GroupsSunday ServicesFromToGenerate📊 Excel📄 PDF🖨️ PrintMembership TypeAllStatusAllGenderAllChurch TitleAllAssemblyAlltotal0No data found for the selected filters© 2026 Braeside Church Management System. All rights reserved."
+      ],
+      "stderr": [],
+      "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('table').first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('table').first()\u001b[22m\n",
+      "errorSnippet": "  25 |         // Verify data table renders\n  26 |         const table = page.locator('table').first();\n> 27 |         await expect(table).toBeVisible({ timeout: 10000 });\n     |                             ^\n  28 |     });\n  29 |\n  30 |     // TC-34: Generate tithe report via UI",
+      "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('table').first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('table').first()\u001b[22m\n\n    at C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\tests\\e2e\\suites\\09-reports.spec.ts:27:29"
+    },
+    {
+      "title": "TC-34: should generate a tithe report via the reports page",
+      "suite": "09 — Reports (UI)",
+      "status": "failed",
+      "duration": 14338,
+      "stdout": [
+        "[04:55:36.140] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[04:55:36.145] UI Login: navigating to /login for user admin",
+        "[04:55:39.353] UI Login: filling form",
+        "[04:55:39.722] UI Login: submitting",
+        "[04:55:40.841] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[04:55:48.965] 📋 Test failed: TC-34: should generate a tithe report via the reports page",
+        "[04:55:48.965] 📋 Final URL: http://127.0.0.1:8000/reports",
+        "[04:55:48.997] 📋 Final body: \n        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGReportsReport TypeMembersTithesOfferingsCell GroupsSunday ServicesFromToGenerate📊 Excel📄 PDF🖨️ PrintAssemblyAllAssemblyAlltotal amount19100.00Tithe Trend03-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-1103-11firstnamesurnamedate paidamountreceiptreceipted bypayment modesms sentJulietSur"
+      ],
+      "stderr": [],
+      "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m",
+      "errorSnippet": "  46 |         const body = await page.locator('body').textContent();\n  47 |         const hasContent = body?.includes('Distribution') || body?.includes('No data') || body?.includes('Showing');\n> 48 |         expect(hasContent).toBeTruthy();\n     |                            ^\n  49 |     });\n  50 |\n  51 |     // TC-35: Generate offering report via UI",
+      "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n    at C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\tests\\e2e\\suites\\09-reports.spec.ts:48:28"
+    },
+    {
+      "title": "TC-35: should generate an offering report via the reports page",
+      "suite": "09 — Reports (UI)",
+      "status": "passed",
+      "duration": 14736,
+      "stdout": [
+        "[04:55:55.563] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[04:55:55.565] UI Login: navigating to /login for user admin",
+        "[04:55:58.318] UI Login: filling form",
+        "[04:55:58.591] UI Login: submitting",
+        "[04:55:59.734] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-36: should generate a cell group report",
+      "suite": "09 — Reports (UI)",
+      "status": "passed",
+      "duration": 13380,
+      "stdout": [
+        "[04:56:10.260] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[04:56:10.261] UI Login: navigating to /login for user admin",
+        "[04:56:13.701] UI Login: filling form",
+        "[04:56:13.870] UI Login: submitting",
+        "[04:56:14.511] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-37: should generate a sunday service report",
+      "suite": "09 — Reports (UI)",
+      "status": "passed",
+      "duration": 12752,
+      "stdout": [
+        "[04:56:23.671] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[04:56:23.671] UI Login: navigating to /login for user admin",
+        "[04:56:26.306] UI Login: filling form",
+        "[04:56:26.445] UI Login: submitting",
+        "[04:56:27.193] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-33b: should show multi-select filters for member reports",
+      "suite": "09 — Reports (UI)",
+      "status": "passed",
+      "duration": 7735,
+      "stdout": [
+        "[04:56:36.483] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[04:56:36.484] UI Login: navigating to /login for user admin",
+        "[04:56:39.160] UI Login: filling form",
+        "[04:56:39.476] UI Login: submitting",
+        "[04:56:40.284] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-38: should record a sunday service via the form UI",
+      "suite": "10 — Sunday Services (UI)",
+      "status": "timedOut",
+      "duration": 34310,
+      "stdout": [
+        "[04:56:44.382] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[04:56:44.383] UI Login: navigating to /login for user admin",
+        "[04:56:47.035] UI Login: filling form",
+        "[04:56:47.148] UI Login: submitting",
+        "[04:56:47.891] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-39: should display the sunday services list",
+      "suite": "10 — Sunday Services (UI)",
+      "status": "passed",
+      "duration": 8854,
+      "stdout": [
+        "[04:57:23.545] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[04:57:23.547] → POST http://127.0.0.1:8000/api/v1/sunday-services | {\"date\":\"2026-03-13\",\"speaker\":\"List Speaker\",\"topic\":\"List Topic\",\"attendance\":150}",
+        "[04:57:23.636] ❌ POST http://127.0.0.1:8000/api/v1/sunday-services → 409 | {\"success\":false,\"message\":\"Service already recorded for this date\",\"error_code\":\"DUPLICATE_DATE\"}",
+        "[04:57:23.637] UI Login: navigating to /login for user admin",
+        "[04:57:26.449] UI Login: filling form",
+        "[04:57:26.698] UI Login: submitting",
+        "[04:57:27.520] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-40: should show error for duplicate service date",
+      "suite": "10 — Sunday Services (UI)",
+      "status": "timedOut",
+      "duration": 34544,
+      "stdout": [
+        "[04:57:32.294] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[04:57:32.296] → POST http://127.0.0.1:8000/api/v1/sunday-services | {\"date\":\"2026-06-20\",\"speaker\":\"First Speaker\",\"topic\":\"First Topic\",\"attendance\":100}",
+        "[04:57:32.366] ❌ POST http://127.0.0.1:8000/api/v1/sunday-services → 409 | {\"success\":false,\"message\":\"Service already recorded for this date\",\"error_code\":\"DUPLICATE_DATE\"}",
+        "[04:57:32.367] UI Login: navigating to /login for user admin",
+        "[04:57:35.235] UI Login: filling form",
+        "[04:57:35.504] UI Login: submitting",
+        "[04:57:36.267] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-41: should display the audit log page with entries",
+      "suite": "11 — Audit Log (UI)",
+      "status": "passed",
+      "duration": 9258,
+      "stdout": [
+        "[04:58:10.577] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[04:58:10.580] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"India\",\"surname\":\"SurnameBeta\",\"email\":\"test1773377890578@braeside-test.com\",\"cell\":\"+27717890578\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[04:58:10.714] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"India\",\"surname\":\"Surnamebeta\",\"email\":\"test1773377890578@braeside-test.com\",\"cell\":\"+27717890578\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-13T04:58:10.000000Z\",\"cr",
+        "[04:58:10.715] UI Login: navigating to /login for user admin",
+        "[04:58:13.881] UI Login: filling form",
+        "[04:58:14.253] UI Login: submitting",
+        "[04:58:14.945] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-42: should have export buttons on audit log page",
+      "suite": "11 — Audit Log (UI)",
+      "status": "passed",
+      "duration": 8229,
+      "stdout": [
+        "[04:58:19.806] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[04:58:19.807] UI Login: navigating to /login for user admin",
+        "[04:58:22.577] UI Login: filling form",
+        "[04:58:22.717] UI Login: submitting",
+        "[04:58:23.458] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[TC-42] Export CSV button visible: true",
+        "[TC-42] Export PDF button visible: true"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-43: should trigger DSAR export from member profile",
+      "suite": "12 — POPIA & Security (UI)",
+      "status": "passed",
+      "duration": 10743,
+      "stdout": [
+        "[04:58:28.211] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[04:58:28.212] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"DSARTest\",\"surname\":\"Export\",\"email\":\"test1773377908211@braeside-test.com\",\"cell\":\"+27717908211\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[04:58:28.300] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Dsartest\",\"surname\":\"Export\",\"email\":\"test1773377908211@braeside-test.com\",\"cell\":\"+27717908211\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-13T04:58:28.000000Z\",\"crea",
+        "[04:58:28.300] UI Login: navigating to /login for user admin",
+        "[04:58:32.268] UI Login: filling form",
+        "[04:58:32.406] UI Login: submitting",
+        "[04:58:33.356] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[TC-43] DSAR export button visible: true"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-44: should show erasure warning modal on profile",
+      "suite": "12 — POPIA & Security (UI)",
+      "status": "passed",
+      "duration": 10651,
+      "stdout": [
+        "[04:58:39.030] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[04:58:39.031] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"ErasureUI\",\"surname\":\"Warning\",\"email\":\"test1773377919030@braeside-test.com\",\"cell\":\"+27717919030\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[04:58:39.105] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Erasureui\",\"surname\":\"Warning\",\"email\":\"test1773377919030@braeside-test.com\",\"cell\":\"+27717919030\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-13T04:58:39.000000Z\",\"cr",
+        "[04:58:39.105] UI Login: navigating to /login for user admin",
+        "[04:58:41.828] UI Login: filling form",
+        "[04:58:41.938] UI Login: submitting",
+        "[04:58:42.603] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-45: should show consent toggle buttons on POPIA tab",
+      "suite": "12 — POPIA & Security (UI)",
+      "status": "passed",
+      "duration": 9224,
+      "stdout": [
+        "[04:58:49.783] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[04:58:49.784] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Delta\",\"surname\":\"SurnameGolf\",\"email\":\"test1773377929783@braeside-test.com\",\"cell\":\"+27717929783\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[04:58:49.843] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Delta\",\"surname\":\"Surnamegolf\",\"email\":\"test1773377929783@braeside-test.com\",\"cell\":\"+27717929783\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-13T04:58:49.000000Z\",\"cr",
+        "[04:58:49.843] UI Login: navigating to /login for user admin",
+        "[04:58:52.481] UI Login: filling form",
+        "[04:58:52.608] UI Login: submitting",
+        "[04:58:53.862] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[TC-45] Grant buttons: 4"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-46: should respect consent for SMS sending",
+      "suite": "12 — POPIA & Security (UI)",
+      "status": "passed",
+      "duration": 991,
+      "stdout": [
+        "[04:58:59.009] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[04:58:59.010] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Juliet\",\"surname\":\"SurnameGamma\",\"email\":\"test1773377939009@braeside-test.com\",\"cell\":\"+27799876543\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[04:58:59.258] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Juliet\",\"surname\":\"Surnamegamma\",\"email\":\"test1773377939009@braeside-test.com\",\"cell\":\"+27799876543\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-13T04:58:59.000000Z\",\"",
+        "[04:58:59.258] → DELETE http://127.0.0.1:8000/api/v1/members/242/consents/sms",
+        "[04:58:59.410] ❌ DELETE http://127.0.0.1:8000/api/v1/members/242/consents/sms → 404 | {\"message\":\"No query results for model [App\\\\Models\\\\Consent].\",\"exception\":\"Symfony\\\\Component\\\\HttpKernel\\\\Exception\\\\NotFoundHttpException\",\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Exceptions\\\\Handler.php\",\"line\"",
+        "[04:58:59.410] → GET http://127.0.0.1:8000/api/v1/members/242/consents",
+        "[04:58:59.533] ✅ GET http://127.0.0.1:8000/api/v1/members/242/consents → 200 | {\"success\":true,\"data\":[]}"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-47: should show privacy/consent section on registration form",
+      "suite": "12 — POPIA & Security (UI)",
+      "status": "passed",
+      "duration": 8376,
+      "stdout": [
+        "[04:59:00.038] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[04:59:00.039] UI Login: navigating to /login for user admin",
+        "[04:59:03.503] UI Login: filling form",
+        "[04:59:03.573] UI Login: submitting",
+        "[04:59:05.037] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[TC-47] Privacy notice found: false"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-48: should include security headers on API responses",
+      "suite": "12 — POPIA & Security (UI)",
+      "status": "passed",
+      "duration": 613,
+      "stdout": [
+        "[04:59:08.469] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx..."
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-49: should load member list with assembly scoping",
+      "suite": "12 — POPIA & Security (UI)",
+      "status": "passed",
+      "duration": 11998,
+      "stdout": [
+        "[04:59:09.368] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[04:59:09.369] UI Login: navigating to /login for user admin",
+        "[04:59:15.236] UI Login: filling form",
+        "[04:59:15.352] UI Login: submitting",
+        "[04:59:16.481] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-50: should rate-limit login attempts",
+      "suite": "12 — POPIA & Security (UI)",
+      "status": "passed",
+      "duration": 18264,
+      "stdout": [
+        "[04:59:21.323] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[TC-50] Lockout message: true"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-51: should render the user management page",
+      "suite": "12 — POPIA & Security (UI)",
+      "status": "passed",
+      "duration": 9195,
+      "stdout": [
+        "[04:59:39.405] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[04:59:39.406] UI Login: navigating to /login for user admin",
+        "[04:59:42.648] UI Login: filling form",
+        "[04:59:42.752] UI Login: submitting",
+        "[04:59:43.845] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-52: should access all admin pages without error",
+      "suite": "12 — POPIA & Security (UI)",
+      "status": "passed",
+      "duration": 13588,
+      "stdout": [
+        "[04:59:48.580] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[04:59:48.580] UI Login: navigating to /login for user admin",
+        "[04:59:51.555] UI Login: filling form",
+        "[04:59:51.654] UI Login: submitting",
+        "[04:59:52.827] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-14-01: default state shows Full Member filter and 20 per page",
+      "suite": "14 — F1.1 Enhanced MemberList",
+      "status": "passed",
+      "duration": 8258,
+      "stdout": [
+        "[05:00:02.213] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[05:00:02.214] UI Login: navigating to /login for user admin",
+        "[05:00:05.061] UI Login: filling form",
+        "[05:00:05.172] UI Login: submitting",
+        "[05:00:06.106] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[TC-14-01] Navigating to /members",
+        "[TC-14-01] Type filter value: \"Full Member\"",
+        "[TC-14-01] Per-page value: \"20\"",
+        "[TC-14-01] ✅ Default state verified"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-14-02: per-page selector changes displayed row count",
+      "suite": "14 — F1.1 Enhanced MemberList",
+      "status": "passed",
+      "duration": 12553,
+      "stdout": [
+        "[05:00:10.499] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[05:00:10.500] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"PerPage0\",\"surname\":\"Test0\",\"email\":\"test1773378010500@braeside-test.com\",\"cell\":\"+27718010500\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[05:00:10.603] ❌ POST http://127.0.0.1:8000/api/v1/members → 422 | {\"message\":\"The name field format is invalid. (and 1 more error)\",\"errors\":{\"name\":[\"The name field format is invalid.\"],\"surname\":[\"The surname field format is invalid.\"]}}",
+        "[05:00:10.604] ❌ createMember failed: 422 {\"message\":\"The name field format is invalid. (and 1 more error)\",\"errors\":{\"name\":[\"The name field format is invalid.\"],\"surname\":[\"The surname field format is invalid.\"]}}",
+        "[05:00:10.604] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"PerPage1\",\"surname\":\"Test1\",\"email\":\"test1773378010501@braeside-test.com\",\"cell\":\"+27718010501\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[05:00:10.685] ❌ POST http://127.0.0.1:8000/api/v1/members → 422 | {\"message\":\"The name field format is invalid. (and 1 more error)\",\"errors\":{\"name\":[\"The name field format is invalid.\"],\"surname\":[\"The surname field format is invalid.\"]}}",
+        "[05:00:10.685] ❌ createMember failed: 422 {\"message\":\"The name field format is invalid. (and 1 more error)\",\"errors\":{\"name\":[\"The name field format is invalid.\"],\"surname\":[\"The surname field format is invalid.\"]}}",
+        "[05:00:10.685] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"PerPage2\",\"surname\":\"Test2\",\"email\":\"test1773378010502@braeside-test.com\",\"cell\":\"+27718010502\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[05:00:10.772] ❌ POST http://127.0.0.1:8000/api/v1/members → 422 | {\"message\":\"The name field format is invalid. (and 1 more error)\",\"errors\":{\"name\":[\"The name field format is invalid.\"],\"surname\":[\"The surname field format is invalid.\"]}}",
+        "[05:00:10.772] ❌ createMember failed: 422 {\"message\":\"The name field format is invalid. (and 1 more error)\",\"errors\":{\"name\":[\"The name field format is invalid.\"],\"surname\":[\"The surname field format is invalid.\"]}}",
+        "[05:00:10.772] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"PerPage3\",\"surname\":\"Test3\",\"email\":\"test1773378010503@braeside-test.com\",\"cell\":\"+27718010503\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[05:00:10.867] ❌ POST http://127.0.0.1:8000/api/v1/members → 422 | {\"message\":\"The name field format is invalid. (and 1 more error)\",\"errors\":{\"name\":[\"The name field format is invalid.\"],\"surname\":[\"The surname field format is invalid.\"]}}",
+        "[05:00:10.867] ❌ createMember failed: 422 {\"message\":\"The name field format is invalid. (and 1 more error)\",\"errors\":{\"name\":[\"The name field format is invalid.\"],\"surname\":[\"The surname field format is invalid.\"]}}",
+        "[05:00:10.867] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"PerPage4\",\"surname\":\"Test4\",\"email\":\"test1773378010504@braeside-test.com\",\"cell\":\"+27718010504\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[05:00:10.957] ❌ POST http://127.0.0.1:8000/api/v1/members → 422 | {\"message\":\"The name field format is invalid. (and 1 more error)\",\"errors\":{\"name\":[\"The name field format is invalid.\"],\"surname\":[\"The surname field format is invalid.\"]}}",
+        "[05:00:10.957] ❌ createMember failed: 422 {\"message\":\"The name field format is invalid. (and 1 more error)\",\"errors\":{\"name\":[\"The name field format is invalid.\"],\"surname\":[\"The surname field format is invalid.\"]}}",
+        "[05:00:10.958] UI Login: navigating to /login for user admin",
+        "[05:00:13.637] UI Login: filling form",
+        "[05:00:13.726] UI Login: submitting",
+        "[05:00:15.438] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[TC-14-02] Rows with per_page=10: 10",
+        "[TC-14-02] Rows with per_page=50: 50",
+        "[TC-14-02] ✅ Per-page selector works"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-14-03: column header click sorts with ▲/▼ indicator",
+      "suite": "14 — F1.1 Enhanced MemberList",
+      "status": "passed",
+      "duration": 12995,
+      "stdout": [
+        "[05:00:23.108] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[05:00:23.108] UI Login: navigating to /login for user admin",
+        "[05:00:25.967] UI Login: filling form",
+        "[05:00:26.162] UI Login: submitting",
+        "[05:00:27.512] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[TC-14-03] Clicking Last Name header",
+        "[TC-14-03] ▲ visible after first click: false",
+        "[TC-14-03] ▼ visible after second click: false",
+        "[TC-14-03] ✅ Column sorting works"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-14-04: filter dropdowns have options",
+      "suite": "14 — F1.1 Enhanced MemberList",
+      "status": "passed",
+      "duration": 8955,
+      "stdout": [
+        "[05:00:36.089] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[05:00:36.089] UI Login: navigating to /login for user admin",
+        "[05:00:38.861] UI Login: filling form",
+        "[05:00:39.046] UI Login: submitting",
+        "[05:00:40.385] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[TC-14-04] Found 6 select elements",
+        "[TC-14-04] Type dropdown options: 4",
+        "[TC-14-04] Status dropdown options: 3",
+        "[TC-14-04] ✅ Filter dropdowns populated"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-14-05: changing filters updates table data",
+      "suite": "14 — F1.1 Enhanced MemberList",
+      "status": "passed",
+      "duration": 14681,
+      "stdout": [
+        "[05:00:45.326] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[05:00:45.326] UI Login: navigating to /login for user admin",
+        "[05:00:48.105] UI Login: filling form",
+        "[05:00:48.735] UI Login: submitting",
+        "[05:00:51.790] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[TC-14-05] Rows with All Types: 20",
+        "[TC-14-05] Rows with Full Member: 20",
+        "[TC-14-05] ✅ Filters work without error"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-14-06: show deleted members toggle works",
+      "suite": "14 — F1.1 Enhanced MemberList",
+      "status": "passed",
+      "duration": 14004,
+      "stdout": [
+        "[05:00:59.774] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[05:00:59.776] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"DeletedForToggle\",\"surname\":\"TestMember\",\"email\":\"test1773378059775@braeside-test.com\",\"cell\":\"+27718059775\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[05:01:00.030] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Deletedfortoggle\",\"surname\":\"Testmember\",\"email\":\"test1773378059775@braeside-test.com\",\"cell\":\"+27718059775\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-13T05:01:00.00",
+        "[05:01:00.031] → DELETE http://127.0.0.1:8000/api/v1/members/243",
+        "[05:01:00.143] ✅ DELETE http://127.0.0.1:8000/api/v1/members/243 → 200 | {\"success\":true,\"message\":\"Member soft-deleted. Hard delete scheduled in 90 days.\"}",
+        "[TC-14-06] Soft-deleted member 243",
+        "[05:01:00.143] UI Login: navigating to /login for user admin",
+        "[05:01:03.648] UI Login: filling form",
+        "[05:01:03.771] UI Login: submitting",
+        "[05:01:04.782] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[TC-14-06] Checking \"Show Deleted Members\"",
+        "[TC-14-06] Restore buttons visible: 0",
+        "[TC-14-06] Deleted member visible after uncheck: false",
+        "[05:01:12.668] → POST http://127.0.0.1:8000/api/v1/members/243/restore",
+        "[05:01:12.780] ✅ POST http://127.0.0.1:8000/api/v1/members/243/restore → 200 | {\"success\":true,\"message\":\"Member restored\",\"member\":{\"member_id\":243,\"title_id\":null,\"name\":\"Deletedfortoggle\",\"surname\":\"Testmember\",\"gender\":\"M\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"marital\":null,\"email\":\"test1773378059775@braeside-test.com\",\"cell\":\"+27718059775\",\"telephone\":null,\"address\":null,\"",
+        "[TC-14-06] ✅ Show Deleted toggle works"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-14-07: export Excel button triggers file download",
+      "suite": "14 — F1.1 Enhanced MemberList",
+      "status": "passed",
+      "duration": 9956,
+      "stdout": [
+        "[05:01:13.881] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[05:01:13.882] UI Login: navigating to /login for user admin",
+        "[05:01:16.496] UI Login: filling form",
+        "[05:01:16.641] UI Login: submitting",
+        "[05:01:17.610] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[TC-14-07] Clicking Export Excel",
+        "[TC-14-07] Downloaded file: members.xlsx",
+        "[TC-14-07] ✅ Export Excel test completed"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-14-08: export PDF button triggers file download",
+      "suite": "14 — F1.1 Enhanced MemberList",
+      "status": "passed",
+      "duration": 10346,
+      "stdout": [
+        "[05:01:23.903] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[05:01:23.904] UI Login: navigating to /login for user admin",
+        "[05:01:26.919] UI Login: filling form",
+        "[05:01:27.070] UI Login: submitting",
+        "[05:01:27.629] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[TC-14-08] Clicking Export PDF",
+        "[TC-14-08] Downloaded file: members.pdf",
+        "[TC-14-08] ✅ Export PDF test completed"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-14-09: global search filters members correctly",
+      "suite": "14 — F1.1 Enhanced MemberList",
+      "status": "passed",
+      "duration": 11878,
+      "stdout": [
+        "[05:01:34.274] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[05:01:34.275] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"SearchTestAlpha\",\"surname\":\"Omega\",\"email\":\"test1773378094274@braeside-test.com\",\"cell\":\"+27718094274\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[05:01:34.414] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Searchtestalpha\",\"surname\":\"Omega\",\"email\":\"test1773378094274@braeside-test.com\",\"cell\":\"+27718094274\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-13T05:01:34.000000Z\"",
+        "[TC-14-09] Created member: SearchTestAlpha Omega",
+        "[05:01:34.414] UI Login: navigating to /login for user admin",
+        "[05:01:37.110] UI Login: filling form",
+        "[05:01:37.236] UI Login: submitting",
+        "[05:01:37.929] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[TC-14-09] Search result visible: true",
+        "[TC-14-09] Rows after clear: 20",
+        "[TC-14-09] ✅ Search works"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-15-01: deactivate button visible on member profile",
+      "suite": "15 — F1.4 Soft Delete & Restore",
+      "status": "passed",
+      "duration": 8304,
+      "stdout": [
+        "[05:01:46.260] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[05:01:46.261] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"DeactivateBtn\",\"surname\":\"Visible\",\"email\":\"test1773378106260@braeside-test.com\",\"cell\":\"+27718106260\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[05:01:46.384] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Deactivatebtn\",\"surname\":\"Visible\",\"email\":\"test1773378106260@braeside-test.com\",\"cell\":\"+27718106260\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-13T05:01:46.000000Z\"",
+        "[TC-15-01] Created member id=245",
+        "[05:01:46.384] UI Login: navigating to /login for user admin",
+        "[05:01:49.010] UI Login: filling form",
+        "[05:01:49.115] UI Login: submitting",
+        "[05:01:49.739] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[TC-15-01] ✅ Deactivate Member button is visible",
+        "[05:01:53.084] → DELETE http://127.0.0.1:8000/api/v1/members/245",
+        "[05:01:53.175] ✅ DELETE http://127.0.0.1:8000/api/v1/members/245 → 200 | {\"success\":true,\"message\":\"Member soft-deleted. Hard delete scheduled in 90 days.\"}",
+        "[05:01:53.175] → POST http://127.0.0.1:8000/api/v1/members/245/restore",
+        "[05:01:53.221] ✅ POST http://127.0.0.1:8000/api/v1/members/245/restore → 200 | {\"success\":true,\"message\":\"Member restored\",\"member\":{\"member_id\":245,\"title_id\":null,\"name\":\"Deactivatebtn\",\"surname\":\"Visible\",\"gender\":\"M\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"marital\":null,\"email\":\"test1773378106260@braeside-test.com\",\"cell\":\"+27718106260\",\"telephone\":null,\"address\":null,\"join_d"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-15-02: confirmation dialog appears with correct text, Cancel closes it",
+      "suite": "15 — F1.4 Soft Delete & Restore",
+      "status": "failed",
+      "duration": 8874,
+      "stdout": [
+        "[05:01:54.609] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[05:01:54.611] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"ConfirmDialog\",\"surname\":\"TestCancel\",\"email\":\"test1773378114610@braeside-test.com\",\"cell\":\"+27718114610\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[05:01:54.689] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Confirmdialog\",\"surname\":\"Testcancel\",\"email\":\"test1773378114610@braeside-test.com\",\"cell\":\"+27718114610\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-13T05:01:54.00000",
+        "[TC-15-02] Created member id=246",
+        "[05:01:54.689] UI Login: navigating to /login for user admin",
+        "[05:01:57.643] UI Login: filling form",
+        "[05:01:57.810] UI Login: submitting",
+        "[05:01:58.468] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[TC-15-02] Modal title \"Deactivate Member\" visible",
+        "[05:02:02.788] 📋 Test failed: TC-15-02: confirmation dialog appears with correct text, Cancel closes it",
+        "[05:02:02.788] 📋 Final URL: http://127.0.0.1:8000/members/246",
+        "[05:02:02.815] 📋 Final body: \n        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGConfirmdialog TestcancelFull MemberActive📥 Export DataEditDeactivate Member🖨️ PrintTotal TithesZAR 0Total PledgedZAR 0Pledge PaidZAR 0Pledge BalanceZAR 0PersonalFinancial (0)Pledges (0)Cell GroupActivity LogPOPIA ConsentEmailtest1773378114610@braeside-test.comCell+27718114610Telephone—GenderMaleDate of Birth1990-05-15Marital Status—Church Title—Nationality—Language—Department—Asse"
+      ],
+      "stderr": [],
+      "error": "Error: locator.textContent: Error: strict mode violation: locator('.fixed') resolved to 2 elements:\n    1) <aside class=\"↵        fixed top-0 left-0 z-50 h-full bg-white border-r border-slate-200 shadow-sm↵        transition-all duration-300 overflow-hidden↵        -translate-x-full↵        lg:translate-x-0↵        w-64↵    \">…</aside> aka getByText('BBraesideDashboardMembersFinanceCell GroupsSunday')\n    2) <div class=\"fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4\">…</div> aka locator('div').filter({ hasText: 'Deactivate MemberAre you sure' }).nth(4)\n\nCall log:\n\u001b[2m  - waiting for locator('.fixed')\u001b[22m\n",
+      "errorSnippet": "  47 |\n  48 |         // Assert: Body mentions the member's name\n> 49 |         const bodyText = await page.locator('.fixed').textContent();\n     |                                                       ^\n  50 |         expect(bodyText).toContain('ConfirmDialog');\n  51 |         expect(bodyText).toContain('TestCancel');\n  52 |         process.stdout.write('[TC-15-02] Modal body contains member name\\n');",
+      "stack": "Error: locator.textContent: Error: strict mode violation: locator('.fixed') resolved to 2 elements:\n    1) <aside class=\"↵        fixed top-0 left-0 z-50 h-full bg-white border-r border-slate-200 shadow-sm↵        transition-all duration-300 overflow-hidden↵        -translate-x-full↵        lg:translate-x-0↵        w-64↵    \">…</aside> aka getByText('BBraesideDashboardMembersFinanceCell GroupsSunday')\n    2) <div class=\"fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4\">…</div> aka locator('div').filter({ hasText: 'Deactivate MemberAre you sure' }).nth(4)\n\nCall log:\n\u001b[2m  - waiting for locator('.fixed')\u001b[22m\n\n    at C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\tests\\e2e\\suites\\15-member-delete-restore.spec.ts:49:55"
+    },
+    {
+      "title": "TC-15-03: deactivating member redirects to /members and hides member",
+      "suite": "15 — F1.4 Soft Delete & Restore",
+      "status": "passed",
+      "duration": 13056,
+      "stdout": [
+        "[05:02:07.822] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[05:02:07.824] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"SoftDelete\",\"surname\":\"Lifecycle\",\"email\":\"test1773378127822@braeside-test.com\",\"cell\":\"+27718127822\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[05:02:07.965] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Softdelete\",\"surname\":\"Lifecycle\",\"email\":\"test1773378127822@braeside-test.com\",\"cell\":\"+27718127822\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-13T05:02:07.000000Z\",",
+        "[TC-15-03] Created member id=247",
+        "[05:02:07.966] UI Login: navigating to /login for user admin",
+        "[05:02:11.111] UI Login: filling form",
+        "[05:02:11.330] UI Login: submitting",
+        "[05:02:12.208] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[TC-15-03] Dialog message: \"Member deactivated successfully\"",
+        "[TC-15-03] Current URL after deactivate: http://127.0.0.1:8000/members",
+        "[TC-15-03] Deleted member visible in default list: false",
+        "[05:02:19.513] → POST http://127.0.0.1:8000/api/v1/members/247/restore",
+        "[05:02:19.661] ✅ POST http://127.0.0.1:8000/api/v1/members/247/restore → 200 | {\"success\":true,\"message\":\"Member restored\",\"member\":{\"member_id\":247,\"title_id\":null,\"name\":\"Softdelete\",\"surname\":\"Lifecycle\",\"gender\":\"M\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"marital\":null,\"email\":\"test1773378127822@braeside-test.com\",\"cell\":\"+27718127822\",\"telephone\":null,\"address\":null,\"join_da",
+        "[TC-15-03] ✅ Soft delete successful, member hidden from list"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-15-04: show deleted toggle reveals greyed-out deleted member",
+      "suite": "15 — F1.4 Soft Delete & Restore",
+      "status": "failed",
+      "duration": 11202,
+      "stdout": [
+        "[05:02:20.844] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[05:02:20.846] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"GreyedOut\",\"surname\":\"DeletedMbr\",\"email\":\"test1773378140844@braeside-test.com\",\"cell\":\"+27718140844\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[05:02:20.911] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Greyedout\",\"surname\":\"Deletedmbr\",\"email\":\"test1773378140844@braeside-test.com\",\"cell\":\"+27718140844\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-13T05:02:20.000000Z\",",
+        "[05:02:20.912] → DELETE http://127.0.0.1:8000/api/v1/members/248",
+        "[05:02:20.963] ✅ DELETE http://127.0.0.1:8000/api/v1/members/248 → 200 | {\"success\":true,\"message\":\"Member soft-deleted. Hard delete scheduled in 90 days.\"}",
+        "[TC-15-04] Created and deleted member id=248",
+        "[05:02:20.963] UI Login: navigating to /login for user admin",
+        "[05:02:23.647] UI Login: filling form",
+        "[05:02:23.788] UI Login: submitting",
+        "[05:02:24.705] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[TC-15-04] Member not visible in default list ✓",
+        "[TC-15-04] Member visible after toggle: false",
+        "[TC-15-04] Restore buttons visible: 0",
+        "[05:02:31.045] 📋 Test failed: TC-15-04: show deleted toggle reveals greyed-out deleted member",
+        "[05:02:31.045] 📋 Final URL: http://127.0.0.1:8000/members",
+        "[05:02:31.082] 📋 Final body: \n        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGMembers📊 Export Excel📄 Export PDF+ Add MemberAll TypesFull MemberNew BelieverVisitorAll StatusesActiveInactiveAll Church TitlesDeaconElderMen's LeaderMusic DirectorPastorUsherWomen's LeaderYouth LeaderAll Cell GroupsGroup 1773242538683Test Group 1773242539624Test Group 1773242540653Test Group 1773242541850Test Group 1773242547257Group 1773242711155Test Group 1773242711610Test Grou"
+      ],
+      "stderr": [],
+      "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
+      "errorSnippet": "  151 |         const restoreCount = await restoreButtons.count();\n  152 |         process.stdout.write(`[TC-15-04] Restore buttons visible: ${restoreCount}\\n`);\n> 153 |         expect(restoreCount).toBeGreaterThan(0);\n      |                              ^\n  154 |\n  155 |         // Clean up\n  156 |         await helpers.apiPost(`/members/${id}/restore`);",
+      "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\tests\\e2e\\suites\\15-member-delete-restore.spec.ts:153:30"
+    },
+    {
+      "title": "TC-15-05: restore button returns member to active list",
+      "suite": "15 — F1.4 Soft Delete & Restore",
+      "status": "timedOut",
+      "duration": 33855,
+      "stdout": [
+        "[05:02:35.670] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[05:02:35.671] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"RestoreMe\",\"surname\":\"BackToLife\",\"email\":\"test1773378155671@braeside-test.com\",\"cell\":\"+27718155671\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[05:02:35.779] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Restoreme\",\"surname\":\"Backtolife\",\"email\":\"test1773378155671@braeside-test.com\",\"cell\":\"+27718155671\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-13T05:02:35.000000Z\",",
+        "[05:02:35.780] → DELETE http://127.0.0.1:8000/api/v1/members/249",
+        "[05:02:35.855] ✅ DELETE http://127.0.0.1:8000/api/v1/members/249 → 200 | {\"success\":true,\"message\":\"Member soft-deleted. Hard delete scheduled in 90 days.\"}",
+        "[TC-15-05] Created and deleted member id=249",
+        "[05:02:35.856] UI Login: navigating to /login for user admin",
+        "[05:02:38.634] UI Login: filling form",
+        "[05:02:38.829] UI Login: submitting",
+        "[05:02:39.601] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-15-06: financial records preserved after soft delete",
+      "suite": "15 — F1.4 Soft Delete & Restore",
+      "status": "failed",
+      "duration": 1235,
+      "stdout": [
+        "[05:03:14.457] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[05:03:14.460] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"FinanceKeep\",\"surname\":\"AfterDelete\",\"email\":\"test1773378194458@braeside-test.com\",\"cell\":\"+27718194458\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[05:03:14.781] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Financekeep\",\"surname\":\"Afterdelete\",\"email\":\"test1773378194458@braeside-test.com\",\"cell\":\"+27718194458\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-13T05:03:14.000000",
+        "[TC-15-06] Created member id=251",
+        "[05:03:14.782] → POST http://127.0.0.1:8000/api/v1/tithes | {\"member_id\":251,\"amount\":750,\"payment_mode\":\"Cash\",\"date_paid\":\"2026-03-13\"}",
+        "[05:03:14.853] ✅ POST http://127.0.0.1:8000/api/v1/tithes → 201 | {\"success\":true,\"tithe_id\":51,\"receipt\":\"RCPT-BR-2026-03-00051\",\"member_name\":\"Financekeep Afterdelete\",\"amount\":750,\"sms_queued\":true,\"email_queued\":true}",
+        "[05:03:14.853] → POST http://127.0.0.1:8000/api/v1/pledges | {\"member_id\":251,\"amount_pledged\":2000,\"date\":\"2026-03-13\",\"pledge_towards\":\"Building Fund\"}",
+        "[05:03:14.918] ❌ POST http://127.0.0.1:8000/api/v1/pledges → 500 | {\"message\":\"Undefined array key \\\"date_to_honour_pledge\\\"\",\"exception\":\"ErrorException\",\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\app\\\\Http\\\\Controllers\\\\Api\\\\V1\\\\PledgeController.php\",\"line\":50,\"trace\":[{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\",
+        "[05:03:14.918] ❌ createPledge failed: 500 {\"message\":\"Undefined array key \\\"date_to_honour_pledge\\\"\",\"exception\":\"ErrorException\",\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\app\\\\Http\\\\Controllers\\\\Api\\\\V1\\\\PledgeController.php\",\"line\":50,\"trace\":[{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Bootstrap\\\\HandleExceptions.php\",\"line\":258,\"function\":\"handleError\",\"class\":\"Illuminate\\\\Foundation\\\\Bootstrap\\\\HandleExceptions\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\app\\\\Http\\\\Controllers\\\\Api\\\\V1\\\\PledgeController.php\",\"line\":50,\"function\":\"{closure:Illuminate\\\\Foundation\\\\Bootstrap\\\\HandleExceptions::forwardsTo():257}\",\"class\":\"Illuminate\\\\Foundation\\\\Bootstrap\\\\HandleExceptions\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\ControllerDispatcher.php\",\"line\":46,\"function\":\"store\",\"class\":\"App\\\\Http\\\\Controllers\\\\Api\\\\V1\\\\PledgeController\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Route.php\",\"line\":265,\"function\":\"dispatch\",\"class\":\"Illuminate\\\\Routing\\\\ControllerDispatcher\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Route.php\",\"line\":211,\"function\":\"runController\",\"class\":\"Illuminate\\\\Routing\\\\Route\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\"line\":822,\"function\":\"run\",\"class\":\"Illuminate\\\\Routing\\\\Route\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":180,\"function\":\"{closure:Illuminate\\\\Routing\\\\Router::runRouteWithinStack():821}\",\"class\":\"Illuminate\\\\Routing\\\\Router\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\app\\\\Http\\\\Middleware\\\\AssemblyScope.php\",\"line\":24,\"function\":\"{closure:Illuminate\\\\Pipeline\\\\Pipeline::prepareDestination():178}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"App\\\\Http\\\\Middleware\\\\AssemblyScope\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Middleware\\\\SubstituteBindings.php\",\"line\":50,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Routing\\\\Middleware\\\\SubstituteBindings\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Auth\\\\Middleware\\\\Authenticate.php\",\"line\":63,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Auth\\\\Middleware\\\\Authenticate\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":137,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\"line\":821,\"function\":\"then\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\"line\":800,\"function\":\"runRouteWithinStack\",\"class\":\"Illuminate\\\\Routing\\\\Router\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\"line\":764,\"function\":\"runRoute\",\"class\":\"Illuminate\\\\Routing\\\\Router\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Routing\\\\Router.php\",\"line\":753,\"function\":\"dispatchToRoute\",\"class\":\"Illuminate\\\\Routing\\\\Router\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Kernel.php\",\"line\":200,\"function\":\"dispatch\",\"class\":\"Illuminate\\\\Routing\\\\Router\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":180,\"function\":\"{closure:Illuminate\\\\Foundation\\\\Http\\\\Kernel::dispatchToRouter():197}\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Kernel\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest.php\",\"line\":21,\"function\":\"{closure:Illuminate\\\\Pipeline\\\\Pipeline::prepareDestination():178}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\ConvertEmptyStringsToNull.php\",\"line\":31,\"function\":\"handle\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\ConvertEmptyStringsToNull\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest.php\",\"line\":21,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TrimStrings.php\",\"line\":51,\"function\":\"handle\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TransformsRequest\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\TrimStrings\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Http\\\\Middleware\\\\ValidatePostSize.php\",\"line\":27,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Http\\\\Middleware\\\\ValidatePostSize\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\PreventRequestsDuringMaintenance.php\",\"line\":109,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\PreventRequestsDuringMaintenance\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Http\\\\Middleware\\\\HandleCors.php\",\"line\":74,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Http\\\\Middleware\\\\HandleCors\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Http\\\\Middleware\\\\TrustProxies.php\",\"line\":58,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Http\\\\Middleware\\\\TrustProxies\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\InvokeDeferredCallbacks.php\",\"line\":22,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\InvokeDeferredCallbacks\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Http\\\\Middleware\\\\ValidatePathEncoding.php\",\"line\":26,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":219,\"function\":\"handle\",\"class\":\"Illuminate\\\\Http\\\\Middleware\\\\ValidatePathEncoding\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Pipeline\\\\Pipeline.php\",\"line\":137,\"function\":\"{closure:{closure:Illuminate\\\\Pipeline\\\\Pipeline::carry():194}:195}\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Kernel.php\",\"line\":175,\"function\":\"then\",\"class\":\"Illuminate\\\\Pipeline\\\\Pipeline\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Http\\\\Kernel.php\",\"line\":144,\"function\":\"sendRequestThroughRouter\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Kernel\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Application.php\",\"line\":1220,\"function\":\"handle\",\"class\":\"Illuminate\\\\Foundation\\\\Http\\\\Kernel\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\public\\\\index.php\",\"line\":20,\"function\":\"handleRequest\",\"class\":\"Illuminate\\\\Foundation\\\\Application\",\"type\":\"->\"},{\"file\":\"C:\\\\Users\\\\micha\\\\OneDrive\\\\Desktop\\\\apps\\\\fif_v3\\\\braeside\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\resources\\\\server.php\",\"line\":23,\"function\":\"require_once\"}]}",
+        "[TC-15-06] Created tithe and pledge for member 251",
+        "[05:03:14.919] → DELETE http://127.0.0.1:8000/api/v1/members/251",
+        "[05:03:14.970] ❌ DELETE http://127.0.0.1:8000/api/v1/members/251 → 400 | {\"success\":false,\"message\":\"Member has outstanding pledges\",\"error_code\":\"HAS_PLEDGES\"}",
+        "[05:03:15.088] 📋 Test failed: TC-15-06: financial records preserved after soft delete",
+        "[05:03:15.088] 📋 Final URL: about:blank"
+      ],
+      "stderr": [],
+      "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m300\u001b[39m\nReceived:   \u001b[31m400\u001b[39m",
+      "errorSnippet": "  214 |         // Soft delete the member\n  215 |         const delRes = await helpers.apiDelete(`/members/${id}`);\n> 216 |         expect(delRes.status).toBeLessThan(300);\n      |                               ^\n  217 |         process.stdout.write(`[TC-15-06] Soft deleted member: ${delRes.status}\\n`);\n  218 |\n  219 |         // Verify financial records still exist via API",
+      "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m300\u001b[39m\nReceived:   \u001b[31m400\u001b[39m\n    at C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\tests\\e2e\\suites\\15-member-delete-restore.spec.ts:216:31"
+    },
+    {
+      "title": "TC-15-07: audit log records member deletion",
+      "suite": "15 — F1.4 Soft Delete & Restore",
+      "status": "passed",
+      "duration": 2091,
+      "stdout": [
+        "[05:03:20.103] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[05:03:20.105] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"AuditTrail\",\"surname\":\"DeleteLog\",\"email\":\"test1773378200103@braeside-test.com\",\"cell\":\"+27718200103\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"dob\":\"1990-05-15\",\"assembly_id\":1}",
+        "[05:03:20.209] ✅ POST http://127.0.0.1:8000/api/v1/members → 201 | {\"success\":true,\"member\":{\"name\":\"Audittrail\",\"surname\":\"Deletelog\",\"email\":\"test1773378200103@braeside-test.com\",\"cell\":\"+27718200103\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"gender\":\"M\",\"membership_type\":\"Full Member\",\"assembly_id\":1,\"status_level\":\"Active\",\"updated_at\":\"2026-03-13T05:03:20.000000Z\",",
+        "[TC-15-07] Created member id=253",
+        "[05:03:20.210] → DELETE http://127.0.0.1:8000/api/v1/members/253",
+        "[05:03:20.269] ✅ DELETE http://127.0.0.1:8000/api/v1/members/253 → 200 | {\"success\":true,\"message\":\"Member soft-deleted. Hard delete scheduled in 90 days.\"}",
+        "[TC-15-07] Soft deleted member 253",
+        "[05:03:21.275] → GET http://127.0.0.1:8000/api/v1/audit-log?table=people_info",
+        "[05:03:21.380] ✅ GET http://127.0.0.1:8000/api/v1/audit-log?table=people_info → 200 | {\"success\":true,\"data\":{\"current_page\":1,\"data\":[{\"id\":1145,\"user_id\":1,\"user_name\":\"admin\",\"action\":\"member_deleted\",\"table_name\":\"people_info\",\"record_id\":253,\"old_values\":null,\"new_values\":null,\"ip_address\":\"127.0.0.1\",\"user_agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KH",
+        "[TC-15-07] Audit log GET: 200",
+        "[TC-15-07] Audit entries count: 50",
+        "[TC-15-07] Found audit entry: action=member_deleted, table=people_info, record=253",
+        "[05:03:21.391] → POST http://127.0.0.1:8000/api/v1/members/253/restore",
+        "[05:03:21.460] ✅ POST http://127.0.0.1:8000/api/v1/members/253/restore → 200 | {\"success\":true,\"message\":\"Member restored\",\"member\":{\"member_id\":253,\"title_id\":null,\"name\":\"Audittrail\",\"surname\":\"Deletelog\",\"gender\":\"M\",\"dob\":\"1990-05-15T00:00:00.000000Z\",\"marital\":null,\"email\":\"test1773378200103@braeside-test.com\",\"cell\":\"+27718200103\",\"telephone\":null,\"address\":null,\"join_da",
+        "[TC-15-07] ✅ Audit trail test completed"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-53: should register a New Believer and trigger onboarding",
+      "suite": "16 — New Believer & Visitor Journeys",
+      "status": "timedOut",
+      "duration": 34397,
+      "stdout": [
+        "[05:03:22.234] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[05:03:22.236] UI Login: navigating to /login for user admin",
+        "[05:03:24.977] UI Login: filling form",
+        "[05:03:25.129] UI Login: submitting",
+        "[05:03:25.756] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-54: should allow revoking SMS consent for New Believer",
+      "suite": "16 — New Believer & Visitor Journeys",
+      "status": "failed",
+      "duration": 924,
+      "stdout": [
+        "[05:04:00.965] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[05:04:00.967] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"Consent\",\"surname\":\"Revoker\",\"email\":\"nb_consent_1773378240967@braeside-test.com\",\"cell\":\"+27722000002\",\"dob\":\"1995-01-01\",\"gender\":\"F\",\"membership_type\":\"New Believer\"}",
+        "[05:04:01.076] ❌ POST http://127.0.0.1:8000/api/v1/members → 422 | {\"message\":\"The assembly id field is required.\",\"errors\":{\"assembly_id\":[\"The assembly id field is required.\"]}}",
+        "[05:04:01.184] 📋 Test failed: TC-54: should allow revoking SMS consent for New Believer",
+        "[05:04:01.185] 📋 Final URL: about:blank"
+      ],
+      "stderr": [],
+      "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m",
+      "errorSnippet": "  78 |         });\n  79 |         const memberId = res.member?.member_id ?? res.member_id;\n> 80 |         expect(memberId).toBeTruthy();\n     |                          ^\n  81 |\n  82 |         // Record consent via API\n  83 |         await helpers.apiPost(`/members/${memberId}/consents`, { type: 'sms' });",
+      "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m\n    at C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\tests\\e2e\\suites\\16-new-believer-visitor.spec.ts:80:26"
+    },
+    {
+      "title": "TC-55: should assign a New Believer to a cell group",
+      "suite": "16 — New Believer & Visitor Journeys",
+      "status": "failed",
+      "duration": 873,
+      "stdout": [
+        "[05:04:05.382] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[05:04:05.385] → POST http://127.0.0.1:8000/api/v1/members | {\"name\":\"CellGroup\",\"surname\":\"NewBeliever\",\"email\":\"nb_cg_1773378245384@braeside-test.com\",\"cell\":\"+27722000003\",\"dob\":\"2000-06-15\",\"gender\":\"M\",\"membership_type\":\"New Believer\"}",
+        "[05:04:05.519] ❌ POST http://127.0.0.1:8000/api/v1/members → 422 | {\"message\":\"The assembly id field is required.\",\"errors\":{\"assembly_id\":[\"The assembly id field is required.\"]}}",
+        "[05:04:05.636] 📋 Test failed: TC-55: should assign a New Believer to a cell group",
+        "[05:04:05.636] 📋 Final URL: about:blank"
+      ],
+      "stderr": [],
+      "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m",
+      "errorSnippet": "  127 |         });\n  128 |         const memberId = nbRes.member?.member_id ?? nbRes.member_id;\n> 129 |         expect(memberId).toBeTruthy();\n      |                          ^\n  130 |\n  131 |         // Create a cell group\n  132 |         const cgRes = await helpers.apiPost('/cell-groups', {",
+      "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m\n    at C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\tests\\e2e\\suites\\16-new-believer-visitor.spec.ts:129:26"
+    },
+    {
+      "title": "TC-56: dashboard KPI should reflect new believers count",
+      "suite": "16 — New Believer & Visitor Journeys",
+      "status": "failed",
+      "duration": 1036,
+      "stdout": [
+        "[05:04:10.020] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[05:04:10.021] → GET http://127.0.0.1:8000/api/v1/dashboard/stats",
+        "[05:04:10.147] ✅ GET http://127.0.0.1:8000/api/v1/dashboard/stats → 200 | {\"success\":true,\"data\":{\"total_members\":245,\"new_members_this_month\":245,\"total_tithes_this_month\":\"20250.00\",\"total_offerings_this_month\":\"35000.00\",\"active_cell_groups\":41,\"pending_pledges\":33,\"new_believers_this_month\":0}}",
+        "[05:04:10.342] 📋 Test failed: TC-56: dashboard KPI should reflect new believers count",
+        "[05:04:10.343] 📋 Final URL: about:blank"
+      ],
+      "stderr": [],
+      "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mundefined\u001b[39m",
+      "errorSnippet": "  168 |         // Get the current count from API\n  169 |         const statsRes = await helpers.apiGet('/dashboard/stats');\n> 170 |         expect(statsRes.success).toBe(true);\n      |                                  ^\n  171 |\n  172 |         // Dashboard stats should include new believers this month\n  173 |         const stats = statsRes.data ?? statsRes;",
+      "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mundefined\u001b[39m\n    at C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\tests\\e2e\\suites\\16-new-believer-visitor.spec.ts:170:34"
+    },
+    {
+      "title": "TC-57: should record visitor count in a sunday service",
+      "suite": "16 — New Believer & Visitor Journeys",
+      "status": "timedOut",
+      "duration": 34222,
+      "stdout": [
+        "[05:04:16.458] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[05:04:16.460] UI Login: navigating to /login for user admin",
+        "[05:04:19.163] UI Login: filling form",
+        "[05:04:19.415] UI Login: submitting",
+        "[05:04:20.267] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-58: should convert a visitor to a New Believer member",
+      "suite": "16 — New Believer & Visitor Journeys",
+      "status": "timedOut",
+      "duration": 35239,
+      "stdout": [
+        "[05:04:54.695] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[05:04:54.696] → POST http://127.0.0.1:8000/api/v1/sunday-services | {\"date\":\"2025-10-07\",\"speaker\":\"Conversion Pastor\",\"topic\":\"Come and See\",\"attendance\":150,\"visitors\":5}",
+        "[05:04:54.869] ✅ POST http://127.0.0.1:8000/api/v1/sunday-services → 201 | {\"success\":true,\"service_id\":9}",
+        "[05:04:54.870] UI Login: navigating to /login for user admin",
+        "[05:04:57.595] UI Login: filling form",
+        "[05:04:57.808] UI Login: submitting",
+        "[05:04:58.608] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard"
+      ],
+      "stderr": []
+    },
+    {
+      "title": "TC-59: visitor totals should appear in the sunday services report",
+      "suite": "16 — New Believer & Visitor Journeys",
+      "status": "failed",
+      "duration": 9309,
+      "stdout": [
+        "[05:05:34.549] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[05:05:34.551] → POST http://127.0.0.1:8000/api/v1/sunday-services | {\"date\":\"2025-09-28\",\"speaker\":\"Report Pastor\",\"topic\":\"Report Sunday\",\"attendance\":200,\"visitors\":8}",
+        "[05:05:34.716] ✅ POST http://127.0.0.1:8000/api/v1/sunday-services → 201 | {\"success\":true,\"service_id\":10}",
+        "[05:05:34.717] UI Login: navigating to /login for user admin",
+        "[05:05:37.663] UI Login: filling form",
+        "[05:05:37.896] UI Login: submitting",
+        "[05:05:38.652] UI Login: ✅ redirected to http://127.0.0.1:8000/dashboard",
+        "[05:05:42.092] → GET http://127.0.0.1:8000/api/v1/reports/sunday-services",
+        "[05:05:42.159] ❌ GET http://127.0.0.1:8000/api/v1/reports/sunday-services → 422 | {\"message\":\"The from field is required. (and 1 more error)\",\"errors\":{\"from\":[\"The from field is required.\"],\"to\":[\"The to field is required.\"]}}",
+        "[05:05:42.361] 📋 Test failed: TC-59: visitor totals should appear in the sunday services report",
+        "[05:05:42.361] 📋 Final URL: http://127.0.0.1:8000/reports/sunday-services",
+        "[05:05:42.394] 📋 Final body: \n        BBraesideDashboardMembersFinanceCell GroupsSunday ServicesAnnouncementsReportsAdminBraeside AssemblyGuestGReportsReport TypeMembersTithesOfferingsCell GroupsSunday ServicesFromToGenerate📊 Excel📄 PDF🖨️ PrintMembership TypeAllStatusAllGenderAllChurch TitleAllAssemblyAll© 2026 Braeside Church Management System. All rights reserved."
+      ],
+      "stderr": [],
+      "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mundefined\u001b[39m",
+      "errorSnippet": "  328 |         // Verify via API that report returns visitor data\n  329 |         const reportRes = await helpers.apiGet('/reports/sunday-services');\n> 330 |         expect(reportRes.success).toBe(true);\n      |                                   ^\n  331 |         const rows = reportRes.data?.data ?? reportRes.data ?? [];\n  332 |         if (Array.isArray(rows) && rows.length > 0) {\n  333 |             // At least one row should have a visitors property",
+      "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mundefined\u001b[39m\n    at C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\tests\\e2e\\suites\\16-new-believer-visitor.spec.ts:330:35"
+    },
+    {
+      "title": "TC-60: should record and display visitor count in cell group activity",
+      "suite": "16 — New Believer & Visitor Journeys",
+      "status": "failed",
+      "duration": 1037,
+      "stdout": [
+        "[05:05:48.717] Setup: baseURL=http://127.0.0.1:8000, token=292|y4Rz51ugnCx...",
+        "[05:05:48.720] → POST http://127.0.0.1:8000/api/v1/cell-groups | {\"group_name\":\"Visitor CG 1773378348720\",\"area\":\"South\",\"meeting_day\":\"Wednesday\",\"meeting_time\":\"19:00\"}",
+        "[05:05:48.848] ✅ POST http://127.0.0.1:8000/api/v1/cell-groups → 201 | {\"success\":true,\"group_id\":42}",
+        "[05:05:48.859] → POST http://127.0.0.1:8000/api/v1/cell-groups/42/activities | {\"activity_date\":\"2025-08-14\",\"activity_type\":\"Bible Study\",\"attendance\":12,\"visitors\":3,\"notes\":\"E2E visitor tracking test\"}",
+        "[05:05:48.932] ❌ POST http://127.0.0.1:8000/api/v1/cell-groups/42/activities → 422 | {\"message\":\"The date field is required.\",\"errors\":{\"date\":[\"The date field is required.\"]}}",
+        "[05:05:49.059] 📋 Test failed: TC-60: should record and display visitor count in cell group activity",
+        "[05:05:49.059] 📋 Final URL: about:blank"
+      ],
+      "stderr": [],
+      "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mundefined\u001b[39m",
+      "errorSnippet": "  358 |             notes: 'E2E visitor tracking test',\n  359 |         });\n> 360 |         expect(actRes.success).toBe(true);\n      |                                ^\n  361 |\n  362 |         // Verify activity was recorded via API\n  363 |         const activitiesRes = await helpers.apiGet(`/cell-groups/${groupId}/activities`);",
+      "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mundefined\u001b[39m\n    at C:\\Users\\micha\\OneDrive\\Desktop\\apps\\fif_v3\\braeside\\tests\\e2e\\suites\\16-new-believer-visitor.spec.ts:360:32"
+    }
+  ]
+}

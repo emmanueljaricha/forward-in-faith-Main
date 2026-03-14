@@ -130,7 +130,7 @@ class LookupController extends Controller
     public function speakers(): JsonResponse
     {
         $data = Cache::remember('lookups.speakers', 3600, fn() =>
-            DB::table('speakers')->select('id', 'speaker_name as name')->get()
+            DB::table('speakers')->select('speaker_id as id', 'speaker as name')->get()
         );
         return response()->json(['success' => true, 'data' => $data]);
     }

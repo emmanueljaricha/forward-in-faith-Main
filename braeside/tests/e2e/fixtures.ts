@@ -2,6 +2,7 @@ import { test as base, expect, APIRequestContext } from '@playwright/test';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { logger } from './test-logger';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -35,11 +36,9 @@ export interface TestHelpers {
     loginViaUI: (username?: string, password?: string) => Promise<void>;
 }
 
-// ── Logging ──
+// Log to stdout (reporter captures) and to test-logger file (e2e-logs/)
 function log(msg: string) {
-    const ts = new Date().toISOString().split('T')[1].replace('Z', '');
-    // Use process.stdout.write — goes to reporter's stdout capture
-    process.stdout.write(`[${ts}] ${msg}\n`);
+    logger.info('Fixture', msg);
 }
 
 // ── API Response Parser ──
@@ -60,6 +59,7 @@ async function parseResponse(res: any, method: string, url: string): Promise<Api
         : text?.substring(0, 300) || '<empty>';
     const emoji = status < 300 ? '✅' : '❌';
     log(`${emoji} ${method} ${url} → ${status} | ${bodyPreview}`);
+    logger.apiResponse(method, url, status, data ?? text);
 
     // Detect Laravel HTML error pages
     if (text && text.startsWith('<!') && status >= 400) {
@@ -92,6 +92,7 @@ export const test = base.extend<{ helpers: TestHelpers }>({
 
         const apiPost = async (url: string, data?: any): Promise<ApiResponse> => {
             const fullUrl = `${baseURL}/api/v1${url}`;
+            logger.apiRequest('POST', fullUrl, data);
             log(`→ POST ${fullUrl}${data ? ' | ' + JSON.stringify(data).substring(0, 200) : ''}`);
             const res = await request.post(fullUrl, { headers, data });
             return parseResponse(res, 'POST', fullUrl);
@@ -100,6 +101,7 @@ export const test = base.extend<{ helpers: TestHelpers }>({
         const apiGet = async (url: string, params?: Record<string, string>): Promise<ApiResponse> => {
             const qs = params ? '?' + new URLSearchParams(params).toString() : '';
             const fullUrl = `${baseURL}/api/v1${url}${qs}`;
+            logger.apiRequest('GET', fullUrl);
             log(`→ GET ${fullUrl}`);
             const res = await request.get(fullUrl, { headers });
             return parseResponse(res, 'GET', fullUrl);
@@ -107,6 +109,7 @@ export const test = base.extend<{ helpers: TestHelpers }>({
 
         const apiPut = async (url: string, data?: any): Promise<ApiResponse> => {
             const fullUrl = `${baseURL}/api/v1${url}`;
+            logger.apiRequest('PUT', fullUrl, data);
             log(`→ PUT ${fullUrl}${data ? ' | ' + JSON.stringify(data).substring(0, 200) : ''}`);
             const res = await request.put(fullUrl, { headers, data });
             return parseResponse(res, 'PUT', fullUrl);
@@ -114,6 +117,7 @@ export const test = base.extend<{ helpers: TestHelpers }>({
 
         const apiPatch = async (url: string, data?: any): Promise<ApiResponse> => {
             const fullUrl = `${baseURL}/api/v1${url}`;
+            logger.apiRequest('PATCH', fullUrl, data);
             log(`→ PATCH ${fullUrl}${data ? ' | ' + JSON.stringify(data).substring(0, 200) : ''}`);
             const res = await request.patch(fullUrl, { headers, data });
             return parseResponse(res, 'PATCH', fullUrl);
@@ -121,12 +125,14 @@ export const test = base.extend<{ helpers: TestHelpers }>({
 
         const apiDelete = async (url: string): Promise<ApiResponse> => {
             const fullUrl = `${baseURL}/api/v1${url}`;
+            logger.apiRequest('DELETE', fullUrl);
             log(`→ DELETE ${fullUrl}`);
             const res = await request.delete(fullUrl, { headers });
             return parseResponse(res, 'DELETE', fullUrl);
         };
 
         const rawPost = async (fullUrl: string, data?: any): Promise<ApiResponse> => {
+            logger.apiRequest('POST', fullUrl, data);
             log(`→ POST (raw) ${fullUrl}${data ? ' | ' + JSON.stringify(data).substring(0, 200) : ''}`);
             const res = await request.post(fullUrl, {
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
